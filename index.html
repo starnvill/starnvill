@@ -3428,7 +3428,7 @@ if(!reduce)requestAnimationFrame(loop);
 /* ───────── Star Boy: the little game console in every house ───────── */
 const GAMES=[
   {id:'far',name:'가장 멀리 간 별똥별',en:'Shooting Star',unit:'km',how:'별을 뒤로 당겼다 놓아 날려요. 작은 별은 가속, 구름은 감속, 달에 부딪히면 튕겨 올라요.'},
-  {id:'catch',name:'별똥별 잡기',en:'Star Catch',unit:'점',how:'30초 동안 떨어지는 별을 톡 눌러 잡아요. 금별은 3점, 먹구름은 -2점.'},
+  {id:'catch',name:'별똥별 잡기',en:'Star Catch',unit:'점',how:'15초 동안 떨어지는 별을 톡 눌러 잡아요. 금별은 3점, 먹구름은 -2점.'},
   {id:'stack',name:'마시멜로 쌓기',en:'Marshmallow Tower',unit:'층',how:'움직이는 마시멜로를 눌러 코코아 위에 쌓아요. 삐져나온 만큼 작아져요.'},
   {id:'toss',name:'오너먼트 던지기',en:'Ornament Toss',unit:'점',how:'오너먼트를 아래로 당겼다 놓아 트리에 걸어요. 높이 걸수록, 바람을 잘 읽을수록 높은 점수. 10개.'},
   {id:'snow',name:'눈싸움',en:'Snowball Fight',unit:'점',how:'30초 동안 튀어나오는 눈사람을 눌러 맞혀요. 금목도리 눈사람은 3점, 연속으로 맞히면 보너스.'}
@@ -3625,11 +3625,11 @@ far(c,W,HH,end){
 },
 /* 2. catch the falling stars */
 catch(c,W,HH,end){
-  let time=30*60,score=0,items=[],parts=[],spawn=0,floats=[],over=false;
+  const DUR=15*60;let time=DUR,score=0,items=[],parts=[],spawn=0,floats=[],over=false;
   return {
     down(p){if(over)return;for(let i=items.length-1;i>=0;i--){const o=items[i];if(Math.hypot(o.x-p.x,o.y-p.y)<(o.k==='g'?30:26)){items.splice(i,1);const v=o.k==='g'?3:o.k==='c'?-2:1;score=Math.max(0,score+v);burst(parts,o.x,o.y,o.k==='c'?'#9aa3b8':'#f2d68a',o.k==='g'?16:9);floats.push({x:o.x,y:o.y,t:40,s:(v>0?'+':'')+v});return;}}},
     step(dt){if(over)return;time-=dt;if(time<=0){over=true;end(score);return;}
-      spawn-=dt;const lvl=1-time/1800;if(spawn<=0){spawn=26-lvl*12;const r=Math.random();items.push({x:24+Math.random()*(W-48),y:-20,v:1.5+Math.random()*1.4+lvl*1.8,k:r<.13?'g':r<.3?'c':'s',w:Math.random()*6});}
+      spawn-=dt;const lvl=1-time/DUR;if(spawn<=0){spawn=22-lvl*10;const r=Math.random();items.push({x:24+Math.random()*(W-48),y:-20,v:1.5+Math.random()*1.4+lvl*1.8,k:r<.13?'g':r<.3?'c':'s',w:Math.random()*6});}
       for(let i=items.length-1;i>=0;i--){const o=items[i];o.y+=o.v*dt;o.x+=Math.sin(o.y/40+o.w)*.4*dt;if(o.y>HH+30)items.splice(i,1);}
       for(let i=floats.length-1;i>=0;i--){floats[i].t-=dt;floats[i].y-=.6*dt;if(floats[i].t<=0)floats.splice(i,1);}},
     draw(t){gSky(c,W,HH,t,5);
@@ -3638,7 +3638,7 @@ catch(c,W,HH,end){
         else{c.globalAlpha=.25;c.beginPath();c.arc(o.x,o.y,o.k==='g'?18:12,0,7);c.fillStyle='#f2d68a';c.fill();c.globalAlpha=1;c.strokeStyle='rgba(246,220,150,.35)';c.lineWidth=2;c.beginPath();c.moveTo(o.x,o.y-6);c.lineTo(o.x-3,o.y-26);c.stroke();gStar(c,o.x,o.y,o.k==='g'?14:9,o.k==='g'?'#ffd36b':'#f6e3b0',t/400+o.w);}}
       stepParts(parts,1,c);
       c.textAlign='center';c.font='700 15px Georgia,serif';for(const f of floats){c.globalAlpha=f.t/40;c.fillStyle=f.s[0]==='-'?'#9aa3b8':'#f2d68a';c.fillText(f.s,f.x,f.y-18);}c.globalAlpha=1;
-      gHud(c,W,`${score}점`,`${Math.ceil(Math.max(0,time)/60)}초`,time/1800);
+      gHud(c,W,`${score}점`,`${Math.ceil(Math.max(0,time)/60)}초`,time/DUR);
       if(over)gBanner(c,W,HH,`${score}점`,'별을 이만큼 모았어요');}
   };
 },
