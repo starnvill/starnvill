@@ -593,6 +593,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .boxstage.done .box-after > *{animation:endIn 1.2s ease both}
 .box-msg{font-family:var(--font-serif-ko);font-size:15px;line-height:1.9;color:var(--ivory);margin:0 0 8px}
 .box-reopen{font-size:12px;color:var(--muted)}
+.box-keep-lead{font-size:13px;color:var(--champagne);margin:4px 0 10px}.box-after .lk{margin-right:6px;font-size:.9em}.box-home{display:block;margin:14px auto 0;font-size:12.5px;color:var(--muted)}
+.keep-list{list-style:none;padding:0;margin:14px 0}.keep-list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}.keep-list b{font-weight:600}.keep-list span{font-size:12.5px;color:var(--muted)}.keep-price{text-align:center;font-family:Georgia,serif;font-size:18px;color:var(--champagne);margin:14px 0 10px}
 .exp-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .exp{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px 16px;border:1px solid var(--line);background:rgba(200,176,122,.04);color:var(--ivory);border-radius:3px}
 .exp b{font-family:var(--font-serif-ko);font-weight:400;font-size:15px}.exp span{font-size:12.5px;color:var(--muted)}
@@ -2759,8 +2761,7 @@ const DEV_LETTER=`추억이 담긴 사진, 비밀스러운 메시지, 별이 가
 웃었던 날도, 버거웠던 날도 다 지나 여기까지 와 준 당신에게 고마워요.
 
 별과 마을은 이제 11개월의 긴 휴식에 들어가요.
-상자를 닫기 전에, 이 추억들을 어떻게 간직할지 골라 주세요.
-삶이 힘들 때마다, 문득 누군가가 그리울 때마다 다시 꺼내 볼 수 있도록.
+삶이 힘들 때마다, 문득 누군가가 그리울 때마다 이 12월을 떠올려 주세요.
 그 안에는 당신을 아끼는 누군가의 마음이 그대로 남아 있을 테니까요.
 
 서로를 소중하게 생각하는 마음은,
@@ -2787,6 +2788,17 @@ function giftBox(){
       <g class="gbox-bow"><path d="M100 66C86 46 64 46 70 60C74 68 90 68 100 66Z" fill="url(#ribbon)"/><path d="M100 66C114 46 136 46 130 60C126 68 110 68 100 66Z" fill="url(#ribbon)"/><path d="M98 66L88 84M102 66L113 83" stroke="#b39a68" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="65" r="6" fill="#d9c08a"/></g></g>
     <g class="gbox-tag"><path d="M150 104L170 98L176 118L156 124Z" fill="#efe8da" stroke="#c8b07a" stroke-width=".6"/><text x="163" y="114" text-anchor="middle" font-size="5.6" fill="#5e1f29" font-family="Cormorant Garamond,serif" font-style="italic" transform="rotate(-16 163 112)">2026</text></g></svg>`;
 }
+const BOX_PRICE='';  // e.g. '₩3,900' once payments are ready
+function boxAfterHTML(){const kept=!!S.boxKept,lk=kept?'':'<span class="lk" aria-hidden="true">🔒</span>';
+  return `<p class="caps">Your Christmas, 2026</p><p class="box-msg">추억 상자를 닫았어요.<br>당신의 12월이 이 안에 고이 잠들었어요.</p>
+  ${kept?'':`<p class="box-keep-lead">이 상자를 영원히 간직하고 싶다면</p>`}
+  <button class="primary" data-act="${kept?'box-export':'box-keep'}">${lk}추억 내보내기</button><button class="link-btn box-reopen" data-act="${kept?'box-reopen':'box-keep'}">${lk}상자 다시 열기</button>
+  <button class="link-btn box-home" data-act="end-close">마을로 돌아가기</button>`;}
+function showClosedBox(){const st0=$('.boxstage');if(st0)st0.remove();const stage=document.createElement('div');stage.className='boxstage done';
+  stage.innerHTML=`<div class="box-wrap closed">${giftBox()}</div><div class="box-after">${boxAfterHTML()}</div>`;document.body.appendChild(stage);}
+function keepSheet(){openModal(`${sheetHead('Keep Forever','상자 영원히 보관하기')}<p class="hint-text" style="margin-top:-4px">두 사람의 12월을 언제든 다시 꺼내 볼 수 있게, 상자를 오래오래 간직해요.</p>
+  <ul class="keep-list"><li><b>상자 다시 열기</b><span>언제든 마을과 밤하늘, 편지를 다시 봐요</span></li><li><b>사진첩 PDF</b><span>25일 동안의 사진과 메시지를 한 권으로</span></li><li><b>사진 원본 묶음</b><span>주고받은 사진을 고화질 그대로</span></li><li><b>별자리 카드 · 편지 모음</b><span>두 사람의 밤하늘과 가장 특별한 편지</span></li></ul>
+  <p class="keep-price">${BOX_PRICE?esc(BOX_PRICE):'가격은 곧 알려 드릴게요'}</p><button class="primary" data-act="box-buy" style="width:100%">상자 보관하기</button>`);}
 function closeBox(){
   const end=$('.ending');if(!end)return;clearTimeout(enTimer);
   const stage=document.createElement('div');stage.className='boxstage';stage.innerHTML=`<div class="box-wrap opening">${giftBox()}</div><div class="box-after"></div>`;document.body.appendChild(stage);
@@ -2799,7 +2811,7 @@ function closeBox(){
   const closeAt=(reduceM?0:last+1050);
   setTimeout(()=>{stage.querySelector('.box-wrap').classList.remove('opening');stage.querySelector('.box-wrap').classList.add('closed');sfxJingle&&sfxJingle();},closeAt);
   setTimeout(()=>{end.style.visibility='hidden';window.scrollTo(0,0);
-    stage.querySelector('.box-after').innerHTML=`<p class="caps">Your Christmas, 2026</p><p class="box-msg">추억 상자를 닫았어요.<br>내년 12월, 다시 열어요.</p><button class="primary" data-act="box-export">추억 내보내기</button><button class="link-btn box-reopen" data-act="box-reopen">상자 다시 열기</button>`;
+    S.boxClosed=true;save();stage.querySelector('.box-after').innerHTML=boxAfterHTML();
     stage.classList.add('done');},closeAt+900);
 }
 function renderEnding(){
@@ -3371,11 +3383,13 @@ function act(a,t,h,e){
     case 'ob-install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});}S.onboarded=true;OB=0;S.screen='village';save();render();break;
     case 'ob-done':S.onboarded=true;OB=0;S.screen='village';save();render();window.scrollTo(0,0);toast(`${S.myName||''}${S.myName?'님, ':''}마을에 오신 걸 환영해요`);break;
     case 'ob-again':S.onboarded=false;OB=0;save();render();window.scrollTo(0,0);break;
-    case 'ending':closeModal();EN=0;S.screen='ending';save();render();window.scrollTo(0,0);break;
+    case 'ending':closeModal();if(S.boxClosed&&!S.boxKept){showClosedBox();break;}EN=0;S.screen='ending';save();render();window.scrollTo(0,0);break;
     case 'end-next':{const n=endPanels().length;if(EN<n-1){EN++;renderEnding();}break;}
     case 'end-skip':EN=endPanels().length-1;renderEnding();break;
     case 'end-replay':EN=0;renderEnding();break;
     case 'box-close':closeBox();break;
+    case 'box-keep':keepSheet();break;
+    case 'box-buy':toast('결제는 곧 열려요. 조금만 기다려 주세요 ✦');break;
     case 'box-reopen':{const st=$('.boxstage');if(st)st.remove();EN=endPanels().length-1;renderEnding();break;}
     case 'box-export':openModal(`${sheetHead('Export','추억 내보내기')}<p class="hint-text" style="margin-top:-4px">상자 안의 추억을 내 기기에 간직해요.</p><div class="exp-list"><button class="exp" data-act="exp"><b>사진첩 PDF</b><span>25일 동안의 사진과 메시지를 한 권으로</span></button><button class="exp" data-act="exp"><b>사진 원본 묶음</b><span>주고받은 사진을 고화질 그대로 (.zip)</span></button><button class="exp" data-act="exp"><b>별자리 카드</b><span>두 사람의 밤하늘과 궁합을 이미지로</span></button><button class="exp" data-act="exp"><b>편지 모음</b><span>가장 특별한 편지들을 모아서</span></button></div>`);break;
     case 'exp':toast('프로토타입에서는 파일을 만들 수 없어요. 실제 서비스에서 열려요');break;
