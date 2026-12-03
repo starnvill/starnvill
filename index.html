@@ -558,8 +558,9 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .r-top{top:0}
 .r-bot{top:9px;animation:rollDown 4.4s cubic-bezier(.42,0,.58,1) 1.5s forwards}
 @keyframes rollDown{to{top:calc(100% - 18px)}}
-.dev-scroll .wax{position:absolute;left:50%;top:-14px;width:66px;height:66px;margin-left:-33px;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:waxIn .7s cubic-bezier(.3,1.6,.5,1) .6s both}
-@keyframes waxIn{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+.dev-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:22px}.dev-foot .dev-sign{margin:0}
+.dev-scroll .wax{flex:0 0 58px;width:58px;height:58px;transform:rotate(-10deg);filter:drop-shadow(0 2px 2px rgba(60,20,20,.35));animation:waxIn .8s cubic-bezier(.3,1.6,.5,1) 5.2s both}
+@keyframes waxIn{from{opacity:0;transform:scale(1.5) rotate(-10deg)}to{opacity:1;transform:rotate(-10deg)}}
 .dev-letter{padding-top:52px}
 .dev-sign{text-align:right;margin:22px 0 0;white-space:normal;line-height:1.8;color:#5e1f29}
 .dev-ps{margin:18px 0 0;padding-top:14px;border-top:1px dashed rgba(94,31,41,.3);font-size:12.5px;white-space:normal;color:#5b4a3c}
@@ -2683,33 +2684,27 @@ function endPanels(){
 }
 /* the wax seal on the developer's letter: the Star n Vill' logo pressed into burgundy wax */
 function waxSeal(){
-  // a melted blob: radii wander around the circle, joined with smooth curves
-  const R=[45,47.5,44,46,48,45,43.5,46.5,47,44.5,46,48.5,45,43.8],n=R.length,pt=i=>{const a=i/n*Math.PI*2-Math.PI/2,r=R[(i+n)%n];return [50+Math.cos(a)*r,50+Math.sin(a)*r];};
+  // one burgundy wax: a soft melted rim, a pressed-in disc, and our star stamped into it
+  const R=[46,48,45.5,47,48.5,46,44.8,47.4,48,45.6,47,49,46,45],n=R.length,pt=i=>{const a=i/n*Math.PI*2-Math.PI/2,r=R[(i+n)%n];return [50+Math.cos(a)*r,50+Math.sin(a)*r];};
   let blob='';for(let i=0;i<n;i++){const [x,y]=pt(i),[x2,y2]=pt(i+1),mx=(x+x2)/2,my=(y+y2)/2;blob+=(i?'':`M${((pt(n-1)[0]+x)/2).toFixed(1)} ${((pt(n-1)[1]+y)/2).toFixed(1)}`)+`Q${x.toFixed(1)} ${y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;}blob+='Z';
   return `<svg class="wax" viewBox="0 0 100 100" aria-hidden="true">
     <defs>
-      <filter id="waxEdge" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
-      <filter id="waxGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .7"/></filter>
-      <filter id="waxSoft"><feGaussianBlur stdDeviation="1.6"/></filter>
-      <radialGradient id="waxBody" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#a23a46"/><stop offset=".45" stop-color="#7a2632"/><stop offset="1" stop-color="#4a141c"/></radialGradient>
-      <radialGradient id="waxIn" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#5a1824"/><stop offset="1" stop-color="#3a0e16"/></radialGradient>
-      <linearGradient id="waxStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4505e"/><stop offset=".5" stop-color="#9a3240"/><stop offset="1" stop-color="#6a1f2a"/></linearGradient>
-      <clipPath id="waxClip"><circle cx="50" cy="50" r="46"/></clipPath>
+      <filter id="waxEdge" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+      <filter id="waxGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1 .62"/></filter>
+      <filter id="waxSoft"><feGaussianBlur stdDeviation="1.3"/></filter>
+      <radialGradient id="waxBody" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#93313d"/><stop offset=".6" stop-color="#7a2733"/><stop offset="1" stop-color="#561a23"/></radialGradient>
+      <radialGradient id="waxIn" cx="58%" cy="62%" r="70%"><stop offset="0" stop-color="#7f2935"/><stop offset="1" stop-color="#651f2a"/></radialGradient>
+      <clipPath id="waxClip"><circle cx="50" cy="50" r="47"/></clipPath>
     </defs>
-    <g filter="url(#waxEdge)"><path d="${blob}" fill="url(#waxBody)"/><path d="${blob}" fill="none" stroke="#3a0e15" stroke-opacity=".5" stroke-width="1.2"/></g>
-    <rect x="0" y="0" width="100" height="100" filter="url(#waxGrain)" clip-path="url(#waxClip)" opacity=".5" style="mix-blend-mode:multiply"/>
-    <circle cx="50" cy="50" r="36.5" fill="none" stroke="#3a0e15" stroke-width="2.2" opacity=".55"/>
-    <circle cx="50" cy="50" r="38.2" fill="none" stroke="#c45a66" stroke-width=".9" opacity=".45"/>
-    <circle cx="50" cy="50" r="35.2" fill="#6e2230"/>
-    <circle cx="50" cy="50" r="34.6" fill="none" stroke="#a8404e" stroke-width=".7"/>
-    <circle cx="50" cy="50" r="30.4" fill="none" stroke="#a8404e" stroke-width=".7"/>
-    <circle cx="50" cy="50" r="29.9" fill="url(#waxIn)"/>
-    <circle cx="50" cy="50" r="29.9" fill="none" stroke="#1e060b" stroke-opacity=".6" stroke-width="2.4" filter="url(#waxSoft)" clip-path="url(#waxClip)"/>
-    <path d="${star4(50.9,51.3,20)}" fill="#24070d" opacity=".55"/>
-    <path d="${star4(50,50,20)}" fill="url(#waxStar)"/>
-    <path d="${star4(50,50,8.5)}" transform="rotate(45 50 50)" fill="#c9606d" opacity=".9"/>
-    <circle cx="50" cy="50" r="1.6" fill="#e48a95"/>
-    <ellipse cx="34" cy="26" rx="14" ry="6" fill="#fff" opacity=".16" transform="rotate(-28 34 26)" filter="url(#waxSoft)"/>
+    <g filter="url(#waxEdge)"><path d="${blob}" fill="url(#waxBody)"/></g>
+    <circle cx="50" cy="50" r="31.5" fill="url(#waxIn)"/>
+    <path d="M23 44A28 28 0 0 1 56 22.6" fill="none" stroke="#3e1018" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" filter="url(#waxSoft)"/>
+    <path d="M77 56A28 28 0 0 1 44 77.4" fill="none" stroke="#b8535f" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round" filter="url(#waxSoft)"/>
+    <path d="${star4(49.2,49.2,19)}" fill="#b0505c" opacity=".55"/>
+    <path d="${star4(50.6,50.6,19)}" fill="#3e1018" opacity=".55"/>
+    <path d="${star4(50,50,19)}" fill="#6c2230"/>
+    <rect x="0" y="0" width="100" height="100" filter="url(#waxGrain)" clip-path="url(#waxClip)" opacity=".35" style="mix-blend-mode:multiply"/>
+    <ellipse cx="32" cy="24" rx="12" ry="4.5" fill="#fff" opacity=".13" transform="rotate(-30 32 24)" filter="url(#waxSoft)"/>
   </svg>`;
 }
 /* the developer's letter, in the developer's own voice */
@@ -2718,20 +2713,20 @@ const DEV_LETTER=`추억이 담긴 사진, 비밀스러운 메시지, 별이 가
 당신의 12월을 다 되돌아보셨나요?
 
 바쁜 하루 끝에 사진 한 장을 고르던 그 짧은 순간마다,
-당신는 누군가를 떠올리고 있었어요.
+당신은 누군가를 떠올리고 있었어요.
 그렇게 쌓인 추억들이, 이제는 하늘의 수많은 별들이 되었네요.
 
 많은 일이 있었던 2026, 정말 수고 많으셨어요.
 웃었던 날도, 버거웠던 날도 다 지나 여기까지 와 준 당신에게 고마워요.
 
-별과 마을은 잠시 11개월의 휴식기를 거치러 갑니다.
-당신의 추억은 모두 저장해 둘게요.
-삶이 힘들 때마다, 문득 누군가가 그리울 때마다 되돌아보세요.
-그 안에는 당신를 아끼는 누군가의 마음이 그대로 남아 있을 테니까요.
+별과 마을은 이제 11개월의 긴 휴식에 들어가요.
+상자를 닫기 전에, 이 추억들을 어떻게 간직할지 골라 주세요.
+삶이 힘들 때마다, 문득 누군가가 그리울 때마다 다시 꺼내 볼 수 있도록.
+그 안에는 당신을 아끼는 누군가의 마음이 그대로 남아 있을 테니까요.
 
 서로를 소중하게 생각하는 마음은,
 아무리 세상이 차갑고, 매정하고, 너무 빠른 발전으로 인한 재해 속에서도,
-당신를 지켜 주는 힘이 될 거예요.
+당신을 지켜 주는 힘이 될 거예요.
 그러니 올해 서로에게 건넨 그 마음, 오래오래 간직해 주세요.`;
 function endScene(lit,force){
   // the village as quiet silhouettes; windows go dark one by one as the story ends
@@ -2773,7 +2768,7 @@ function renderEnding(){
   const lit=EN<2?houses:EN===2?Math.ceil(houses/2):0;
   let body;
   if(p.last)body=`<div class="end-text end-last"><p class="caps">A Letter from the Developer</p><h2>개발자의 편지</h2>
-     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신를 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final">Wish you a Merry Christmas</p></div><div class="roller r-bot" aria-hidden="true"></div></div>
+     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div><div class="letter-paper dev-letter">${esc(DEV_LETTER)}<div class="dev-foot">${waxSeal()}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p></div><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final">Wish you a Merry Christmas</p></div><div class="roller r-bot" aria-hidden="true"></div></div>
      <p class="end-see">See you next December</p>
      <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><button class="link-btn" data-act="end-close">마을 둘러보기</button></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
