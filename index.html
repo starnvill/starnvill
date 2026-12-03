@@ -1930,7 +1930,7 @@ function formFront(f,id,gl,door){let o='';
   if(f.steps)o+=`<rect x="58.5" y="107" width="23" height="2.6" fill="#b9b2a4"/><rect x="60.5" y="104.8" width="19" height="2.4" fill="#cfc8ba"/>`;
   if(f.fence)o+=[[113,127],[13,27]].filter((_,i)=>!(i&&f.annex)).map(([a,b])=>`<path d="M${a} 101H${b}M${a} 105H${b}" stroke="#efe8da" stroke-opacity=".85" stroke-width=".9"/>${[0,1,2,3].map(k=>{const x=a+1+k*(b-a-2)/3;return `<path d="M${x.toFixed(1)} 108V99L${(x+1).toFixed(1)} 97.6L${(x+2).toFixed(1)} 99V108" fill="#efe8da" opacity=".9"/>`;}).join('')}`).join('');
   return o;}
-function houseParts(h,glow,uid,ground){return houseShape(houseParts0(h,glow,uid,ground),h,glow,uid);}
+function houseParts(h,glow,uid,ground){return houseParts0(h,glow,uid,ground);}  // random shapes (houseShape) switched off
 function houseShape(svg,h,glow,uid){const f=houseForm(h),id='w'+uid,gl=glow?'win-glow':'',door=doorOf(h);
   const k=svg.indexOf('</defs>')+7,pre=svg.slice(0,k),body=svg.slice(k);
   const tf=`translate(70 108) scale(${(f.mir?-1:1)*f.sx} ${f.sy}) translate(-70 -108)`;
