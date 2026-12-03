@@ -3481,7 +3481,7 @@ function closeArcade(){if(!ARC)return;if(ARC.stop)ARC.stop();ARC.el.remove();ARC
 function arcFrame(inner,title){if(ARC&&ARC.el)requestAnimationFrame(()=>{if(ARC)ARC.el.scrollTop=0;});return `<div class="arc-shell"><div class="arc-top"><button class="arc-x" data-a="${title?'menu':'close'}">${title?'← 게임 목록':'← 집으로'}</button><p class="arc-brand"><i>Star Boy</i><span>별과 마을 오락실</span></p><span class="arc-sp"></span></div>${inner}</div>`;}
 function arcMenu(){
   if(!ARC)return;const h=ARC.h;if(ARC.stop){ARC.stop();ARC.stop=null;}
-  ARC.el.innerHTML=arcFrame(`<p class="arc-lead">하루에 게임마다 ${GAME_PLAYS}번씩. ${esc(h.name)}${batchim(h.name)?'과':'와'} 기록을 겨뤄 봐요.</p>
+  ARC.el.innerHTML=arcFrame(`<p class="arc-lead">이 집에서 게임마다 하루 ${GAME_PLAYS}번씩. ${esc(h.name)}${batchim(h.name)?'과':'와'} 기록을 겨뤄 봐요.</p>
   <div class="arc-list">${GAMES.map((g,i)=>{const st=gStat(h,g.id),left=Math.max(0,GAME_PLAYS-st.plays);
     return `<button class="arc-card" data-a="game" data-g="${g.id}"><span class="arc-ico">${gameIcon(g.id)}</span><span class="arc-txt"><small>${String(i+1).padStart(2,'0')} · ${g.en}</small><b>${g.name}</b><em>${st.best?`오늘 최고 ${fmtN(st.best)}${g.unit} · `:''}${left?`${left}번 남음`:'오늘은 끝 · 내일 또 만나요'}</em></span><span class="arc-go">›</span></button>`;}).join('')}</div>`);
 }
@@ -3492,7 +3492,7 @@ function boardHTML(h,g,b){
   const vs=`<div class="arc-vs"><div class="${me.best>=them.best&&me.best?'win':''}"><small>나</small><b>${fmtN(me.best)}</b><span>${g.unit}</span></div><i>vs</i><div class="${them.best>me.best?'win':''}"><small>${esc(h.name)}</small><b>${fmtN(them.best)}</b><span>${g.unit}</span></div></div><p class="arc-note">${lead} · 오늘 기록</p>`;
   const v=b.village||[];
   const list=v.length?`<ol class="arc-rank">${v.map((r,i)=>`<li class="${r.me?'me':''}"><span class="n">${i+1}</span><span class="nm">${esc(r.name||'이름 없는 별')}${r.me?' <em>나</em>':''}</span><span class="sc">${fmtN(r.best)}${g.unit}</span></li>`).join('')}</ol>`:`<p class="arc-note">오늘 첫 기록의 주인공이 되어 보세요.</p>`;
-  return `<p class="caps arc-h">우리 집 대결</p>${vs}<p class="caps arc-h">마을 오늘의 TOP 10</p>${list}`;
+  return `<p class="caps arc-h">우리 집 대결</p>${vs}`;
 }
 async function arcIntro(id,res){
   if(!ARC)return;const h=ARC.h,g=gameById(id);if(ARC.stop){ARC.stop();ARC.stop=null;}ARC.game=id;
