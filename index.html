@@ -2387,7 +2387,7 @@ function halton(i,b){let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b);}r
 function scatterPos(k){return {x:26+halton(k+1,2)*308,y:104+halton(k+1,3)*228};}
 function skyLayout(h){
   const A=signOf(S.myBirthday),B=signOf(h.theirBirthday);
-  const n=h.recv.length;
+  const n=h.recv.length+h.sent.length;  // stars = memories both ways
   const place=(z,x0,y0,w,hh)=>z.pts.map(([x,y])=>({x:x0+x/100*w,y:y0+y/100*hh}));
   const stars=[],lines=[],labels=[];let pa=[],pb=[];
   // with one birthday the constellation sits in the middle; with two they sit side by side
@@ -2464,7 +2464,7 @@ function birthdaySection(h){
 }
 function renderSky(){
   const h=H();const d=S.day;const on=d===25;
-  const recv=[...h.recv].sort((a,b)=>a.day-b.day);
+  const recv=[...h.recv,...h.sent].sort((a,b)=>(a.day||0)-(b.day||0));  // memory stars: sent + received
   const big={x:180,y:62};
   let body='',note='';
   if(!on){
@@ -2472,8 +2472,8 @@ function renderSky(){
     body=recv.map((m,r)=>{const a=scatterPos(r);const k=L.formed?L.rank.indexOf(r):-1;const p=k>=0?L.stars[k]:a;
       return `<g class="ms" data-ax="${a.x.toFixed(1)}" data-ay="${a.y.toFixed(1)}" data-tx="${p.x.toFixed(1)}" data-ty="${p.y.toFixed(1)}" style="transform:translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)"><g class="wob"><g class="tw" style="animation-delay:-${(Math.random()*6).toFixed(2)}s"><circle r="8" fill="#f2cf7a" opacity=".13"/><circle r="4" fill="#f6dc96" opacity=".18"/><path d="${star4(0,0,4.6)}" fill="#f1dca0"/></g></g></g>`;}).join('');
     note=d===24
-      ?`<b>크리스마스 이브예요.</b><br>${ga(h.name)} 보낸 추억 <b>${recv.length}개</b>가 별이 되어 떠 있어요.<br>내일 밤, 가장 큰 별이 열려요.`
-      :`${ga(h.name)} 보낸 추억 <b>${recv.length}개</b>가 별이 되어 하늘에 떠 있어요.<br>12월 25일 밤, 이 하늘을 다시 올려다봐요.`;
+      ?`<b>크리스마스 이브예요.</b><br>${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 떠 있어요.<br>내일 밤, 가장 큰 별이 열려요.`
+      :`${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 하늘에 떠 있어요.<br>12월 25일 밤, 이 하늘을 다시 올려다봐요.`;
   }else{
     const L=skyLayout(h);
     const lit=k=>L.rank[k]<L.n;
@@ -2485,7 +2485,7 @@ function renderSky(){
     const names=[L.A?`나의 ${L.A.ko}`:'',L.B?`${esc(h.name)}의 ${L.B.ko}`:''].filter(Boolean).join('와 ');
     note=L.formed
       ?`<b>추억이 별자리로 이어졌어요.</b><br>${names}${L.A&&L.B&&L.n>L.need?', 그리고 남은 별들이 만든 축복의 별자리까지.':'.'}${short2?`<br><span style="font-size:12px">아직 ${short2}개의 별이 비어 있어요. 내년엔 더 채워 봐요.</span>`:''}<br>가장 큰 별을 눌러 ${esc(h.name)}의 편지를 열어 보세요.`
-      :`${ga(h.name)} 보낸 추억 <b>${L.n}개</b>가 별이 되어 반짝이고 있어요.<br>가장 큰 별을 눌러 ${esc(h.name)}의 편지를 열어 보세요.`;
+      :`${wa(h.name)} 주고받은 추억 <b>${L.n}개</b>가 별이 되어 반짝이고 있어요.<br>가장 큰 별을 눌러 ${esc(h.name)}의 편지를 열어 보세요.`;
   }
   $('#app').innerHTML=`${S.screen==='house'?'':`<button class="amb-sound" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>`}
   <div class="topbar"><button class="link-btn" data-act="back-house">← House</button>
