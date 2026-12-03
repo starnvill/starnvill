@@ -1971,14 +1971,16 @@ function sceneSVG(){
   </svg>`;
 }
 const STRINGS=[[72,132,58],[228,288,58],[72,132,83],[228,288,83],[72,132,108],[228,288,108],[72,132,133],[228,288,133]];
-function wallSlot(k){const [x0,x1,y]=STRINGS[Math.min(7,Math.floor(k/5))],x=x0+.5+(k%5)*11.9,cx=x+5.5,t=(cx-x0)/(x1-x0);return {x,cx,yy:y+4*2*2*t*(1-t)*.95};}
+function wallSlot(k,total){const per=(total||0)>40?6:5,gap=per===6?9.8:11.9;const [x0,x1,y]=STRINGS[Math.min(7,Math.floor(k/per))],x=x0+.5+(k%per)*gap,cx=x+5.5,t=(cx-x0)/(x1-x0);return {x,cx,yy:y+4*2*2*t*(1-t)*.95};}
 const hungOf=h=>[...h.recv].filter(m=>m.hung).sort((a,b)=>a.day-b.day);
+/* the wall holds both people's polaroids: theirs once I open my stocking, mine once they open theirs */
+const wallOf=(h,extra)=>[...h.recv.filter(m=>m.hung||(extra&&extra.has(m))).map(m=>({m,w:'recv'})),...h.sent.filter(m=>m.opened&&!m._pending).map(m=>({m,w:'sent'}))].sort((a,b)=>(a.m.day||0)-(b.m.day||0)||(a.w<b.w?-1:a.w>b.w?1:0));
 function wallSVG(h){
-  const un=S.day===25;const recv=hungOf(h).slice(0,40);
+  const un=S.day===25;const all=wallOf(h).slice(0,48),recv=all.map(x=>x.m),tot=all.length;
   const strings=STRINGS;
   const sag=4;let out='<defs><filter id="mosblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".45"/></filter></defs>';
   strings.forEach(([x0,x1,y],si)=>{out+=`<path d="M${x0} ${y}Q${(x0+x1)/2} ${y+sag*2} ${x1} ${y}" fill="none" stroke="#c8b07a" stroke-opacity=".55" stroke-width=".6"/><circle cx="${x0}" cy="${y}" r="1" fill="#c8b07a"/><circle cx="${x1}" cy="${y}" r="1" fill="#c8b07a"/>`;});
-  recv.forEach((m,k)=>{const {x,cx,yy}=wallSlot(k);
+  recv.forEach((m,k)=>{const {x,cx,yy}=wallSlot(k,tot);
     const rot=((k*37)%9-4).toFixed(1),sp=m.special,frame=MATS[m.mat]||MATS.ivory;
     const face=un
       ?`<g class="flip" style="animation-delay:${(k*.1).toFixed(2)}s"><rect x="${x}" y="${(yy+1.5).toFixed(1)}" width="11" height="13.6" fill="${frame}"/><image href="${m.img}" x="${x+1}" y="${(yy+2.5).toFixed(1)}" width="9" height="9" preserveAspectRatio="xMidYMid slice"/></g>`
@@ -2339,7 +2341,7 @@ function renderHouse(){
       ${seatTags(h)}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
       <button class="globe-btn${GLOBE_LOCKED?' locked':''}" data-act="globe" aria-label="스노우볼, ${GLOBE_LOCKED?'잠김':'서로의 위시리스트 열기'}">${globeSVG('rg',bodyOf(h))}</button>
     </div>
-    <div class="legend">${unhung?`<span class="lg-new">니트 양말이 부풀었어요 · 눌러서 ${unhung}개를 벽에 걸어요</span>`:''}<span>벨벳 양말 · 내가 ${esc(h.name)}에게<b>${h.sent.length}</b>${unopened?` (${ga(h.name)} 아직 안 연 것 ${unopened})`:''}</span><span>벽 · ${ga(h.name)} 보낸 추억<b>${hungOf(h).length}</b></span><span>레코드 · 함께 듣는 플레이리스트</span><span>스노우볼 · 서로 갖고 싶은 선물</span><span>머그잔 · 오늘의 코코아볼</span><span>트리 · 모은 쪽지<b>${Object.keys(cocoaOf(h).mine).length}</b></span>${S.day===25?`<span>선물 · 산타가 두고 간 것<b>${S.wishMine.filter(w=>w.c&&w.by===h.id).length}</b></span>`:''}</div>
+    <div class="legend">${unhung?`<span class="lg-new">니트 양말이 부풀었어요 · 눌러서 ${unhung}개를 벽에 걸어요</span>`:''}<span>벨벳 양말 · 내가 ${esc(h.name)}에게<b>${h.sent.length}</b>${unopened?` (${ga(h.name)} 아직 안 연 것 ${unopened})`:''}</span><span>벽 · 서로 걸어 둔 추억<b>${wallOf(h).length}</b></span><span>레코드 · 함께 듣는 플레이리스트</span><span>스노우볼 · 서로 갖고 싶은 선물</span><span>머그잔 · 오늘의 코코아볼</span><span>트리 · 모은 쪽지<b>${Object.keys(cocoaOf(h).mine).length}</b></span>${S.day===25?`<span>선물 · 산타가 두고 간 것<b>${S.wishMine.filter(w=>w.c&&w.by===h.id).length}</b></span>`:''}</div>
     ${hereLine(h)}
     <div class="actbar" role="group" aria-label="주요 행동">${btn}</div>
     ${d===0?`<p class="prep-note">지금은 집을 짓고 초대장을 보내는 시간이에요.<br>12월 1일 0시, 이 집의 첫 하루가 시작돼요.</p>`:birthdaySection(h)}
@@ -3110,13 +3112,13 @@ function openStocking(){
   const finish=()=>{h.recv.forEach(m=>{if(!m.hung){m.hung=true;m.justHung=true;}});save();if(CLOUD)cloudOpened(h);renderHouse();h.recv.forEach(m=>delete m.justHung);save();toast(`${ga(h.name)} 보낸 추억 ${fresh.length}개를 벽에 걸었어요`);
     setTimeout(()=>{const el=document.getElementById('recv-list');if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});},1100);};
   const room=$('.room'),st=$('#stk-me');if(reduce||!room||!room.animate){finish();return;}
-  const rr=room.getBoundingClientRect(),sr=st.getBoundingClientRect(),base=hungOf(h).length;
+  const rr=room.getBoundingClientRect(),sr=st.getBoundingClientRect(),all=wallOf(h,new Set(fresh)),tot=all.length;
   const sx=sr.left-rr.left+sr.width/2,sy=sr.top-rr.top+sr.height*.14;
   const svg0=st.querySelector('svg');svg0.animate([{transform:'scale(1)'},{transform:'scale(1.06,.94)'}],{duration:220,easing:'ease-in',fill:'forwards'});
   setTimeout(()=>{svg0.outerHTML=stockingSVG('','me',true,0);const sv=st.querySelector('svg');sv.animate([{transform:'scale(1.1,.92)'},{transform:'scale(.9,1.08)',offset:.35},{transform:'scale(1.05,.97)',offset:.62},{transform:'scale(.98,1.01)',offset:.82},{transform:'scale(1)'}],{duration:900,easing:'ease-out'});},220);
   const bd=st.querySelector('.badge');if(bd)bd.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.4)'}],{duration:300,fill:'forwards'});
   const pw=11/360*rr.width;
-  fresh.forEach((m,n)=>{const sl=wallSlot(base+n),tx=sl.cx/360*rr.width,ty=(sl.yy+8.3)/380*rr.height,dx=tx-sx,dy=ty-sy;
+  fresh.forEach((m,n)=>{const sl=wallSlot(all.findIndex(x=>x.m===m),tot),tx=sl.cx/360*rr.width,ty=(sl.yy+8.3)/380*rr.height,dx=tx-sx,dy=ty-sy;
     const p=document.createElement('div');p.className='flying-pol';p.style.width=pw+'px';p.innerHTML=`<img src="${m.mos}" alt="">`;p.style.left=(sx-pw/2)+'px';p.style.top=(sy-pw*.62)+'px';room.appendChild(p);
     p.animate([
       {transform:'translate(0,14px) scale(.7) rotate(0)',opacity:0,boxShadow:'0 10px 18px rgba(0,0,0,.55)'},
@@ -3311,9 +3313,9 @@ function act(a,t,h,e){
     case 'sound':audioUnlock();if(S.sound!==false&&!AUD.playing){if(S.screen==='house')houseMusic();else{AUD.kind='';sceneMusic();}t.textContent='♪ On';toast('배경음악을 켰어요');break;}S.sound=S.sound===false;save();if(S.sound===false)musicStop();else if(S.screen==='house')houseMusic();else sceneMusic();t.textContent=S.sound===false?'♪ Off':'♪ On';toast(S.sound===false?'배경음악을 껐어요':'배경음악을 켰어요');break;
     case 'lp-play':case 'lp-toggle':case 'lp-next':case 'lp-up':case 'lp-down':case 'lp-del':case 'lp-add':lpAct(a,t,h);break;
     case 'demo-claim':{const w=h.wishMine[Number(t.dataset.i)];w.c=true;h._newGift=true;save();closeModal();renderHouse();delete h._newGift;save();toast('누군가 산타가 되어 양말 아래 선물을 두고 갔어요');break;}
-    case 'wall':{const un=S.day===25;const recv=hungOf(h);
-      openModal(`${sheetHead('The Gallery Wall','벽에 걸린 추억')}<p class="hint-text" style="margin:0 0 16px">${un?`${ga(h.name)} 보낸 추억이 모두 열렸어요`:`${ga(h.name)} 보낸 추억이 하나씩 걸려요. 12월 25일에 모두 뒤집혀요`}</p>
-        ${recv.length?`<div class="grid3">${recv.map(m=>un?matCard(m,'recv'):envelope(m)).join('')}</div>`:'<p class="empty">아직 걸린 추억이 없어요.</p>'}`);break;}
+    case 'wall':{const un=S.day===25;const all=wallOf(h);
+      openModal(`${sheetHead('The Gallery Wall','벽에 걸린 추억')}<p class="hint-text" style="margin:0 0 16px">${un?`${wa(h.name)} 주고받은 추억이 모두 열렸어요`:`양말을 열면 서로의 추억이 하나씩 걸려요. 12월 25일에 모두 뒤집혀요`}</p>
+        ${all.length?`<div class="grid3">${all.map(({m,w})=>un?matCard(m,w):envelope(m)).join('')}</div>`:'<p class="empty">아직 걸린 추억이 없어요.</p>'}`);break;}
     case 'wlink':{h.wishTheirs[Number(t.dataset.i)].v=true;save();setTimeout(renderWish,600);break;}
     case 'wtab':wtab=t.dataset.v;renderWish();break;
     case 'claim':{const w=h.wishTheirs[Number(t.dataset.i)];w.c=true;w.by=w.by||h.id;}save();renderWish();toast(`산타가 선물을 가지고 출발했어요. ${h.name}에겐 비밀이에요`);break;
