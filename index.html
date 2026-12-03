@@ -693,6 +693,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .tc-st{font-size:12px;color:var(--muted)}
 .tc-go{color:var(--champagne);font-family:var(--font-display);font-size:18px}
 .tele-q{font-family:var(--font-scene);font-size:17px;line-height:1.7;text-align:center;margin:6px 0 18px;word-break:keep-all}
+.qa-box{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}.qa-box textarea{width:100%;box-sizing:border-box;border:1px solid rgba(140,47,58,.3);background:rgba(255,255,255,.45);border-radius:4px;padding:10px;font:inherit;font-size:14.5px;color:#2b2119;resize:none}
+.qa-ans{margin:12px 0 4px;text-align:left}.qa-ans p{margin:0 0 8px;font-size:14.5px;color:#2b2119;line-height:1.55}.qa-ans small{display:block;font-size:11.5px;color:#8c2f3a;letter-spacing:.06em}.qa-ans em{font-style:normal;color:#8a7a6a}
 .tele-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tele-pick{border:1px solid var(--line);background:none;padding:13px 10px;font-size:14px;border-radius:2px;font-family:var(--font-serif-ko)}
 .tele-pick:last-child:nth-child(odd){grid-column:1/-1}
@@ -1157,7 +1159,24 @@ function cocoaOrder(h){
     Object.defineProperty(h,'_cocoaOrder',{value:idx,enumerable:false,writable:true});}
   return h._cocoaOrder;
 }
-function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}const n=cocoaPool(h)[cocoaOrder(h)[d-1]];return {kind:n[0],text:n[1],extra:n[2]||null};}
+/* from 5 Dec the mix is: lucky 21%, question 33%, fortune 25%, emoji 8%, mission 5% (+ telepathy 8% on top) */
+const COCOA_SWITCH=5,COCOA_W=[['q',33],['f',25],['l',21],['e',8],['m',5]];
+function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h),old=cocoaOrder(h),used=new Set(old.slice(0,COCOA_SWITCH-1)),R=rng(hash('cocoa2:'+h.id));
+  const lists={};pool.forEach((n,i)=>{if(!used.has(i))(lists[n[0]]=lists[n[0]]||[]).push(i);});
+  Object.values(lists).forEach(a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}});
+  const plan={};for(let d=COCOA_SWITCH;d<=24;d++){const tot=COCOA_W.reduce((t,[k,w])=>t+((lists[k]||[]).length?w:0),0);let x=R()*tot,k='q';
+    for(const [kk,w] of COCOA_W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
+  Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
+function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}const i=d<COCOA_SWITCH?cocoaOrder(h)[d-1]:cocoaPlan(h)[d];const n=cocoaPool(h)[i!=null?i:cocoaOrder(h)[d-1]];return {kind:n[0],text:n[1],extra:n[2]||null};}
+/* answers to "today's question": each person writes one; the other's shows once you have answered too */
+function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
+const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
+async function qaSend(){const h=H(),d=rDay(),q=qaOf(h);if(q.mine[d]!=null||!(d>=1&&d<=24))return;
+  const el=$('#qaInput');const v=(el&&el.value||'').trim().slice(0,120);if(!v){toast('한 줄이라도 적어 주세요');return;}
+  const bt=$('#qaSend');if(bt)bt.disabled=true;
+  if(CLOUD){const {error}=await sb.from('daily_answer').insert({house_id:h.id,day:d,answer:v});if(error&&!/duplicate/i.test(error.message)){toast(errKo(error));if(bt)bt.disabled=false;return;}pingHouse();try{const r=await sb.rpc('answer_state');if(!r.error)(r.data||[]).forEach(x=>{if(x.house_id===h.id&&x.day===d&&x.author!==ME.id)q.theirs[d]=x.answer;});}catch(e){}}
+  else if(q.theirs[d]==null&&hash(h.id+d)%3)q.theirs[d]=QA_DEMO[hash(h.id+':qa:'+d)%QA_DEMO.length];
+  q.mine[d]=v;save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}toast('답을 남겼어요');}
 function cocoaFx(h,d){const y=d===25?cocoaNote(h,24):d>1&&d<25?cocoaNote(h,d-1):null;return y&&y.kind==='l'?y.extra:null;}
 function cocoaOf(h){S.cocoa=S.cocoa||{};const c=S.cocoa[h.id]=S.cocoa[h.id]||{mine:{},theirs:{}};c.mine=c.mine||{};c.theirs=c.theirs||{};return c;}
 function cocoaOpened(h,d){const c=cocoaOf(h);return {me:!!c.mine[d],them:!!c.theirs[d]};}
@@ -1276,9 +1295,12 @@ function noteCard(h,d){
     body+=`<div class="tele-picks" role="group" aria-label="답 고르기">${n.choices.map((x,i)=>`<button class="tele-pick${mine===i?' on':''}" data-act="tele-pick" data-i="${i}"${mine!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>
       <p class="cs-sub">${mine==null?`${wa(h.name)} 같은 코코아볼을 받았어요. 서로의 답은 안 보이고, 한 번 고르면 바꿀 수 없어요.`:'별에 맡겼어요. 내일 아침, 집 문을 열면 통했는지 알려 드려요.'}</p>`;}
   if(n.kind==='l')body+=`<p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;
+  if(n.kind==='q'){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d];
+    body+=mine==null?`<div class="qa-box"><textarea id="qaInput" maxlength="120" rows="2" placeholder="나의 답을 적어 주세요"></textarea><button class="btn gold" id="qaSend" data-act="qa-send">답하기</button></div><p class="cs-sub">${ga(h.name)} 쓴 답은 내가 답하면 보여요.</p>`
+      :`<div class="qa-ans"><p><small>나</small>${esc(mine)}</p><p><small>${esc(h.name)}</small>${them!=null?esc(them):`<em>아직 답하지 않았어요</em>`}</p></div>`;}
   const together=o.them&&o.me?`<p class="cs-together">${esc(h.name)}도 오늘 이 쪽지를 열었어요 ✦</p>`:'';
   return `<div class="cs-paper"><p class="caps">${COCOA_KIND[n.kind]} · ${COCOA_KO[n.kind]}</p>${body}${together}
-    ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
+    ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)&&(n.kind!=='q'||qaOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
 }
 async function cocoaMark(h,d){
   const c=cocoaOf(h);if(c.mine[d])return true;
@@ -1297,7 +1319,7 @@ function closeCocoa(){if(!CS)return;const {el}=CS;el.classList.remove('in');el.c
 function openTreeNotes(){
   const h=H(),c=cocoaOf(h);const days=[];for(let k=1;k<=Math.min(24,S.day);k++)if(c.mine[k])days.push(k);
   openModal(`${sheetHead('The Tree','트리에 걸린 쪽지')}<p class="hint-text" style="margin-top:-4px">코코아볼에서 나온 쪽지가 오너먼트가 되어 걸려요.<br>둘 다 연 날에는 쪽지에 ✦ 표시가 붙어요.</p>
-    ${days.length?`<div class="tree-notes">${days.reverse().map(k=>{const n=cocoaNote(h,k),o=cocoaOpened(h,k),tp=n.kind==='t'?teleOf(h):null,extra=tp&&tp.mine[k]!=null?`<p class="tn-x">나: ${esc(n.choices[tp.mine[k]])}${tp.theirs[k]!=null&&tp.theirs[k]>=0&&k<S.day?` · ${esc(h.name)}: ${esc(n.choices[tp.theirs[k]])}${tp.theirs[k]===tp.mine[k]?' ✦':''}`:''}</p>`:'';
+    ${days.length?`<div class="tree-notes">${days.reverse().map(k=>{const n=cocoaNote(h,k),o=cocoaOpened(h,k),tp=n.kind==='t'?teleOf(h):null,qa=n.kind==='q'?qaOf(h):null,extra=qa&&qa.mine[k]!=null?`<p class="tn-x">나: ${esc(qa.mine[k])}${qa.theirs[k]!=null?` · ${esc(h.name)}: ${esc(qa.theirs[k])}`:''}</p>`:tp&&tp.mine[k]!=null?`<p class="tn-x">나: ${esc(n.choices[tp.mine[k]])}${tp.theirs[k]!=null&&tp.theirs[k]>=0&&k<S.day?` · ${esc(h.name)}: ${esc(n.choices[tp.theirs[k]])}${tp.theirs[k]===tp.mine[k]?' ✦':''}`:''}</p>`:'';
       return `<div class="tn"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p><p>${esc(n.text)}</p>${extra}</div>`;}).join('')}</div>`
       :`<p class="empty">아직 걸린 오너먼트가 없어요. 머그잔의 코코아볼을 열어 보세요.</p>`}`);
 }
@@ -1614,7 +1636,8 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
     {const r=await sb.rpc('daily_state');if(!r.error){const C={},T={};houses.forEach(h=>{C[h.id]={mine:{},theirs:{}};const ot=(S.tele||{})[h.id]||{};T[h.id]={mine:{},theirs:{},seen:ot.seen||0};});
       (r.data||[]).forEach(x=>{const me=x.author===ME.id;if(x.kind==='cocoa'&&C[x.house_id])C[x.house_id][me?'mine':'theirs'][x.day]={};
         if(x.kind==='tele'&&T[x.house_id])T[x.house_id][me?'mine':'theirs'][x.day]=x.pick==null?-1:x.pick;});S.cocoa=C;S.tele=T;}}
-    const changed=sig!==S._sig||JSON.stringify([S.cocoa,S.tele])!==S._sig2;S._sig=sig;S._sig2=JSON.stringify([S.cocoa,S.tele]);S.houses=houses;S.day=realDay();
+    {const r=await sb.rpc('answer_state');if(!r.error){const Q={};houses.forEach(h=>Q[h.id]={mine:{},theirs:{}});(r.data||[]).forEach(x=>{if(Q[x.house_id])Q[x.house_id][x.author===ME.id?'mine':'theirs'][x.day]=x.answer;});S.qa=Q;}}
+    const changed=sig!==S._sig||JSON.stringify([S.cocoa,S.tele,S.qa])!==S._sig2;S._sig=sig;S._sig2=JSON.stringify([S.cocoa,S.tele,S.qa]);S.houses=houses;S.day=realDay();
     if(S.houseId&&!H()){S.houseId=null;S.screen='village';}
     save();return changed;
   })().catch(e=>{toast(errKo(e));return false;}).finally(()=>{pulling=null;});
@@ -3379,6 +3402,7 @@ function act(a,t,h,e){
     case 'tree':if(S.day===0){toast('트리는 12월 1일부터 쪽지로 하나씩 채워져요');break;}openTreeNotes();break;
     case 'tele':openTele();break;
     case 'tele-pick':telePick(Number(t.dataset.i));break;
+    case 'qa-send':qaSend();break;
     case 'paper':case 'floor':case 'sofa':decoOf(h)[a]=t.dataset.v;save();renderHouseKeepModal();break;
     case 'roof':h.roof=t.dataset.v;save();renderHouseKeepModal();toast(`지붕을 ${ROOF[h.roof][0]}${batchim(ROOF[h.roof][0])?'으로':'로'} 바꿨어요`);break;
     case 'crown':h.crown=t.dataset.v;save();renderHouseKeepModal();break;
