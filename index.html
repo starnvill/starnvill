@@ -840,7 +840,7 @@ const HCOL={love:{red:['레드','#8e1c2e'],pink:['핑크','#d0849c']},
   friend:{green:['그린','#3d4a32'],brown:['브라운','#56382a'],ivory:['아이보리','#cfc4a8']}};
 const bodyOf=h=>{const m=HCOL[h.rel];if(!m)return REL[h.rel].body;return (m[h.color]||Object.values(m)[0])[1];};
 /* this account may change a house colour any time (the database checks this too) */
-const COLOR_ADMINS=['hxrnag@gmail.com','hannah3014@nate.com'];
+const COLOR_ADMINS=['hxrnag@gmail.com'];
 const colorAdmin=()=>typeof ME!=='undefined'&&!!ME&&COLOR_ADMINS.includes(String(ME.email||'').toLowerCase());
 const canRecolor=h=>!!HCOL[h.rel]&&(!h.color||colorAdmin());
 /* front door colour that suits each house colour: [door, panel lines] */
@@ -1456,7 +1456,7 @@ let PRE=false;   // true while an early starter uses the app before December
 // early-start and walk-through powers (?early, ?tester) work only for harang14@gmail.com, hannah3014@nate.com and the people sharing a house with them; the server decides (demo_ok)
 let DEMO_OK=false,demoKey='';
 async function checkDemo(){if(!sb||!ME){DEMO_OK=false;demoKey='';return;}const key=ME.id+':'+S.houses.map(h=>h.id).join(',');if(key===demoKey)return;
-  try{const r=await sb.rpc('demo_ok');DEMO_OK=!r.error&&r.data===true;demoKey=key;}catch(e){DEMO_OK=false;}
+  DEMO_OK=false;demoKey=key;try{localStorage.removeItem('snv-tester');localStorage.removeItem('snv-early');}catch(e){}  // walk-through access ended 3 Dec
   {const k=kstParts(),dec=k.y>2026||k.m===12;MEM_LOCKED=GLOBE_LOCKED=!(DEMO_OK||dec);}document.body.classList.toggle('demo-ok',DEMO_OK);if(DEMO_OK)try{fillDemo();}catch(e){}}
 function realDay(){const k=kstParts();PRE=false;if(k.y>2026||(k.m===12&&k.d>=25))return 25;if(k.m===12)return k.d;if(!DEMO_OK)return 0;const t=testerDay();if(t)return t;if(earlyOn()){PRE=true;return 1;}return 0;}
 // ?early lets one person start for real before December (memories, birthdays, wishes, letters); ?noearly turns it off
