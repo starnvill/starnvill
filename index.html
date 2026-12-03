@@ -1245,14 +1245,14 @@ function mugSVG(h){
 /* lucky things that happen the day after a lucky note */
 function fxWindowFill(fx){return fx==='sunset'?'url(#fxSunset)':fx==='pink'?'url(#fxPink)':'url(#nightw)';}
 const FX_DEFS=`<linearGradient id="fxSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2350"/><stop offset=".55" stop-color="#b5536a"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
-   <linearGradient id="fxPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a48"/><stop offset=".5" stop-color="#6c4396"/><stop offset="1" stop-color="#e3a2c8"/></linearGradient>`;
+   <linearGradient id="fxPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f33"/><stop offset=".55" stop-color="#3a2468"/><stop offset="1" stop-color="#7a3f86"/></linearGradient>`;
 function fxSVG(fx){
   if(fx==='meteor')return `<g clip-path="url(#winL)"><path class="meteor" d="M58 70L36 92" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g><g clip-path="url(#winR)"><path class="meteor m2" d="M350 64L326 88" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>`;
   if(fx==='santa')return `<g clip-path="url(#winR)"><g class="santa-fly"><path d="M0 0Q6 4 14 1L16 -2H22L20 2Q12 8 2 5Z" fill="#0b1226"/><path d="M-14 -3l4-3 3 2 4-3 2 3-5 2-3-1-3 2Z M-26 -6l4-3 3 2 4-3 2 3-5 2-3-1-3 2Z" fill="#0b1226"/><path d="M-12 -2L2 1" stroke="#0b1226" stroke-width=".5"/><circle cx="-27" cy="-6" r=".9" fill="#ff6b5b"/></g></g>`;
   if(fx==='lights'){let b='',k=0;[[70,52,126,58],[126,58,180,50],[180,50,234,58],[234,58,290,52]].forEach(([x0,y0,x1,y1])=>{for(let t=.1;t<1;t+=.2){const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*6;b+=`<g class="bulb b${k++%3}"><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="1.6" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}"/><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="4" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}" opacity=".18"/></g>`;}});
     return `<g class="fx-lights"><path d="M70 52Q98 64 126 58Q153 58 180 50Q207 58 234 58Q262 64 290 52" fill="none" stroke="#3b3326" stroke-width=".7"/>${b}</g>`;}
   if(fx==='cat')return `<g class="fx-cat" transform="translate(40 26)"><ellipse cx="88" cy="283" rx="13" ry="6" fill="#2b2622"/><circle cx="99" cy="279" r="5" fill="#2b2622"/><path d="M95.5 275.5L96.5 271.5L99 274.5M102.5 275.5L101.5 271.5L99.2 274.3" fill="#2b2622"/><path d="M76 285Q70 288 76 290Q86 291 92 288" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/><path d="M97 279.5h1.6M100.4 279.5H102" stroke="#c8b07a" stroke-width=".5" opacity=".7"/></g>`;
-  if(fx==='warm')return `<rect width="360" height="380" fill="url(#warm)" opacity=".9"/><ellipse cx="180" cy="230" rx="70" ry="40" fill="#f0a650" opacity=".08"/>`;
+  if(fx==='warm')return `<ellipse cx="180" cy="250" rx="95" ry="55" fill="#f0a650" opacity=".1"/><ellipse cx="180" cy="255" rx="55" ry="30" fill="#ffb75e" opacity=".12"/>`;
   return '';
 }
 function fxNote(fx){return {meteor:'어젯밤 행운 쪽지대로, 창밖에 별똥별이 지나가요',sunset:'행운 쪽지대로, 오늘 창밖은 노을빛이에요',santa:'쉿, 창밖을 봐요. 산타가 지나가고 있어요',pink:'오늘 밤하늘은 분홍과 보라예요',lights:'누군가 이 집에 작은 불빛들을 걸어 두었어요',snow:'함박눈이 내리는 날이에요',cat:'소파에 작은 손님이 잠들어 있어요',warm:'오늘은 벽난로가 유난히 따뜻해요'}[fx]||'';}
