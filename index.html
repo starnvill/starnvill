@@ -558,9 +558,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .r-top{top:0}
 .r-bot{top:9px;animation:rollDown 4.4s cubic-bezier(.42,0,.58,1) 1.5s forwards}
 @keyframes rollDown{to{top:calc(100% - 18px)}}
-.dev-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:22px}.dev-foot .dev-sign{margin:0}
-.dev-scroll .wax{flex:0 0 58px;width:58px;height:58px;transform:rotate(-10deg);filter:drop-shadow(0 2px 2px rgba(60,20,20,.35));animation:waxIn .8s cubic-bezier(.3,1.6,.5,1) 5.2s both}
-@keyframes waxIn{from{opacity:0;transform:scale(1.5) rotate(-10deg)}to{opacity:1;transform:rotate(-10deg)}}
+.dev-scroll .wax{position:absolute;left:50%;top:-12px;width:64px;height:64px;margin-left:-32px;z-index:3;filter:drop-shadow(0 2px 2px rgba(50,15,15,.4));animation:waxIn .7s cubic-bezier(.3,1.6,.5,1) .6s both}
+@keyframes waxIn{from{opacity:0;transform:scale(1.4) rotate(-8deg)}to{opacity:1;transform:rotate(-8deg)}}
 .dev-letter{padding-top:52px}
 .dev-sign{text-align:right;margin:22px 0 0;white-space:normal;line-height:1.8;color:#5e1f29}
 .dev-ps{margin:18px 0 0;padding-top:14px;border-top:1px dashed rgba(94,31,41,.3);font-size:12.5px;white-space:normal;color:#5b4a3c}
@@ -2768,7 +2767,7 @@ function renderEnding(){
   const lit=EN<2?houses:EN===2?Math.ceil(houses/2):0;
   let body;
   if(p.last)body=`<div class="end-text end-last"><p class="caps">A Letter from the Developer</p><h2>개발자의 편지</h2>
-     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div><div class="letter-paper dev-letter">${esc(DEV_LETTER)}<div class="dev-foot">${waxSeal()}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p></div><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final">Wish you a Merry Christmas</p></div><div class="roller r-bot" aria-hidden="true"></div></div>
+     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final">Wish you a Merry Christmas</p></div><div class="roller r-bot" aria-hidden="true"></div></div>
      <p class="end-see">See you next December</p>
      <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><button class="link-btn" data-act="end-close">마을 둘러보기</button></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
