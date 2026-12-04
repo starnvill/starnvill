@@ -1321,19 +1321,22 @@ const FORT_SETS=[
  {q:'지금 마음이 가는 동물은?',o:[['고양이','','조금 느긋해도 괜찮은 날. 쉬어 가는 사이에 좋은 소식이 와요.'],['여우','','눈치와 재치가 빛나는 날. 상대의 작은 변화를 알아채면 마음이 가까워져요.'],['곰','','든든한 기운이 함께해요. 누군가 기대 오면 꼭 안아 주세요.'],['토끼','','설레는 기운이 톡톡 튀어요. 오늘 생긴 약속은 꼭 지켜져요.']]},
  {q:'지금 바라보고 싶은 쪽은?',o:[['동쪽','','새로운 시작의 기운. 오늘 처음 해 보는 일이 잘 풀려요.'],['서쪽','','마무리의 기운. 미뤄 둔 연락을 끝내면 마음이 가벼워져요.'],['남쪽','','뜨거운 기운. 먼저 다가가는 사람에게 복이 와요.'],['북쪽','','깊고 차분한 기운. 오늘 밤 꾸는 꿈을 꼭 기억해 두세요.']]},
  {q:'떠오르는 숫자 하나를 골라요',o:[['1','','하나는 시작의 숫자. 오늘 먼저 연락하는 쪽이 운을 가져가요.'],['3','','셋은 조화의 숫자. 서운한 일이 있어도 금세 풀려요.'],['7','','일곱은 행운의 숫자. 생각지도 못한 선물이 찾아와요.'],['9','','아홉은 완성의 숫자. 미뤄 둔 일 하나를 끝낼 운이 있어요.']]}];
-const fortSet=(h,d)=>FORT_SETS[hash(h.id+':fs:'+d)%FORT_SETS.length];
+const fortSet=(h,d)=>FORT_SETS[hash('fs:'+d)%FORT_SETS.length];  // same question for everyone that day
+/* one fortune per person per day: if it was read in another house, reuse it */
+function myFortToday(d,except){for(const x of S.houses){if(x===except)continue;try{const n=cocoaNote(x,d);const m=n&&n.kind==='f'?qaOf(x).mine[d]:null;if(m!=null)return {house:x,label:m};}catch(e){}}return null;}
 const fortOf=(set,label)=>set.o.find(x=>x[0]===label);
-function fortHTML(h,d){const set=fortSet(h,d),q=qaOf(h),mine=q.mine[d],them=q.theirs[d];
+function fortHTML(h,d){const set=fortSet(h,d),q=qaOf(h);let mine=q.mine[d],them=q.theirs[d],from=null;
+  if(mine==null){const o=myFortToday(d,h);if(o){from=o.house;mine=o.label;const i=set.o.findIndex(x=>x[0]===mine);if(i>=0)setTimeout(()=>fortPick(d,i,true),0);}}
   if(mine==null)return `<p class="cs-text">${esc(set.q)}</p><div class="fort-picks${set.cards?' cards':''}">${set.o.map((x,i)=>`<button class="fort-pick" data-act="fort-pick" data-d="${d}" data-i="${i}"${x[1]&&x[1][0]==='#'?` style="--fc:${x[1]}"`:''}>${set.cards?'<span class="fc-back">✦</span>':''}${esc(x[0])}</button>`).join('')}</div><p class="cs-sub">마음이 가는 대로 하나만 골라요.</p>`;
   const m=fortOf(set,mine)||set.o[0],t=them!=null?fortOf(set,them):null;
-  return `<p class="cs-sub fq">${esc(set.q)}</p><div class="fort-res"><p class="fr-pick">나 · ${esc(set.cards?m[1]:m[0])}</p><p class="fr-text">${esc(m[2])}</p></div>
+  return `${from?`<p class="cs-sub">오늘의 운세는 하루에 한 번. ${esc(from.name)}네 집에서 이미 봤어요.</p>`:''}<p class="cs-sub fq">${esc(set.q)}</p><div class="fort-res"><p class="fr-pick">나 · ${esc(set.cards?m[1]:m[0])}</p><p class="fr-text">${esc(m[2])}</p></div>
     ${t?`<div class="fort-res them"><p class="fr-pick">${esc(h.name)} · ${esc(set.cards?t[1]:t[0])}</p><p class="fr-text">${esc(t[2])}</p></div>`:`<p class="cs-sub">${ga(h.name)} 고르면 여기에 함께 보여요.</p>`}
     <p class="cs-sub fr-star">✦ ${esc(cocoaNote(h,d).text)}</p>`;}
-async function fortPick(d,i){const h=H(),set=fortSet(h,d),opt=set.o[i];if(!opt)return;const q=qaOf(h);if(q.mine[d]!=null)return;
+async function fortPick(d,i,quiet){const h=H(),set=fortSet(h,d),opt=set.o[i];if(!opt)return;const q=qaOf(h);if(q.mine[d]!=null)return;
   q.mine[d]=opt[0];
   if(CLOUD){const {error}=await sb.from('daily_answer').insert({house_id:h.id,day:d,answer:opt[0]});if(error&&!/duplicate/i.test(error.message)){q.mine[d]=undefined;delete q.mine[d];toast(errKo(error));return;}pingHouse();try{const r=await sb.rpc('answer_state');if(!r.error)(r.data||[]).forEach(x=>{if(x.house_id===h.id&&x.day===d&&x.author!==ME.id)q.theirs[d]=x.answer;});}catch(e){}}
   else if(q.theirs[d]==null&&hash(h.id+d)%2)q.theirs[d]=set.o[hash(h.id+':fp:'+d)%set.o.length][0];
-  save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
+  save();if(quiet)return;if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
 function noteCard(h,d){
   const n=cocoaNote(h,d),o=cocoaOpened(h,d);if(!n)return '';
   let body=n.kind==='f'?fortHTML(h,d):`<p class="cs-text">${esc(n.text)}</p>`;
