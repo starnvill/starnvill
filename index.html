@@ -670,7 +670,9 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .cs-hint{font-size:12.5px;color:var(--muted);margin-top:10px;font-family:var(--font-serif-ko)}
 .cs-note{opacity:0;transform:translateY(26px) scale(.96);pointer-events:none;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.9,.3,1)}
 .cs-note.show{opacity:1;transform:none;pointer-events:auto}
-.cs-paper{margin:4px auto 0;max-width:340px;background:#f3ecdf;color:#2b2119;padding:24px 22px 20px;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.5);position:relative}
+.cs-orn{position:absolute;left:50%;top:-46px;width:56px;height:80px;margin-left:-28px;transform-origin:50% 0;animation:ornSwing 3.2s ease-in-out infinite;pointer-events:none}.cs-orn svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+@keyframes ornSwing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.cs-paper{margin:4px auto 0;max-width:340px;background:#f3ecdf;color:#2b2119;padding:46px 22px 20px;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.5);position:relative}
 .cs-paper:before{content:'';position:absolute;inset:6px;border:1px solid rgba(140,47,58,.22);pointer-events:none}
 .cs-paper .caps{color:#8c2f3a}
 .cs-paper .tele-picks{margin:14px 0 4px}.cs-paper .tele-pick{color:#2b2119;border-color:rgba(140,47,58,.28);background:rgba(255,255,255,.35)}.cs-paper .tele-pick:hover:not(:disabled){border-color:#8c2f3a}.cs-paper .tele-pick.on{color:#8c2f3a;border-color:#8c2f3a;background:rgba(140,47,58,.07)}
@@ -1343,7 +1345,8 @@ function noteCard(h,d){
     body+=mine==null?`<div class="qa-box"><textarea id="qaInput" maxlength="120" rows="3" placeholder="${n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요'}"></textarea><button class="btn gold" id="qaSend" data-act="qa-send">답하기</button></div><p class="cs-sub">${ga(h.name)} 쓴 답은 내가 답하면 보여요.</p>`
       :`<div class="qa-ans"><p><small>나</small>${esc(mine)}</p><p><small>${esc(h.name)}</small>${them!=null?esc(them):`<em>아직 답하지 않았어요</em>`}</p></div>`;}
   const together=o.them&&o.me?`<p class="cs-together">${esc(h.name)}도 오늘 이 쪽지를 열었어요 ✦</p>`:'';
-  return `<div class="cs-paper"><p class="caps">${COCOA_KIND[n.kind]} · ${COCOA_KO[n.kind]}</p>${body}${together}
+  const [ok,og]=ornKind(h,d);
+  return `<div class="cs-paper"><div class="cs-orn" aria-label="트리에 걸릴 오너먼트"><svg viewBox="-6 -11 12 17" aria-hidden="true">${ORN_DEFS}<path d="M0 -11V-5" stroke="#c8b07a" stroke-width=".45"/>${ok==='star'||ok==='bow'?'<path d="M0 -5V-3" stroke="#c8b07a" stroke-width=".45"/>':''}${ornSVG(0,0,ok,og)}</svg></div><p class="caps">${COCOA_KIND[n.kind]} · ${COCOA_KO[n.kind]}</p>${body}${together}
     ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)&&((n.kind!=='q'&&n.kind!=='f')||qaOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
 }
 async function cocoaMark(h,d){
@@ -3361,7 +3364,11 @@ function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);W=window.in
   stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:Math.random()*.9+.2,p:Math.random()*6}));
   flakes=Array.from({length:Math.round(W/6)},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.3+.35,v:Math.random()*.75+.4,w:Math.random()*6}));drawSky(0);drawSnow(0);}
 function drawSky(t){
-  const g=cx.createLinearGradient(0,0,0,Ht);g.addColorStop(0,'#05091a');g.addColorStop(.65,'#0c1530');g.addColorStop(1,'#16224a');cx.fillStyle=g;cx.fillRect(0,0,W,Ht);
+  let f=null;try{f=S.screen==='sky'&&S.day<25&&H()?cocoaFx(H(),S.day):null;}catch(e){}
+  const g=cx.createLinearGradient(0,0,0,Ht);
+  if(f==='sunset'){g.addColorStop(0,'#141a40');g.addColorStop(.45,'#4a3466');g.addColorStop(.75,'#b8625e');g.addColorStop(1,'#f0a868');}
+  else if(f==='pink'){g.addColorStop(0,'#140f33');g.addColorStop(.55,'#3a2468');g.addColorStop(1,'#7a3f86');}
+  else{g.addColorStop(0,'#05091a');g.addColorStop(.65,'#0c1530');g.addColorStop(1,'#16224a');}cx.fillStyle=g;cx.fillRect(0,0,W,Ht);
   for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}
   cx.globalAlpha=1;
 }
