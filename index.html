@@ -762,6 +762,14 @@ a.btn.buy{text-decoration:none;display:inline-block}
 /* sofa stars: every ~3s one move, picked at random (JS sets .m-<move> on .sofa-people) */
 .sofa-people .sitter,.sofa-people .smug{transform-box:fill-box}
 .sofa-people .sitter{transform-origin:50% 100%}
+.fx-watch .sitter{animation:fxBob 2.6s ease-in-out infinite}.fx-watch g:nth-of-type(4) .sitter{animation-delay:-1.3s}
+@keyframes fxBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-2px) rotate(-2deg)}60%{transform:translateY(-.6px) rotate(1.5deg)}}
+.fx-watch .sdots,.fx-watch .sbig,.fx-watch .shappy{transform:translate(var(--lx,0),var(--ly,0))}
+.fx-watch.wow .sdots{opacity:0}.fx-watch.wow .sbig{opacity:1}
+.fx-watch.cozy .sdots{opacity:0}.fx-watch.cozy .shappy{opacity:1}
+.fx-watch .ssp path{animation:fxTw 3.2s ease-in-out infinite}.fx-watch .ssp .p2{animation-delay:-1.1s}.fx-watch .ssp .p3{animation-delay:-2.2s}
+@keyframes fxTw{0%,100%{opacity:0}45%,55%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.fx-watch .sitter,.fx-watch .ssp path{animation:none}}
 .sofa-people .smug{transform-origin:center}
 .sofa-people .snote,.sofa-people .ssp path{transform-box:fill-box;transform-origin:center}
 @keyframes mLook{0%,100%{transform:translate(0,0)}15%,85%{transform:translate(var(--dx),0)}}
@@ -1509,11 +1517,18 @@ function starBadge(idx,size=28){return `<svg class="star-badge" viewBox="0 0 40 
 /* sofa stars: a move (~2.6s) then a 3s rest, so one every 5.6 seconds, at random, never the same twice in a row */
 const STAR_MOVES={both:['smile','talk','surprise','lean','wink','sip','sway','sparkle'],alone:['doze','sip','sway','look','yawn','sparkle']};
 let starLast='';
-setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room .sofa-people');if(!g)return;
+setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room .sofa-people');if(!g||g.classList.contains('fx-watch'))return;
   const pool=STAR_MOVES[g.classList.contains('both')?'both':'alone'].filter(x=>x!==starLast);const m=pool[Math.floor(Math.random()*pool.length)];starLast=m;
   [...g.classList].filter(c=>c.startsWith('m-')).forEach(c=>g.classList.remove(c));void g.getBoundingClientRect();g.classList.add('m-'+m);},5600);
+/* on a lucky day the stars get up and go to see it: windows for skies, the fireplace for warmth, the lights above */
+const FX_WATCH={sunset:['L','wow'],pink:['L','wow'],meteor:['L','wow'],snow:['L','wow'],santa:['R','wow'],lights:['U','wow'],warm:['F','cozy'],cat:['C','cozy']};
 function sofaSVG(h){
-  const them=hereThem(h);
+  const them=hereThem(h),fx=cocoaFx(h,S.day),w=fx&&FX_WATCH[fx];
+  if(w&&w[0]!=='C'){const P={L:[[30,148],[56,168],-1.1,-.3],R:[[330,148],[304,168],1.1,-.3],U:[[96,168],[124,186],.5,-1.3],F:[[150,262],[210,262],0,0]}[w[0]];
+    const lx=w[0]==='F'?null:P[2];
+    const fig=(c,idx,me)=>`<g style="--lx:${(lx!=null?lx:(me?1:-1))}px;--ly:${P[3]}px">${starFig(c[0],idx,me,false,c[1])}</g>`;
+    return `<g class="sofa-people fx-watch ${w[1]}${them?' both':' alone'}"><g>${PILLOW}</g><g transform="translate(46 0)">${PILLOW}</g>${fig(P[0],myStar(),true)}${them?fig(P[1],theirStar(h),false):''}</g>`;}
+  if(w&&w[0]==='C')return `<g class="sofa-people fx-watch cozy${them?' both':' alone'}" style="--lx:1px;--ly:.2px">${starFig(45,myStar(),true)}${them?starFig(89,theirStar(h),false):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
   return `<g class="sofa-people${them?' both':' alone'}">${starFig(45,myStar(),true)}${them?starFig(89,theirStar(h),false):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
 }
 function starGrid(act){const cur=myStar();return `<div class="ob-stars" role="radiogroup" aria-label="별 색">${STARS.map(([n],i)=>`<button type="button" role="radio" aria-checked="${i===cur}" aria-label="${n} 별" class="${i===cur?'on':''}" data-act="${act}" data-v="${i}">${starBadge(i,30)}</button>`).join('')}</div><p class="ob-starname">${starOf(cur)[0]} 별</p>`;}
