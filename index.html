@@ -695,6 +695,15 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .tc-st{font-size:12px;color:var(--muted)}
 .tc-go{color:var(--champagne);font-family:var(--font-display);font-size:18px}
 .tele-q{font-family:var(--font-scene);font-size:17px;line-height:1.7;text-align:center;margin:6px 0 18px;word-break:keep-all}
+.fort-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}.fort-picks.cards{grid-template-columns:1fr 1fr 1fr}
+.fort-pick{border:1px solid rgba(140,47,58,.35);background:rgba(255,255,255,.4);border-radius:6px;padding:11px 6px;font:inherit;font-size:14.5px;color:#2b2119;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.fort-pick[style]::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--fc);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.fort-picks.cards .fort-pick{flex-direction:column;aspect-ratio:2/3;background:linear-gradient(160deg,#1c2a55,#0b1430);color:#c8b07a;border-color:#c8b07a;font-size:12px}
+.fc-back{font-size:22px;color:#f2d68a}
+.fort-res{text-align:left;margin:10px 0 0;padding:10px 12px;border-left:2px solid #8c2f3a;background:rgba(140,47,58,.06)}.fort-res.them{border-left-color:#c8a35a}
+.fr-pick{margin:0 0 4px;font-size:12px;letter-spacing:.06em;color:#8c2f3a}.fort-res.them .fr-pick{color:#9c7c3c}.fr-text{margin:0;font-size:15px;line-height:1.6;color:#2b2119}
+.fq{margin:0 0 6px}.fr-star{margin-top:12px}
+.tn-f .cs-text,.tn-f .fr-text{color:var(--cream)}.tn-f .fort-res{background:rgba(239,232,218,.05)}.tn-f .fort-pick:not([style]){color:var(--cream);background:rgba(239,232,218,.06)}.tn-f .fort-pick[style]{color:var(--cream);background:rgba(239,232,218,.06)}
 .qa-box{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}.tn-qa{margin:10px 0 0}.qa-box.tn-qa textarea{background:rgba(239,232,218,.06);color:var(--cream);border-color:rgba(200,176,122,.35)}.tn-qa .btn{align-self:flex-end;padding:8px 16px}
 .qa-box textarea{width:100%;box-sizing:border-box;border:1px solid rgba(140,47,58,.3);background:rgba(255,255,255,.45);border-radius:4px;padding:10px;font:inherit;font-size:14.5px;color:#2b2119;resize:none}
 .qa-ans{margin:12px 0 4px;text-align:left}.qa-ans p{margin:0 0 8px;font-size:14.5px;color:#2b2119;line-height:1.55}.qa-ans small{display:block;font-size:11.5px;color:#8c2f3a;letter-spacing:.06em}.qa-ans em{font-style:normal;color:#8a7a6a}
@@ -1303,9 +1312,29 @@ function cocoaBigSVG(done){
     <g class="cs-steam" fill="none" stroke="#efe8da" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"><path d="M96 70Q90 56 98 44"/><path d="M122 68Q128 54 120 40"/></g>
   </svg>`;
 }
+/* today's fortune: pick what draws you, and the stars read it */
+const FORT_SETS=[
+ {q:'오늘 끌리는 색은?',o:[['빨강','#a8323e','마음의 불씨가 강한 날이에요. 망설이던 말을 꺼내면 좋은 쪽으로 흘러가요.'],['파랑','#3d5a9e','고요한 물의 기운이 감싸요. 오늘은 듣는 쪽이 되면 관계가 깊어져요.'],['초록','#3f5a3a','새싹의 기운이 올라와요. 작은 약속 하나가 큰 인연으로 자라요.'],['노랑','#d9b45a','햇살의 기운이 가득해요. 오늘 건넨 농담 하나가 하루를 환하게 만들어요.']]},
+ {q:'세 장의 카드 중 하나를 골라요',cards:1,o:[['첫 번째 카드','🌙 달','숨겨 둔 마음이 드러나는 날. 솔직하게 말하면 행운이 따라와요.'],['두 번째 카드','⭐ 별','오래 바라던 일에 빛이 비쳐요. 오늘 밤 소원을 하나 정해 두세요.'],['세 번째 카드','☀️ 해','모든 게 환하게 풀리는 날. 함께 웃을 일이 생겨요.']]},
+ {q:'지금 마음이 가는 동물은?',o:[['고양이','','조금 느긋해도 괜찮은 날. 쉬어 가는 사이에 좋은 소식이 와요.'],['여우','','눈치와 재치가 빛나는 날. 상대의 작은 변화를 알아채면 마음이 가까워져요.'],['곰','','든든한 기운이 함께해요. 누군가 기대 오면 꼭 안아 주세요.'],['토끼','','설레는 기운이 톡톡 튀어요. 오늘 생긴 약속은 꼭 지켜져요.']]},
+ {q:'지금 바라보고 싶은 쪽은?',o:[['동쪽','','새로운 시작의 기운. 오늘 처음 해 보는 일이 잘 풀려요.'],['서쪽','','마무리의 기운. 미뤄 둔 연락을 끝내면 마음이 가벼워져요.'],['남쪽','','뜨거운 기운. 먼저 다가가는 사람에게 복이 와요.'],['북쪽','','깊고 차분한 기운. 오늘 밤 꾸는 꿈을 꼭 기억해 두세요.']]},
+ {q:'떠오르는 숫자 하나를 골라요',o:[['1','','하나는 시작의 숫자. 오늘 먼저 연락하는 쪽이 운을 가져가요.'],['3','','셋은 조화의 숫자. 서운한 일이 있어도 금세 풀려요.'],['7','','일곱은 행운의 숫자. 생각지도 못한 선물이 찾아와요.'],['9','','아홉은 완성의 숫자. 미뤄 둔 일 하나를 끝낼 운이 있어요.']]}];
+const fortSet=(h,d)=>FORT_SETS[hash(h.id+':fs:'+d)%FORT_SETS.length];
+const fortOf=(set,label)=>set.o.find(x=>x[0]===label);
+function fortHTML(h,d){const set=fortSet(h,d),q=qaOf(h),mine=q.mine[d],them=q.theirs[d];
+  if(mine==null)return `<p class="cs-text">${esc(set.q)}</p><div class="fort-picks${set.cards?' cards':''}">${set.o.map((x,i)=>`<button class="fort-pick" data-act="fort-pick" data-d="${d}" data-i="${i}"${x[1]&&x[1][0]==='#'?` style="--fc:${x[1]}"`:''}>${set.cards?'<span class="fc-back">✦</span>':''}${esc(x[0])}</button>`).join('')}</div><p class="cs-sub">마음이 가는 대로 하나만 골라요.</p>`;
+  const m=fortOf(set,mine)||set.o[0],t=them!=null?fortOf(set,them):null;
+  return `<p class="cs-sub fq">${esc(set.q)}</p><div class="fort-res"><p class="fr-pick">나 · ${esc(set.cards?m[1]:m[0])}</p><p class="fr-text">${esc(m[2])}</p></div>
+    ${t?`<div class="fort-res them"><p class="fr-pick">${esc(h.name)} · ${esc(set.cards?t[1]:t[0])}</p><p class="fr-text">${esc(t[2])}</p></div>`:`<p class="cs-sub">${ga(h.name)} 고르면 여기에 함께 보여요.</p>`}
+    <p class="cs-sub fr-star">✦ ${esc(cocoaNote(h,d).text)}</p>`;}
+async function fortPick(d,i){const h=H(),set=fortSet(h,d),opt=set.o[i];if(!opt)return;const q=qaOf(h);if(q.mine[d]!=null)return;
+  q.mine[d]=opt[0];
+  if(CLOUD){const {error}=await sb.from('daily_answer').insert({house_id:h.id,day:d,answer:opt[0]});if(error&&!/duplicate/i.test(error.message)){q.mine[d]=undefined;delete q.mine[d];toast(errKo(error));return;}pingHouse();try{const r=await sb.rpc('answer_state');if(!r.error)(r.data||[]).forEach(x=>{if(x.house_id===h.id&&x.day===d&&x.author!==ME.id)q.theirs[d]=x.answer;});}catch(e){}}
+  else if(q.theirs[d]==null&&hash(h.id+d)%2)q.theirs[d]=set.o[hash(h.id+':fp:'+d)%set.o.length][0];
+  save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
 function noteCard(h,d){
   const n=cocoaNote(h,d),o=cocoaOpened(h,d);if(!n)return '';
-  let body=`<p class="cs-text">${esc(n.text)}</p>`;
+  let body=n.kind==='f'?fortHTML(h,d):`<p class="cs-text">${esc(n.text)}</p>`;
   if(n.kind==='t'){const mine=teleOf(h).mine[d];
     body+=`<div class="tele-picks" role="group" aria-label="답 고르기">${n.choices.map((x,i)=>`<button class="tele-pick${mine===i?' on':''}" data-act="tele-pick" data-i="${i}"${mine!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>
       <p class="cs-sub">${mine==null?`${wa(h.name)} 같은 코코아볼을 받았어요. 서로의 답은 안 보이고, 한 번 고르면 바꿀 수 없어요.`:'별에 맡겼어요. 내일 아침, 집 문을 열면 통했는지 알려 드려요.'}</p>`;}
@@ -1315,7 +1344,7 @@ function noteCard(h,d){
       :`<div class="qa-ans"><p><small>나</small>${esc(mine)}</p><p><small>${esc(h.name)}</small>${them!=null?esc(them):`<em>아직 답하지 않았어요</em>`}</p></div>`;}
   const together=o.them&&o.me?`<p class="cs-together">${esc(h.name)}도 오늘 이 쪽지를 열었어요 ✦</p>`:'';
   return `<div class="cs-paper"><p class="caps">${COCOA_KIND[n.kind]} · ${COCOA_KO[n.kind]}</p>${body}${together}
-    ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)&&(n.kind!=='q'||qaOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
+    ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)&&((n.kind!=='q'&&n.kind!=='f')||qaOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
 }
 async function cocoaMark(h,d){
   const c=cocoaOf(h);if(c.mine[d])return true;
@@ -1335,6 +1364,7 @@ function openTreeNotes(){
   const h=H(),c=cocoaOf(h);const days=[];for(let k=1;k<=Math.min(24,S.day);k++)if(c.mine[k])days.push(k);
   openModal(`${sheetHead('The Tree','트리에 걸린 쪽지')}<p class="hint-text" style="margin-top:-4px">코코아볼에서 나온 쪽지가 오너먼트가 되어 걸려요.<br>둘 다 연 날에는 쪽지에 ✦ 표시가 붙어요.</p>
     ${days.length?`<div class="tree-notes">${days.reverse().map(k=>{const n=cocoaNote(h,k),o=cocoaOpened(h,k),tp=n.kind==='t'?teleOf(h):null,qa=QA_KINDS.includes(n.kind)?qaOf(h):null,extra=qa&&qa.mine[k]==null?`<div class="qa-box tn-qa"><textarea id="qaIn${k}" maxlength="120" rows="2" placeholder="${n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요'}"></textarea><button class="btn gold" id="qaBt${k}" data-act="qa-send" data-d="${k}">${n.kind==='m'?'남기기':'답하기'}</button></div>`:qa&&qa.mine[k]!=null?`<p class="tn-x">나: ${esc(qa.mine[k])}${qa.theirs[k]!=null?` · ${esc(h.name)}: ${esc(qa.theirs[k])}`:''}</p>`:tp&&tp.mine[k]!=null?`<p class="tn-x">나: ${esc(n.choices[tp.mine[k]])}${tp.theirs[k]!=null&&tp.theirs[k]>=0&&k<S.day?` · ${esc(h.name)}: ${esc(n.choices[tp.theirs[k]])}${tp.theirs[k]===tp.mine[k]?' ✦':''}`:''}</p>`:'';
+      if(n.kind==='f')return `<div class="tn tn-f"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p>${fortHTML(h,k)}</div>`;
       return `<div class="tn"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p><p>${esc(n.text)}</p>${extra}</div>`;}).join('')}</div>`
       :`<p class="empty">아직 걸린 오너먼트가 없어요. 머그잔의 코코아볼을 열어 보세요.</p>`}`);
 }
@@ -3436,6 +3466,7 @@ function act(a,t,h,e){
     case 'tree':if(S.day===0){toast('트리는 12월 1일부터 쪽지로 하나씩 채워져요');break;}openTreeNotes();break;
     case 'tele':openTele();break;
     case 'tele-pick':telePick(Number(t.dataset.i));break;
+    case 'fort-pick':fortPick(Number(t.dataset.d),Number(t.dataset.i));break;
     case 'qa-send':qaSend(Number(t.dataset.d)||0);break;
     case 'paper':case 'floor':case 'sofa':decoOf(h)[a]=t.dataset.v;save();renderHouseKeepModal();break;
     case 'roof':h.roof=t.dataset.v;save();renderHouseKeepModal();toast(`지붕을 ${ROOF[h.roof][0]}${batchim(ROOF[h.roof][0])?'으로':'로'} 바꿨어요`);break;
