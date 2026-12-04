@@ -947,10 +947,22 @@ const STK={
   heart:{d:'M50 86C20 64 8 46 14 30C20 14 42 12 50 30C58 12 80 14 86 30C92 46 80 64 50 86Z',c:'#8c2f3a'},
   moon:{d:'M62 8A42 42 0 1 0 92 66A34 34 0 1 1 62 8Z',c:'#d9c08a'},
   bow:{d:'M50 48C36 28 12 28 14 44C16 58 36 58 50 48C64 58 84 58 86 44C88 28 64 28 50 48ZM47 50L32 90L42 88L50 58ZM53 50L68 90L58 88L50 58Z',c:'#8c2f3a'},
-  bauble:{d:'M50 32A30 30 0 1 1 49.9 32ZM43 18H57V32H43Z',c:'#7b8457'},
-  sprig:{d:'M50 56C36 40 18 40 8 50C22 52 36 62 50 56ZM50 56C64 40 82 40 92 50C78 52 64 62 50 56ZM50 56C44 40 46 22 50 12C54 22 56 40 50 56Z',c:'#6f7a4c'},
-  candle:{d:'M41 42H59V92H41ZM50 10C59 22 59 32 50 36C41 32 41 22 50 10Z',c:'#efe8da'}
+  meStar:{fn:()=>stkStar([[50,52,1]],[myStar()])},
+  themStar:{fn:()=>{const h=H();return stkStar([[50,52,1]],[h?theirStar(h):(myStar()+3)%STARS.length]);}},
+  twoStars:{fn:()=>{const h=H();return stkStar([[31,58,.62],[69,50,.62]],[myStar(),h?theirStar(h):(myStar()+3)%STARS.length],true);}},
+  mug:{parts:[{d:'M22 40H70L66 88Q46 94 26 88Z',c:'#efe6d4'},{d:'M70 50Q90 50 88 64Q86 78 68 76',c:'#efe6d4',stroke:7},{d:'M23 54H69',c:'#8c2f3a',stroke:6},{d:'M22 40Q46 48 70 40Q46 33 22 40Z',c:'#6b3d26'},{d:'M33 33h9v8h-9zM47 31h9v8h-9z',c:'#fbf3ea'},{d:'M36 24Q32 14 38 6M54 22Q50 12 56 4',c:'#efe8da',stroke:3.5,a:.7}]},
+  snowman:{parts:[{d:circ(50,68,25),c:'#f7f3ec'},{d:circ(50,34,17),c:'#f7f3ec'},{d:'M33 46Q50 54 67 46L67 52Q50 60 33 52Z',c:'#a8323e'},{d:'M36 20H64V23H36ZM41 4H59V21H41Z',c:'#1f2433'},{d:circ(44,32,2.2)+circ(56,32,2.2)+circ(50,62,2.4)+circ(50,72,2.4),c:'#1f2433'},{d:circ(40,39,3.4)+circ(60,39,3.4),c:'#ff8f8f',a:.45},{d:'M50 36L62 39L50 41Z',c:'#e58a35'}]},
+  gift:{parts:[{d:'M16 44H84V90H16Z',c:'#8c2f3a'},{d:'M12 32H88V46H12Z',c:'#a8323e'},{d:'M44 32H56V90H44Z',c:'#d9c08a'},{d:'M50 32C40 14 22 16 26 28C29 36 44 34 50 32ZM50 32C60 14 78 16 74 28C71 36 56 34 50 32Z',c:'#d9c08a'}]}
 };
+const STK_ORDER=['meStar','themStar','twoStars','star','heart','moon','flake','bow','mug','snowman','gift'];
+const STK_KO={meStar:'내 별',themStar:'상대 별',twoStars:'두 별',star:'반짝이',heart:'하트',moon:'달',flake:'눈송이',bow:'리본',mug:'코코아',snowman:'눈사람',gift:'선물'};
+function circ(cx,cy,r){return `M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;}
+/* our star characters as stickers: [cx,cy,scale] per star, and which star colour each one wears */
+function stkStar(pos,idxs,shy){const out=[];pos.forEach(([cx,cy,k],i)=>{const col=starOf(idxs[i])[1],eye=lumOf(col)<.45?'#f6efe2':'#2b2119',R=40*k,r=21*k;
+  out.push({d:starD(cx,cy,R,r),c:col,stroke:12*k,fill:1},{d:circ(cx-9*k,cy+3*k,3.2*k)+circ(cx+9*k,cy+3*k,3.2*k),c:eye},{d:circ(cx-17*k,cy+11*k,5*k)+circ(cx+17*k,cy+11*k,5*k),c:'#ff8f8f',a:.45},
+    {d:`M${cx-4*k} ${cy+11*k}Q${cx} ${cy+15*k} ${cx+4*k} ${cy+11*k}`,c:eye,stroke:2.4*k},{d:circ(cx-15*k,cy-16*k,4*k),c:'#fff',a:.35});});
+  if(shy)out.push({d:'M48 14C49 20 50 21 56 22C50 23 49 24 48 30C47 24 46 23 40 22C46 21 47 20 48 14Z',c:'#f2d68a'});return out;}
+const stkParts=k=>{const s=STK[k];return s.fn?s.fn():s.parts?s.parts:[{d:s.d,c:s.c,stroke:s.stroke}];};
 /* ---------- cocoa ball notes: 60 per relationship, shuffled per house ----------
    [kind, text, extra]
    f fortune · m mission · q question · e emoji · l lucky (extra = what happens tomorrow) */
@@ -2394,7 +2406,7 @@ function sleighSVG(){
 }
 function envelopeDrop(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="9" width="34" height="23" fill="#efe8da" stroke="#c8b07a" stroke-width=".8"/><path d="M3 9L20 22L37 9" fill="none" stroke="#c8b07a" stroke-width=".8"/><circle cx="20" cy="22" r="4.5" fill="#6e2430"/></svg>`;}
 function giftDrop(){return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="15" width="28" height="21" fill="#efe8da" stroke="#c8b07a" stroke-width=".8"/><rect x="4" y="10" width="32" height="7" fill="#efe8da" stroke="#c8b07a" stroke-width=".8"/><path d="M20 10V36" stroke="#8c2f3a" stroke-width="3"/><path d="M20 10C14 2 8 6 12 10M20 10C26 2 32 6 28 10" stroke="#8c2f3a" stroke-width="2" fill="none"/></svg>`;}
-function stickerIcon(k){const s=STK[k];return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${s.d}" ${s.stroke?`fill="none" stroke="${s.c}" stroke-width="${s.stroke}" stroke-linecap="round" stroke-linejoin="round"`:`fill="${s.c}"`}/></svg>`;}
+function stickerIcon(k){return `<svg viewBox="0 0 100 100" aria-hidden="true">${stkParts(k).map(p=>`<path d="${p.d}" ${p.stroke?`fill="${p.fill?p.c:'none'}" stroke="${p.c}" stroke-width="${p.stroke}" stroke-linecap="round" stroke-linejoin="round"`:`fill="${p.c}"`}${p.a?` opacity="${p.a}"`:''}/>`).join('')}</svg>`;}
 
 /* ---------- screens ---------- */
 function dayLine(){
@@ -3015,11 +3027,11 @@ function openEditor(){
 function renderPalette(){
   const p=$('#palette');if(!p)return;
   p.innerHTML=ED.mode==='sticker'
-    ?Object.keys(STK).map(k=>`<button data-act="sticker" data-v="${k}" aria-label="${k} 장식 붙이기">${stickerIcon(k)}</button>`).join('')
+    ?STK_ORDER.map(k=>`<button data-act="sticker" data-v="${k}" aria-label="${STK_KO[k]} 장식 붙이기">${stickerIcon(k)}</button>`).join('')
     :PENS.map(c=>`<button class="sw" data-act="pen" data-v="${c}" style="background:${c}" aria-label="펜 색 ${c}" aria-pressed="${ED.pen===c}"></button>`).join('');
   document.querySelectorAll('[data-act="mode"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===ED.mode)));
 }
-const paths={};function P(k){return paths[k]||(paths[k]=new Path2D(STK[k].d));}
+const paths={};function P(d){return paths[d]||(paths[d]=new Path2D(d));}
 function edDraw(){
   const c=$('#ed');if(!c)return;const x=c.getContext('2d');
   x.setTransform(1,0,0,1,0,0);x.fillStyle='#e5dfd2';x.fillRect(0,0,640,640);
@@ -3028,8 +3040,10 @@ function edDraw(){
   for(const it of ED.items){
     if(it.t==='stroke'){x.setTransform(1,0,0,1,0,0);x.strokeStyle=it.c;x.lineWidth=7;x.lineCap='round';x.lineJoin='round';x.beginPath();it.p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));if(it.p.length===1)x.lineTo(it.p[0][0]+.1,it.p[0][1]);x.stroke();}
     else{const s=STK[it.k];const sc=it.s/100;x.setTransform(sc,0,0,sc,it.x-it.s/2,it.y-it.s/2);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=6/sc;x.shadowOffsetY=2/sc;
-      if(s.stroke){x.strokeStyle=s.c;x.lineWidth=s.stroke;x.lineCap='round';x.lineJoin='round';x.stroke(P(it.k));}else{x.fillStyle=s.c;x.fill(P(it.k));}
-      x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;}
+      (it.parts||(it.parts=stkParts(it.k))).forEach((q,j)=>{const pa=P(q.d);x.globalAlpha=q.a||1;
+        if(q.stroke){if(q.fill){x.fillStyle=q.c;x.fill(pa);}x.strokeStyle=q.c;x.lineWidth=q.stroke;x.lineCap='round';x.lineJoin='round';x.stroke(pa);}else{x.fillStyle=q.c;x.fill(pa);}
+        if(j===0){x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;}});
+      x.globalAlpha=1;x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;}
   }
   x.setTransform(1,0,0,1,0,0);
 }
