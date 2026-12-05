@@ -3609,18 +3609,25 @@ function openStocking(){
 /* wishlist */
 let wtab='theirs';
 /* Christmas: inside the real snow globe, my Santas' stars and mine waddle across the snow in a line */
+function santaBadge(idx,size){return `<svg class="star-badge" viewBox="-4 -12 48 54" width="${size}" height="${size*54/48}" aria-hidden="true">
+  <g fill="#c8303a"><ellipse cx="3.6" cy="16.2" rx="3.4" ry="3"/><ellipse cx="36.4" cy="16.2" rx="3.4" ry="3"/></g><g fill="#f6f2ea"><rect x="1" y="17.8" width="5.4" height="1.9" rx=".95"/><rect x="33.6" y="17.8" width="5.4" height="1.9" rx=".95"/></g>
+  ${starFig(20,idx,true,false,20)}
+  <path d="M12.5 25.5q7.5 9.5 15 0q.6 4.4-2.2 6.6q-1.6 2.6-5.3 3.4q-3.7-.8-5.3-3.4q-2.8-2.2-2.2-6.6z" fill="#fbfaf6" stroke="#e3ddd0" stroke-width=".4"/>
+  <path d="M15.6 25q4.4 1.6 8.8 0" fill="none" stroke="#fbfaf6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13 3.5q5-12.5 18-8.5q-3 3-4 9z" fill="#c8303a"/><circle cx="31.5" cy="-5" r="2.4" fill="#fbfaf6"/>
+  <rect x="11.2" y="1.8" width="17.6" height="4" rx="2" fill="#fbfaf6"/></svg>`;}
 function openSantaGlobe(){const h=H();const seen=new Set(),santas=[];
   (S.wishMine||[]).filter(w=>w.c).forEach(w=>{const hs=S.houses.find(x=>x.id===w.by),nm=w.santa||(hs&&hs.name)||'';const key=nm||w.id;
     const prev=santas.find(x=>x.key===key);if(prev){prev.gifts.push(w.n);return;}santas.push({key,nm,star:hs?theirStar(hs):(hash(key)+3)%30,gifts:[w.n]});});
   const crew=santas.length?santas.map(x=>x.star):S.houses.map(theirStar);const line=[...crew,myStar()],N=line.length,dur=7+N*.9;
-  const runners=line.map((v,i)=>`<span class="sg-run${i===N-1?' me':''}" style="animation-delay:-${(i*dur/(N+2)).toFixed(2)}s"><span class="sg-wob" style="animation-delay:-${(i*.17).toFixed(2)}s">${starBadge(v,i===N-1?40:34)}</span>${i===N-1?'<em>나</em>':''}</span>`).join('');
+  const runners=line.map((v,i)=>`<span class="sg-run${i===N-1?' me':''}" style="animation-delay:-${(i*dur/(N+2)).toFixed(2)}s"><span class="sg-wob" style="animation-delay:-${(i*.17).toFixed(2)}s">${i===N-1?starBadge(v,40):santaBadge(v,48)}</span>${i===N-1?'<em>나</em>':''}</span>`).join('');
   let flakes='';for(let i=0;i<26;i++)flakes+=`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.53%6).toFixed(2)}s;animation-duration:${(4+i%5).toFixed(1)}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;
   openModal(`${sheetHead('Merry Christmas','올해 나의 산타')}
     <div class="sg-wrap"><div class="sg-glass"><div class="sg-sky"></div><div class="sg-snow">${flakes}</div>
       <svg class="sg-house" viewBox="0 0 140 124" aria-hidden="true">${houseParts(h,true,'sg',false)}</svg>
       <div class="sg-ground"></div><div class="sg-line">${runners}</div><div class="sg-shine"></div></div>
       <svg class="sg-base" viewBox="0 0 200 46" aria-hidden="true"><path d="M30 2h140l14 34H16z" fill="#6b3f2a"/><path d="M30 2h140l3 7H27z" fill="#8a5638"/><rect x="10" y="34" width="180" height="10" rx="3" fill="#4a2a1c"/><path d="M70 20h60" stroke="#e7c98a" stroke-width="1.4"/></svg></div>
-    ${santas.length?`<p class="sg-lead">올해 ${santas.length}명의 산타가 다녀갔어요</p><ul class="sg-list">${santas.map(x=>`<li>${starBadge(x.star,30)}<div><b>${esc(x.nm||'익명의')} 산타</b><span>🎁 ${x.gifts.map(esc).join(', ')}</span></div></li>`).join('')}</ul>`
+    ${santas.length?`<p class="sg-lead">올해 ${santas.length}명의 산타가 다녀갔어요</p><ul class="sg-list">${santas.map(x=>`<li>${santaBadge(x.star,40)}<div><b>${esc(x.nm||'익명의')} 산타</b><span>🎁 ${x.gifts.map(esc).join(', ')}</span></div></li>`).join('')}</ul>`
       :`<p class="sg-lead">올해 스노우볼 소원엔 산타가 오지 않았지만,<br>마을의 별들이 함께 뛰어놀아요</p>`}
     <button class="link-btn" data-act="globe-list" style="display:block;margin:14px auto 0">위시리스트 보기 →</button>`);}
 function openGlobe(){
