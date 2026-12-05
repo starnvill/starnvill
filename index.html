@@ -1207,7 +1207,7 @@ function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h
     for(const [kk,w] of COCOA_W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
   Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
 const SKY_COLORS=[['하늘색','#8ec5e8'],['분홍','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
-const COLOR_NOTE='좋아하는 색이 뭐예요? 각자 하나씩 골라요. 내일 이 집의 하늘이 두 사람의 색으로 물들어요.';
+const COLOR_NOTE='좋아하는 색이 뭐예요? 각자 하나씩 골라요.';
 function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=24;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}}return p._cs;}
 function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}
   if(d>=COCOA_SWITCH&&d===colorSkyDay(h))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
@@ -1220,7 +1220,7 @@ async function colorPick(d,i){const h=H(),c=SKY_COLORS[i];if(!c)return;const q=q
   save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
 function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=k=>(SKY_COLORS.find(c=>c[0]===k)||['','#ccc'])[1];
   if(mine==null)return `<div class="fort-picks sky-picks">${SKY_COLORS.map((c,i)=>`<button class="fort-pick" data-act="color-pick" data-d="${d}" data-i="${i}" style="--fc:${c[1]}">${c[0]}</button>`).join('')}</div>`;
-  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(mine)}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(them)}</span>`:`<span class="wait">${ga(h.name)} 고르면 함께 섞여요</span>`}</div><p class="cs-sub">✦ 내일, 이 색으로 물든 하늘을 볼 수 있어요</p>`;}
+  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(mine)}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(them)}</span>`:`<span class="wait">${ga(h.name)} 고르면 여기에 보여요</span>`}</div><p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;}
 /* answers to "today's question": each person writes one; the other's shows once you have answered too */
 function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
 const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
