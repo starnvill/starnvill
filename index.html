@@ -92,7 +92,9 @@ h2,h3{font-family:var(--font-serif-ko)}
 .lot svg{width:100%;height:auto;display:block;opacity:.75;transition:opacity .3s}
 .lot:hover svg{opacity:1}
 .lot .name{font-family:var(--font-serif-ko);font-size:15px;color:var(--muted)}
-.post-hit{background:none;border:0}.post-tag{position:absolute;left:50%;top:10px;transform:translate(-50%,-100%);white-space:nowrap;font-size:10px;color:#f6ecd6;background:rgba(26,22,40,.78);border:1px solid rgba(200,176,122,.5);border-radius:999px;padding:2px 7px;animation:chipBob 2.4s ease-in-out infinite}
+.post-hit{background:none;border:0}.post-tag{position:absolute;left:50%;top:4px;transform:translate(-50%,-100%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.35;background:rgba(8,14,32,.82);border:1px solid var(--line);padding:2px 9px 3px}
+.pt-en{font-family:var(--font-display);font-style:italic;font-size:11px;color:var(--champagne);letter-spacing:.06em}.pt-ko{font-size:8.5px;color:var(--muted);letter-spacing:.04em}
+.post-hit:hover .post-tag{border-color:var(--champagne)}
 .fb-in{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.7;color:var(--cream,#efe8da);background:rgba(255,255,255,.04);border:1px solid rgba(200,176,122,.35);border-radius:10px;padding:12px;resize:vertical}
 .fb-count{text-align:right;font-size:11px;color:var(--muted);margin:4px 0 12px}
 .sg-wrap{width:min(78vw,300px);margin:4px auto 0;display:flex;flex-direction:column;align-items:center}
@@ -1016,9 +1018,10 @@ body.booking{overflow:hidden}
 .mug-chip::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f3dfae}
 @keyframes chipBob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 5px))}}
 .cocoa-call{display:flex;align-items:center;gap:8px;margin:10px auto 14px;font:inherit;font-size:13px;color:#f6ecd6;background:linear-gradient(90deg,rgba(200,176,122,.22),rgba(200,176,122,.1));border:1px solid rgba(200,176,122,.55);border-radius:999px;padding:8px 14px;cursor:pointer;animation:callGlow 2.4s ease-in-out infinite}
-.cocoa-call span{font-size:15px}.cocoa-call b{font-weight:500;color:var(--champagne);margin-left:4px}
+.cocoa-call .mug-ico{width:16px;height:19px;color:var(--champagne)}.cocoa-call b{font-weight:500;color:var(--champagne);margin-left:4px}
 @keyframes callGlow{0%,100%{box-shadow:0 0 0 rgba(255,217,143,0)}50%{box-shadow:0 0 18px rgba(255,217,143,.35)}}
-.v-cocoa{animation:vcBob 2.2s ease-in-out infinite;transform-box:fill-box}@keyframes vcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.pill-mug{position:absolute;right:-13px;top:-15px;width:22px;height:26px;filter:drop-shadow(0 0 5px rgba(255,217,143,.55))}.pill-mug svg{width:100%;height:100%;overflow:visible}
+.vc-steam{animation:vcSteam 2.8s ease-in-out infinite}@keyframes vcSteam{0%{opacity:0;transform:translateY(2px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-4px)}}
 </style>
 </head>
 <body>
@@ -2307,7 +2310,6 @@ function sceneSVG(){
   PLOTS.forEach((p,i)=>{const h=S.houses[i];const tx=(p.x-70*p.s).toFixed(1),ty=(p.y-108*p.s).toFixed(1);
     const glow=h&&h.recv.some(m=>m.day===S.day)&&S.day>0&&S.day<25;
     items.push({y:p.y,s:`<g id="hs-${i}" transform="translate(${tx} ${ty}) scale(${p.s})">${h?houseParts(h,glow,'s'+i,false):lotParts()}</g>`});
-    if(h&&S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me){const bx=(p.x+34*p.s).toFixed(1),by=(p.y-112*p.s).toFixed(1);items.push({y:p.y+.8,s:`<g class="v-cocoa" style="animation-delay:-${(i*.4).toFixed(1)}s"><circle cx="${bx}" cy="${by}" r="${(15*p.s+4).toFixed(1)}" fill="#ffd98f" opacity=".18"/><circle cx="${bx}" cy="${by}" r="${(9*p.s+3).toFixed(1)}" fill="#3a2418" stroke="#e7c98a" stroke-width="1"/><text x="${bx}" y="${(+by+4*p.s+2).toFixed(1)}" text-anchor="middle" font-size="${(11*p.s+4).toFixed(1)}">☕</text></g>`});}
     if(h){const tx2=p.x+70*p.s,th=46*p.s;items.push({y:p.y+.5,s:sparkTree(+tx2.toFixed(1),p.y,+th.toFixed(1),.15)});}});
   // a little red postbox: tap it to write to the developer
   items.push({y:522,s:`<g class="v-post"><ellipse cx="238" cy="523" rx="16" ry="3.5" fill="#7d8aab" opacity=".35"/><rect x="236.2" y="496" width="3.6" height="27" fill="#3a2a22"/>
@@ -2330,6 +2332,7 @@ function sceneSVG(){
     <radialGradient id="smBall" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".7" stop-color="#d7dde8"/><stop offset="1" stop-color="#b9c3d6"/></radialGradient>
     <radialGradient id="smRim"><stop offset=".82" stop-color="#e3e8f0" stop-opacity=".6"/><stop offset="1" stop-color="#e3e8f0" stop-opacity="0"/></radialGradient>
     <radialGradient id="smShadow"><stop offset="0" stop-color="#7d8aab" stop-opacity=".45"/><stop offset="1" stop-color="#7d8aab" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vcGlow"><stop offset="0" stop-color="#ffd98f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient>
     <radialGradient id="treeGlow"><stop offset="0" stop-color="#8fb39a" stop-opacity=".14"/><stop offset=".6" stop-color="#8fb39a" stop-opacity=".04"/><stop offset="1" stop-color="#9fe0b0" stop-opacity="0"/></radialGradient>
     <radialGradient id="moonHalo"><stop offset="0" stop-color="#f6ecd4" stop-opacity=".35"/><stop offset="1" stop-color="#f6ecd4" stop-opacity="0"/></radialGradient>
   </defs>
@@ -2642,8 +2645,8 @@ function renderVillage(){
     const st=`left:${((p.x-70*p.s)/360*100).toFixed(2)}%;top:${((p.y-108*p.s-120)/420*100).toFixed(2)}%;width:${(140*p.s/360*100).toFixed(2)}%;height:${((108*p.s+40)/420*100).toFixed(2)}%`;
     if(!h) return `<button class="plot" style="${st}" data-act="newhouse" aria-label="빈 집터, 새 집 짓기"><span class="pill lot-pill"><span class="nm">새 집 짓기</span></span></button>`;
     const today=h.recv.some(m=>m.day===d)&&d>0&&d<25;
-    return `<button class="plot" style="${st}" data-act="open" data-id="${h.id}" aria-label="${esc(h.name)}의 집으로 들어가기"><span class="pill">${today?'<i class="dot"></i>':''}<span class="tag">${REL[h.rel].en}</span><span class="nm">${withN(h.name)}</span></span></button>`;}).join('');
-  const post=`<button class="plot post-hit" style="left:${((238-18)/360*100).toFixed(2)}%;top:${((522-50-120)/420*100).toFixed(2)}%;width:${(36/360*100).toFixed(2)}%;height:${(56/420*100).toFixed(2)}%" data-act="feedback" aria-label="우체통, 개발자에게 편지 쓰기"><span class="post-tag">✉ 우체통</span></button>`;
+    return `<button class="plot" style="${st}" data-act="open" data-id="${h.id}" aria-label="${esc(h.name)}의 집으로 들어가기"><span class="pill">${today?'<i class="dot"></i>':''}${d>=1&&d<=24&&!cocoaOpened(h,d).me?`<span class="pill-mug" title="오늘의 코코아볼이 도착했어요"><svg viewBox="-9 -17 20 24" aria-hidden="true"><path class="vc-steam" d="M-3 -9q-2 -2.5 0 -5t0 -5M2 -9q-2 -2.5 0 -5t0 -5" fill="none" stroke="#f6e3b0" stroke-width="1.1" stroke-linecap="round"/><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="#f3e6cc" stroke="#c8a45c" stroke-width=".9"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="#c8a45c" stroke-width="1.3"/><ellipse cx="-1" cy="-7" rx="6" ry="1.4" fill="#6b4630"/></svg></span>`:''}<span class="tag">${REL[h.rel].en}</span><span class="nm">${withN(h.name)}</span></span></button>`;}).join('');
+  const post=`<button class="plot post-hit" style="left:${((238-18)/360*100).toFixed(2)}%;top:${((522-50-120)/420*100).toFixed(2)}%;width:${(36/360*100).toFixed(2)}%;height:${(56/420*100).toFixed(2)}%" data-act="feedback" aria-label="우체통, 개발자에게 편지 쓰기"><span class="post-tag"><span class="pt-en">Feedback Box</span><span class="pt-ko">개발자에게 한 줄</span></span></button>`;
   const rows=S.houses.map((h,i)=>{const today=h.recv.some(m=>m.day===d)&&d>0&&d<25;
     return `<button class="res-row" data-act="open" data-id="${h.id}"><span class="nm"><span class="tag">${REL[h.rel].en}</span>${withN(h.name)}</span><span class="st">보낸 ${h.sent.length} · 받은 ${h.recv.length}</span>${today?`<span class="notice">오늘 ${ga(h.name)} 추억을 넣었어요</span>`:''}</button>`;}).join('');
   $('#app').innerHTML=`${S.screen==='house'?'':`<button class="amb-sound" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>`}
@@ -2718,7 +2721,7 @@ function renderHouse(){
     <div class="topbar"><button class="link-btn" data-act="home">← Village</button>
       <div class="title"><p class="tag">${REL[h.rel].en}</p><h2>${withN(h.name)}</h2></div>
       <span style="min-width:64px"></span></div>
-    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me?`<button class="cocoa-call" data-act="cocoa"><span>☕</span>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
+    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me?`<button class="cocoa-call" data-act="cocoa"><svg class="mug-ico" viewBox="-9 -16 20 24" aria-hidden="true"><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="currentColor"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-3 -9q-2 -2.5 0 -5M2 -9q-2 -2.5 0 -5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
     ${(()=>{const fx=cocoaFx(h,d);return fx?`<p class="fx-line">✦ ${fxNote(fx)}</p>`:'';})()}
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
@@ -2729,7 +2732,7 @@ function renderHouse(){
       <button class="lp-btn" data-act="playlist" aria-label="레코드 플레이어, 함께 듣는 플레이리스트 열기"></button>
       <button class="sound-btn" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>
       <button class="tree-btn" data-act="tree" aria-label="트리, 모은 쪽지 다시 보기"></button>
-      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?'<button class="mug-chip" data-act="cocoa">오늘의 코코아볼 ☕</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
+      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?'<button class="mug-chip" data-act="cocoa">오늘의 코코아볼</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
       <button class="arcade-btn" data-act="arcade" aria-label="게임기, 미니게임 하기">${arcadeSVG()}</button>
       <button class="globe-btn${GLOBE_LOCKED?' locked':''}" data-act="globe" aria-label="스노우볼, ${GLOBE_LOCKED?'잠김':'서로의 위시리스트 열기'}">${globeSVG('rg',bodyOf(h))}</button>
     </div>
@@ -3792,12 +3795,12 @@ function act(a,t,h,e){
     case 'sock-save':{S.mySock={...(S.sockDraft||{c:0,p:'zig'})};save();closeModal();const el=$('#stk-me svg');if(el){const h=H();el.outerHTML=stockingSVG('','me',true,0,S.mySock);}
       if(CLOUD&&ME)sb.from('profiles').update({sock:S.mySock}).eq('id',ME.id).then(({error})=>{if(error)toast('양말은 이 기기에만 저장됐어요');});
       toast('새 양말을 걸었어요 🧦');break;}
-    case 'feedback':openModal(`${sheetHead('Post to the Developer','개발자에게 보내는 편지')}<p class="hint-text" style="margin:0 0 14px">좋았던 점, 불편했던 점, 이런 게 있으면 좋겠다는 마음까지.<br>우체통에 넣어 주시면 개발자가 하나하나 꼭 읽어요.</p>
+    case 'feedback':openModal(`${sheetHead('The Feedback Box','개발자에게 보내는 쪽지')}<p class="hint-text" style="margin:0 0 14px">좋았던 점, 불편했던 점, 이런 게 있으면 좋겠다는 마음까지.<br>우체통에 넣어 주시면 개발자가 하나하나 꼭 읽어요.</p>
       <textarea id="fbIn" class="fb-in" maxlength="1500" rows="6" placeholder="자유롭게 적어 주세요"></textarea><p class="fb-count"><span id="fbN">0</span> / 1500</p>
-      <button class="primary" data-act="feedback-send">우체통에 넣기 ✉</button>`);setTimeout(()=>{const t=$('#fbIn');if(t){t.focus();t.addEventListener('input',()=>{$('#fbN').textContent=t.value.length;});}},50);break;
+      <button class="primary" data-act="feedback-send">Feedback Box에 넣기</button>`);setTimeout(()=>{const t=$('#fbIn');if(t){t.focus();t.addEventListener('input',()=>{$('#fbN').textContent=t.value.length;});}},50);break;
     case 'feedback-send':{const t=$('#fbIn'),body=(t&&t.value||'').trim();if(!body){toast('한 줄이라도 적어 주세요');break;}
-      if(!CLOUD){closeModal();toast('우체통에 쏙! 고마워요 ✉');break;}
-      t.disabled=true;sb.from('feedback').insert({body,name:S.myName||null,page:S.screen}).then(({error})=>{if(error){t.disabled=false;toast('잠시 후 다시 넣어 주세요');return;}closeModal();toast('우체통에 쏙! 고마워요 ✉');});break;}
+      if(!CLOUD){closeModal();toast('잘 받았어요. 소중히 읽을게요 ✦');break;}
+      t.disabled=true;sb.from('feedback').insert({body,name:S.myName||null,page:S.screen}).then(({error})=>{if(error){t.disabled=false;toast('잠시 후 다시 넣어 주세요');return;}closeModal();toast('잘 받았어요. 소중히 읽을게요 ✦');});break;}
     case 'share-app':{const url='https://starnvill.vercel.app',text='12월 한 달, 둘만의 작은 집에서 매일 코코아볼을 열어요 ☕✨ 별과 마을에 놀러 와!';
       if(navigator.share){navigator.share({title:'별과 마을 · Star n Vill\'',text,url}).catch(()=>{});}
       else{const t=text+'\n'+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요. 친구에게 붙여넣어 보내 주세요'),()=>{prompt('이 링크를 복사해서 보내 주세요',url);});}
