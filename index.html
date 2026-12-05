@@ -2667,7 +2667,7 @@ function skyLayout(h){
     for(let k=0;k<nb;k++){const t=(k+1)/(nb+1),x=(1-t)*(1-t)*p1.x+2*(1-t)*t*cx+t*t*p2.x,y=(1-t)*(1-t)*p1.y+2*(1-t)*t*cy+t*t*p2.y;stars.push({x,y,g:'bridge'});lines.push([prev,stars.length-1]);prev=stars.length-1;}
     lines.push([prev,pa.length+ib]);labels.push({x:cx,y:cy+14,t:'오작교 · 두 사람이 늘 만나도록',small:true});extra-=nb;
     const nc=Math.min(extra,7);
-    if(nc){let pv=-1;for(let k=0;k<nc;k++){const a=(160-k*(140/6))*Math.PI/180;stars.push({x:180+Math.cos(a)*34,y:104+Math.sin(a)*22,g:'crown'});if(pv>=0)lines.push([pv,stars.length-1]);pv=stars.length-1;}
+    if(nc){let pv=-1;for(let k=0;k<nc;k++){const a=(nc>1?160-k*(140/(nc-1)):90)*Math.PI/180;stars.push({x:180+Math.cos(a)*40,y:100+Math.sin(a)*22,g:'crown'});if(pv>=0)lines.push([pv,stars.length-1]);pv=stars.length-1;}
       labels.push({x:180,y:146,t:'왕관자리 · 두 사람을 위한 축복',small:true});extra-=nc;}
   }
   // whatever is left stays as loose stars, spread evenly, never in a clump
