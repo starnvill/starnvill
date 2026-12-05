@@ -1228,11 +1228,16 @@ const COLOR_NOTE='좋아하는 색이 뭐예요? 각자 하나씩 골라요.';
 function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=23;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}
   if(p._cs==null)for(let d=6;d<=23;d++){if(!teleDay(h,d)){p._cs=d;break;}}}return p._cs;}
 const AURORA_NOTE='내일 밤엔 오로라가 뜰 것 같은데요?',AUR_GREEN='#5fe0a0';
+/* the favourite-colour note comes back once more, a few days after the first (from the 7th, never on the aurora day) */
+function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=7&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
+    const order=[];for(let d=cs+3;d<=23;d++)order.push(d);for(let d=cs-3;d>=7;d--)order.push(d);
+    for(const d of order){if(!ok(d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs2=d;break;}}
+    if(p._cs2==null){const mid=order.filter(ok);p._cs2=mid.length?mid[Math.min(mid.length-1,2)]:null;}}return p._cs2;}
 /* one more lucky day per house (from the 7th) turns into an aurora night */
 function auroraDay(h){const p=cocoaPlan(h);if(p._au===undefined){p._au=null;const cs=colorSkyDay(h);for(let d=7;d<=23;d++){if(d===cs||teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._au=d;break;}}}return p._au;}
 function winAurCol(h,fx){return fx==='aurora'?AUR_GREEN:fx==='colorsky'?auroraCol(h):null;}
 function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}
-  if(d>=COCOA_SWITCH&&d===colorSkyDay(h))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
+  if(d>=COCOA_SWITCH&&(d===colorSkyDay(h)||d===colorSkyDay2(h)))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
   if(d>=7&&d===auroraDay(h))return {kind:'l',text:AURORA_NOTE,extra:'aurora'};
   const i=d<COCOA_SWITCH?cocoaOrder(h)[d-1]:cocoaPlan(h)[d];const n=cocoaPool(h)[i!=null?i:cocoaOrder(h)[d-1]];return {kind:n[0]==='m'?'q':n[0],text:n[1],extra:n[2]||null};}
 /* both picked the same colour: a soft aurora in its complementary colour */
