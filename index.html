@@ -967,6 +967,13 @@ body.booking{overflow:hidden}
   .book{position:static;overflow:visible;background:none}.bk-bar{display:none}.bk-pages{padding:0;gap:0}
   .bk-page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
+.mug-chip{position:absolute;left:40.8%;top:63.2%;transform:translate(-50%,-100%);z-index:3;white-space:nowrap;font:inherit;font-size:10.5px;color:#2a1a12;background:#f3dfae;border:0;border-radius:999px;padding:4px 9px 5px;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:chipBob 1.8s ease-in-out infinite;cursor:pointer}
+.mug-chip::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f3dfae}
+@keyframes chipBob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 5px))}}
+.cocoa-call{display:flex;align-items:center;gap:8px;margin:10px auto 14px;font:inherit;font-size:13px;color:#f6ecd6;background:linear-gradient(90deg,rgba(200,176,122,.22),rgba(200,176,122,.1));border:1px solid rgba(200,176,122,.55);border-radius:999px;padding:8px 14px;cursor:pointer;animation:callGlow 2.4s ease-in-out infinite}
+.cocoa-call span{font-size:15px}.cocoa-call b{font-weight:500;color:var(--champagne);margin-left:4px}
+@keyframes callGlow{0%,100%{box-shadow:0 0 0 rgba(255,217,143,0)}50%{box-shadow:0 0 18px rgba(255,217,143,.35)}}
+.v-cocoa{animation:vcBob 2.2s ease-in-out infinite;transform-box:fill-box}@keyframes vcBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
@@ -2255,6 +2262,7 @@ function sceneSVG(){
   PLOTS.forEach((p,i)=>{const h=S.houses[i];const tx=(p.x-70*p.s).toFixed(1),ty=(p.y-108*p.s).toFixed(1);
     const glow=h&&h.recv.some(m=>m.day===S.day)&&S.day>0&&S.day<25;
     items.push({y:p.y,s:`<g id="hs-${i}" transform="translate(${tx} ${ty}) scale(${p.s})">${h?houseParts(h,glow,'s'+i,false):lotParts()}</g>`});
+    if(h&&S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me){const bx=(p.x+34*p.s).toFixed(1),by=(p.y-112*p.s).toFixed(1);items.push({y:p.y+.8,s:`<g class="v-cocoa" style="animation-delay:-${(i*.4).toFixed(1)}s"><circle cx="${bx}" cy="${by}" r="${(15*p.s+4).toFixed(1)}" fill="#ffd98f" opacity=".18"/><circle cx="${bx}" cy="${by}" r="${(9*p.s+3).toFixed(1)}" fill="#3a2418" stroke="#e7c98a" stroke-width="1"/><text x="${bx}" y="${(+by+4*p.s+2).toFixed(1)}" text-anchor="middle" font-size="${(11*p.s+4).toFixed(1)}">☕</text></g>`});}
     if(h){const tx2=p.x+70*p.s,th=46*p.s;items.push({y:p.y+.5,s:sparkTree(+tx2.toFixed(1),p.y,+th.toFixed(1),.15)});}});
   // two snowmen standing together, a quiet nod to 'two people per house'
   items.push({y:524,s:snowman(58,524,1.05,'#5e2a31','top',1)});
@@ -2651,7 +2659,7 @@ function renderHouse(){
     <div class="topbar"><button class="link-btn" data-act="home">← Village</button>
       <div class="title"><p class="tag">${REL[h.rel].en}</p><h2>${withN(h.name)}</h2></div>
       <span style="min-width:64px"></span></div>
-    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}
+    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me?`<button class="cocoa-call" data-act="cocoa"><span>☕</span>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
     ${(()=>{const fx=cocoaFx(h,d);return fx?`<p class="fx-line">✦ ${fxNote(fx)}</p>`:'';})()}
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
@@ -2662,7 +2670,7 @@ function renderHouse(){
       <button class="lp-btn" data-act="playlist" aria-label="레코드 플레이어, 함께 듣는 플레이리스트 열기"></button>
       <button class="sound-btn" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>
       <button class="tree-btn" data-act="tree" aria-label="트리, 모은 쪽지 다시 보기"></button>
-      ${seatTags(h)}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
+      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?'<button class="mug-chip" data-act="cocoa">오늘의 코코아볼 ☕</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
       <button class="arcade-btn" data-act="arcade" aria-label="게임기, 미니게임 하기">${arcadeSVG()}</button>
       <button class="globe-btn${GLOBE_LOCKED?' locked':''}" data-act="globe" aria-label="스노우볼, ${GLOBE_LOCKED?'잠김':'서로의 위시리스트 열기'}">${globeSVG('rg',bodyOf(h))}</button>
     </div>
