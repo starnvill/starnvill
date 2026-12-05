@@ -92,7 +92,33 @@ h2,h3{font-family:var(--font-serif-ko)}
 .lot svg{width:100%;height:auto;display:block;opacity:.75;transition:opacity .3s}
 .lot:hover svg{opacity:1}
 .lot .name{font-family:var(--font-serif-ko);font-size:15px;color:var(--muted)}
-.v-a2hs{text-align:center;margin:20px 0 0}.a2hs-btn{padding:10px 18px;border-radius:22px;border:1px solid rgba(200,176,122,.55);background:rgba(200,176,122,.08);color:var(--champagne);font-size:13.5px}
+.post-hit{background:none;border:0}.post-tag{position:absolute;left:50%;top:10px;transform:translate(-50%,-100%);white-space:nowrap;font-size:10px;color:#f6ecd6;background:rgba(26,22,40,.78);border:1px solid rgba(200,176,122,.5);border-radius:999px;padding:2px 7px;animation:chipBob 2.4s ease-in-out infinite}
+.fb-in{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.7;color:var(--cream,#efe8da);background:rgba(255,255,255,.04);border:1px solid rgba(200,176,122,.35);border-radius:10px;padding:12px;resize:vertical}
+.fb-count{text-align:right;font-size:11px;color:var(--muted);margin:4px 0 12px}
+.sg-wrap{width:min(78vw,300px);margin:4px auto 0;display:flex;flex-direction:column;align-items:center}
+.sg-glass{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0f1838;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),inset -14px -18px 40px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.45)}
+.sg-sky{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 15%,#2a3d78 0%,#14204a 55%,#0b1230 100%)}
+.sg-ground{position:absolute;left:-10%;right:-10%;bottom:-18%;height:46%;border-radius:50% 50% 0 0;background:linear-gradient(#f2f5fb,#c9d3e6)}
+.sg-house{position:absolute;left:50%;bottom:30%;width:34%;transform:translateX(-50%)}
+.sg-line{position:absolute;left:0;right:0;bottom:15%;height:26%}
+.sg-run{position:absolute;bottom:0;left:0;animation:sgRun var(--d,12s) linear infinite;animation-duration:inherit}
+.sg-line{--d:12s}.sg-run{animation-duration:12s}
+@keyframes sgRun{from{transform:translateX(-60px)}to{transform:translateX(min(78vw,300px))}}
+.sg-wob{display:block;line-height:0;transform-origin:50% 100%;animation:sgWob .42s ease-in-out infinite alternate}
+@keyframes sgWob{from{transform:rotate(-11deg) translateY(0)}to{transform:rotate(11deg) translateY(-5px)}}
+.sg-run em{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-style:normal;font-size:10px;color:#2a1a12;background:#f3dfae;border-radius:8px;padding:0 5px}
+.sg-snow i{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:sgFall 5s linear infinite}
+@keyframes sgFall{to{transform:translateY(320px) translateX(10px)}}
+.sg-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(40% 30% at 30% 22%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);pointer-events:none}
+.sg-base{width:74%;margin-top:-8px}
+.sg-lead{text-align:center;font-family:var(--font-serif-ko);font-size:15px;line-height:1.7;margin:16px 0 10px}
+.sg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sg-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(200,176,122,.3);border-radius:12px;background:rgba(200,176,122,.06)}
+.sg-list b{display:block;font-weight:500;color:var(--champagne)}.sg-list span{font-size:13px;color:var(--muted)}
+.v-share{text-align:center;margin:26px auto 0;padding:16px 14px 18px;max-width:320px;border:1px solid rgba(200,176,122,.3);border-radius:14px;background:rgba(200,176,122,.06)}
+.v-share p{margin:0 0 10px;font-family:var(--font-serif-ko);font-size:14px;color:var(--cream,#efe8da)}
+.share-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:#1a1410;background:var(--champagne);border:0;border-radius:24px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 14px rgba(200,176,122,.3)}
+.v-a2hs{text-align:center;margin:14px 0 0}.a2hs-btn{padding:10px 18px;border-radius:22px;border:1px solid rgba(200,176,122,.55);background:rgba(200,176,122,.08);color:var(--champagne);font-size:13.5px}
 .a2hs-sheet .ob-card{margin:0 auto;padding:6px 0 4px;background:none;border:0}
 .v-foot{font-size:12.5px;color:var(--muted);text-align:center;margin:22px 12px 0;line-height:1.7}
 
@@ -533,7 +559,9 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .win-lbl i{font-style:normal;letter-spacing:0;margin:0 .25em}
 @keyframes tipfloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 3px))}}
 .end-link{display:block;margin:10px auto 0;font-size:12.5px;color:var(--champagne);letter-spacing:.04em}
-.end-cta{text-align:center}.end-cta .primary{margin-top:14px}
+.end-cta{text-align:center}.end-cta .primary{margin-top:14px}.end-cta .primary[disabled]{opacity:.4}
+.end-check{list-style:none;margin:10px auto 0;padding:0;display:inline-flex;flex-direction:column;gap:6px;text-align:left;font-size:13px;color:var(--muted)}.end-check li.ok{color:var(--champagne)}
+.match-end{display:block;height:1px}
 .ending{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 28px 200px;text-align:center;word-break:keep-all;cursor:pointer}
 .end-text{max-width:340px;animation:endIn 1.6s ease both}
 @keyframes endIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
@@ -580,7 +608,14 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .locked .end-star{opacity:1}
 .ending.is-last{align-items:flex-start;padding-top:70px;cursor:default}
 .ending.is-last .end-scene{position:absolute}
-.dev-final{margin:20px 0 0;text-align:center;font-family:var(--font-display);font-style:italic;font-size:24px;color:#5e1f29;white-space:normal}
+.dev-final{position:relative;margin:30px 0 6px;text-align:center;font-family:var(--font-display);font-style:italic;font-size:19px;line-height:1.25;color:#7a3a3f;white-space:normal}
+.dev-final b{display:block;font-weight:500;font-size:40px;letter-spacing:.01em;background:linear-gradient(120deg,#8a2333 0%,#b5485a 35%,#c9a45c 62%,#8a2333 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
+.df-star{position:absolute;left:8%;top:38%;font-style:normal;font-size:16px;color:#c9a45c;animation:dfTw 2.4s ease-in-out infinite alternate}.df-star.r{left:auto;right:8%;top:62%;font-size:12px;animation-delay:-1.2s}
+@keyframes dfTw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.dev-gap{display:block;position:relative;height:1.95em}
+.dev-star{position:absolute;top:50%;margin-top:-.5em;line-height:0;z-index:1;pointer-events:none;opacity:0;transform:rotate(var(--r)) scale(.4);animation:devPop .6s cubic-bezier(.3,1.6,.5,1) forwards,devBob 3.2s ease-in-out infinite alternate}
+.dev-star svg{display:block;filter:drop-shadow(0 2px 3px rgba(60,30,20,.18))}
+@keyframes devPop{to{opacity:1;transform:translateY(-35%) rotate(var(--r)) scale(1)}}@keyframes devBob{from{translate:0 0}to{translate:0 -4px}}
 .boxstage{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .boxstage.done{pointer-events:auto;background:radial-gradient(ellipse at 50% 45%,rgba(200,176,122,.08),transparent 60%)}
 .box-wrap{width:min(62vw,240px);animation:boxIn .9s cubic-bezier(.3,1.4,.5,1) both}
@@ -1448,7 +1483,7 @@ function fxNote(fx){return {aurora:'어젯밤 쪽지 말대로, 창밖에 오로
 /* ---------- the cocoa scene (zooms in from the mug) ---------- */
 let CS=null;
 function openCocoa(){
-  const h=H(),d=rDay();if(!(d>=1&&d<=24)){toast(d===25?'오늘은 트리에 별이 켜졌어요':'코코아볼은 12월 1일부터 매일 하나씩 도착해요');return;}
+  const h=H(),d=rDay();if(!(d>=1&&d<=24)){toast(d===25?'코코아볼은 크리스마스이브까지였어요. 오늘은 밤하늘에서 마지막 선물이 기다려요 ✦':'코코아볼은 12월 1일부터 매일 하나씩 도착해요');return;}
   const n=cocoaNote(h,d),o=cocoaOpened(h,d),mug=$('.mug-btn'),r=mug?mug.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
   const cx=r.left+r.width/2,cy=r.top+r.height/2;
   const el=document.createElement('div');el.className='cocoa-scene';el.style.setProperty('--cx',cx+'px');el.style.setProperty('--cy',cy+'px');
@@ -2264,6 +2299,11 @@ function sceneSVG(){
     items.push({y:p.y,s:`<g id="hs-${i}" transform="translate(${tx} ${ty}) scale(${p.s})">${h?houseParts(h,glow,'s'+i,false):lotParts()}</g>`});
     if(h&&S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me){const bx=(p.x+34*p.s).toFixed(1),by=(p.y-112*p.s).toFixed(1);items.push({y:p.y+.8,s:`<g class="v-cocoa" style="animation-delay:-${(i*.4).toFixed(1)}s"><circle cx="${bx}" cy="${by}" r="${(15*p.s+4).toFixed(1)}" fill="#ffd98f" opacity=".18"/><circle cx="${bx}" cy="${by}" r="${(9*p.s+3).toFixed(1)}" fill="#3a2418" stroke="#e7c98a" stroke-width="1"/><text x="${bx}" y="${(+by+4*p.s+2).toFixed(1)}" text-anchor="middle" font-size="${(11*p.s+4).toFixed(1)}">☕</text></g>`});}
     if(h){const tx2=p.x+70*p.s,th=46*p.s;items.push({y:p.y+.5,s:sparkTree(+tx2.toFixed(1),p.y,+th.toFixed(1),.15)});}});
+  // a little red postbox: tap it to write to the developer
+  items.push({y:522,s:`<g class="v-post"><ellipse cx="238" cy="523" rx="16" ry="3.5" fill="#7d8aab" opacity=".35"/><rect x="236.2" y="496" width="3.6" height="27" fill="#3a2a22"/>
+    <path d="M225 498v-12a13 9 0 0 1 26 0v12z" fill="#a8242f"/><path d="M225 498v-12a13 9 0 0 1 13-9v21z" fill="#c0303c"/><rect x="230" y="485" width="16" height="2.4" rx="1.2" fill="#3a1418"/>
+    <path d="M223.5 478.5q14.5-9 29 0q-2 3-6 2.5q-8.5-3.5-17 0q-4 .5-6-2.5z" fill="#f3f6fb"/><path d="M251 489h5v-7h-5" fill="none" stroke="#e7c98a" stroke-width="1.4"/><rect x="254" y="480" width="5" height="3.6" fill="#e7c98a"/>
+    <circle cx="238" cy="492" r="2.2" fill="#e7c98a"/></g>`});
   // two snowmen standing together, a quiet nod to 'two people per house'
   items.push({y:524,s:snowman(58,524,1.05,'#5e2a31','top',1)});
   items.push({y:527,s:snowman(86,527,.86,'#4c5238','#26355e',-1)});
@@ -2586,14 +2626,16 @@ function renderVillage(){
     if(!h) return `<button class="plot" style="${st}" data-act="newhouse" aria-label="빈 집터, 새 집 짓기"><span class="pill lot-pill"><span class="nm">새 집 짓기</span></span></button>`;
     const today=h.recv.some(m=>m.day===d)&&d>0&&d<25;
     return `<button class="plot" style="${st}" data-act="open" data-id="${h.id}" aria-label="${esc(h.name)}의 집으로 들어가기"><span class="pill">${today?'<i class="dot"></i>':''}<span class="tag">${REL[h.rel].en}</span><span class="nm">${withN(h.name)}</span></span></button>`;}).join('');
+  const post=`<button class="plot post-hit" style="left:${((238-18)/360*100).toFixed(2)}%;top:${((522-50-120)/420*100).toFixed(2)}%;width:${(36/360*100).toFixed(2)}%;height:${(56/420*100).toFixed(2)}%" data-act="feedback" aria-label="우체통, 개발자에게 편지 쓰기"><span class="post-tag">✉ 우체통</span></button>`;
   const rows=S.houses.map((h,i)=>{const today=h.recv.some(m=>m.day===d)&&d>0&&d<25;
     return `<button class="res-row" data-act="open" data-id="${h.id}"><span class="nm"><span class="tag">${REL[h.rel].en}</span>${withN(h.name)}</span><span class="st">보낸 ${h.sent.length} · 받은 ${h.recv.length}</span>${today?`<span class="notice">오늘 ${ga(h.name)} 추억을 넣었어요</span>`:''}</button>`;}).join('');
   $('#app').innerHTML=`${S.screen==='house'?'':`<button class="amb-sound" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>`}
     <header class="v-head"><p class="caps">The Winter Village · MMXXVI</p>
       <h1>Star n Vill<em>'</em></h1><p class="ko-name">별과 마을</p>
       <p class="v-date">${dayLine()}</p>${count}${xmasHint('village')}${S.sound===false?'':'<p class="tap-hint">♪ 화면을 한 번 누르면 음악이 시작돼요</p>'}</header>
-    <div class="scene">${sceneSVG()}${sceneFx(d)}${pills}</div>
+    <div class="scene">${sceneSVG()}${sceneFx(d)}${pills}${post}</div>
     <section class="residents" aria-label="마을 주민"><div class="sect-head"><p class="caps">Residents</p><h3>내 마을의 집들</h3><p>집 한 채에 한 사람, 최대 다섯 채</p></div>${rows}</section>
+    <div class="v-share"><p>다른 친구한테도 별과 마을을 알려주세요!</p><button class="share-btn" data-act="share-app"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M6 1V9M3 4L6 1L9 4M2.5 6.5H1.5V13H10.5V6.5H9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>별과 마을 공유하기</button></div>
     ${isStandalone()?'':`<p class="v-a2hs"><button class="a2hs-btn" data-act="a2hs-btn">${installEvt?'＋ 앱으로 설치하기':'＋ 홈 화면에 추가하기'}</button></p>`}
     ${CLOUD?`<p class="v-foot"><button class="link-btn" data-act="account">${esc(S.myName||'나')} · 계정</button></p>`:`<p class="v-foot">지금은 예시로 채운 프로토타입이에요.<br>실제로 친구와 연결되는 건 다음 단계에서 만들어요.</p>`}`;
   santaNote();
@@ -2616,7 +2658,7 @@ function matCard(m,who){
 }
 function envelope(m){
   return `<div><div class="mos ${m.special?'sp':''}" role="img" aria-label="${dayLabel(m.day)} 잠긴 추억, 힌트 ${esc(m.hint)}">
-    <div class="pic"><img src="${m.mos||''}" alt=""><div class="over"><span class="seal">V</span><span class="hint">${esc(m.hint)}</span></div></div><div class="lock">25일에 열려요</div></div>
+    <div class="pic"><img src="${m.mos||''}" alt=""><div class="over"><span class="seal">V</span><span class="hint">${esc(m.hint)}</span></div></div><div class="lock">${S.day>=25?'양말을 열면 보여요':'25일에 열려요'}</div></div>
     <span class="mat-date ${m.special?'sp':''}">${short(m.day)}${m.special?' ✦':''}</span></div>`;
 }
 /* things that move every frame get their own little layer, so the whole room is not repainted each frame */
@@ -2678,7 +2720,7 @@ function renderHouse(){
     ${hereLine(h)}
     <div class="actbar" role="group" aria-label="주요 행동">${btn}</div>
     ${d===0?`<p class="prep-note">지금은 집을 짓고 초대장을 보내는 시간이에요.<br>12월 1일 0시, 이 집의 첫 하루가 시작돼요.</p>`:birthdaySection(h)}
-    <section class="sect" id="sent-list"><div class="sect-head"><p class="caps">Sent</p><h3>${esc(h.name)}에게 보낸 추억</h3><p>${esc(h.name)}에겐 25일까지 힌트 한 단어만 보여요</p></div>
+    <section class="sect" id="sent-list"><div class="sect-head"><p class="caps">Sent</p><h3>${esc(h.name)}에게 보낸 추억</h3><p>${S.day>=25?`이제 ${esc(h.name)}도 모든 추억을 볼 수 있어요`:`${esc(h.name)}에겐 25일까지 힌트 한 단어만 보여요`}</p></div>
       ${sent.length||canAdd?`<div class="grid3">${addCard}${sent.map(m=>matCard(m,'sent')).join('')}</div>`:''}${sent.length?'':`<p class="empty">아직 보낸 추억이 없어요. 첫 추억을 양말에 넣어 보세요.</p>`}</section>
     <section class="sect" id="recv-list"><div class="sect-head"><p class="caps">Received</p><h3>나에게 온 추억</h3><p>${un?'모든 추억이 열렸어요':'12월 25일 0시에 열려요. 그 전엔 힌트만 보여요'}</p></div>
       ${unhung?`<p class="hint-text" style="margin:-6px 0 14px">양말 속에 새 추억 ${unhung}개가 기다리고 있어요</p>`:''}${hungOf(h).length?`<div class="grid3">${hungOf(h).map(m=>un?matCard(m,'recv'):envelope(m)).join('')}</div>`:`<p class="empty">아직 도착한 추억이 없어요.</p>`}</section>
@@ -2774,6 +2816,14 @@ const MATCH={
 /* what each sign brings to the person beside them */
 const GIFT={'양자리':'망설이는 순간에 먼저 손을 내밀어 줘요','황소자리':'어떤 날에도 변하지 않는 자리를 지켜 줘요','쌍둥이자리':'평범한 하루도 반짝이는 이야기로 바꿔 줘요','게자리':'지친 날 돌아갈 수 있는 품이 되어 줘요','사자자리':'곁에 있는 사람까지 환하게 빛나게 해 줘요','처녀자리':'말하지 않은 작은 것까지 먼저 챙겨 줘요','천칭자리':'어긋난 마음도 부드럽게 맞춰 줘요','전갈자리':'한 번 준 마음을 끝까지 진심으로 지켜 줘요','궁수자리':'익숙한 하루에 새로운 창을 열어 줘요','염소자리':'흔들릴 때 단단한 땅이 되어 줘요','물병자리':'아무도 못 본 방향을 함께 보게 해 줘요','물고기자리':'마음을 먼저 알아채고 따뜻하게 감싸 줘요'};
 const WISH={love:'내년 크리스마스에도, 지금처럼 서로의 계절이 되어 주세요.',friend:'내년 이맘때도, 지금처럼 서로의 가장 든든한 편이 되어 주세요.',family:'내년에도, 지금처럼 서로에게 가장 따뜻한 집이 되어 주세요.'};
+/* the last page opens only after the big star's letter and the two constellations' story have been read */
+function read25(h){S.read25=S.read25||{};return S.read25[h.id]||(S.read25[h.id]={});}
+function endReady(h){const r=read25(h),hasMatch=!!(signOf(S.myBirthday)&&signOf(h.theirBirthday));return !!r.letter&&(!hasMatch||!!r.match);}
+function endCta(h){const r=read25(h),hasMatch=!!(signOf(S.myBirthday)&&signOf(h.theirBirthday)),ok=endReady(h);
+  return `<section class="sect end-cta"><p class="caps">The Last Page</p>${ok?`<p class="ob-p">모두 읽으셨네요. 이제 마지막 페이지로 가요</p><button class="primary" data-act="ending">마을의 마지막 페이지 열기</button>`:
+    `<p class="ob-p">마지막 페이지는 이 밤하늘을 다 읽은 뒤에 열려요</p><ul class="end-check"><li class="${r.letter?'ok':''}">${r.letter?'✓':'✦'} 가장 큰 별을 눌러 편지 읽기</li>${hasMatch?`<li class="${r.match?'ok':''}">${r.match?'✓':'✦'} 두 사람의 별자리 이야기 끝까지 읽기</li>`:''}</ul><button class="primary" disabled>마을의 마지막 페이지 열기</button>`}</section>`;}
+function watchMatch(h){const el=$('.sect.match');if(!el||read25(h).match)return;const end=document.createElement('i');end.className='match-end';el.appendChild(end);
+  let t=null;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){t=setTimeout(()=>{read25(h).match=1;save();io.disconnect();const c=$('.end-cta');if(c)c.outerHTML=endCta(h);if(endReady(h))toast('이제 마지막 페이지가 열렸어요');},1800);}else clearTimeout(t);});},{threshold:1});io.observe(end);}
 function matchCard(h,A,B){
   const ea=ELEM[A.ko],eb=ELEM[B.ko],key=[ea,eb].sort().join('');
   const pct=90+hash(A.ko+B.ko+h.rel)%11;  // always warm: 90–100%
@@ -2847,7 +2897,7 @@ function renderSky(){
   </svg></div>
   <p class="sky-note">${note}</p>
   ${(()=>{if(!on)return '';const A=signOf(S.myBirthday),B=signOf(h.theirBirthday);return A&&B?matchCard(h,A,B):'';})()}
-  ${on?`<section class="sect end-cta"><p class="caps">The Last Page</p><p class="ob-p">마을을 모두 둘러보셨다면,</p><button class="primary" data-act="ending">마을의 마지막 페이지 열기</button></section>`:''}
+  ${on?endCta(h):''}
   ${d===0?'':birthdaySection(h)}
   ${on||d===0?'':d<24?`<section class="sect letter-box letter-soon"><div class="sect-head"><p class="caps">Your Most Special Letter</p><h3>${esc(h.name)}에게 쓰는 가장 특별한 편지</h3><p>크리스마스 이브, 12월 24일에만 쓸 수 있어요.<br>${24-d}일 뒤에 이 자리에서 만나요 ✦</p></div></section>`:`<section class="sect letter-box"><div class="sect-head"><p class="caps">Your Most Special Letter</p><h3>${esc(h.name)}에게 쓰는 가장 특별한 편지</h3><p>오늘, 크리스마스 이브에만 쓸 수 있어요.<br>25일 0시, ${esc(h.name)}의 하늘에서 가장 큰 별로 열려요</p></div>
     <label for="letterIn" class="caps" style="display:block;text-align:center;margin-bottom:8px">Your words</label>
@@ -2914,7 +2964,12 @@ function isStandalone(){try{return matchMedia('(display-mode: standalone)').matc
 function a2hsSeen(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone||localStorage.getItem('snv-a2hs')==='1';}catch(e){return false;}}
 function homeCard(pre){let body;
     const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua),android=/Android/.test(ua),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-    const steps=ios?[['공유','공유 버튼 <span class="ob-ico"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M6 1V9M3 4L6 1L9 4M2.5 6.5H1.5V13H10.5V6.5H9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>을 눌러요<br><small>아래에 없으면 주소창 왼쪽 <b>☰</b> 버튼(또는 <b>···</b>) → <b>공유</b></small>'],['홈 화면에 추가','목록에서 <b>홈 화면에 추가</b>를 골라요<br><small>안 보이면 목록을 아래로 내리거나 <b>더 보기</b>를 눌러요</small>'],['추가','오른쪽 위 <b>추가</b>를 누르면 끝']]
+    const inapp=/KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|everytimeApp/i.test(ua);
+    const steps=ios?[...(inapp?[['Safari로 열기','지금은 앱 안의 브라우저라 추가가 안 돼요.<br>오른쪽 아래 <b>···</b> (또는 공유 버튼) → <b>Safari로 열기</b>를 먼저 눌러요']]:[]),
+        ['☰ 버튼 누르기','Safari 주소창 <b>왼쪽</b>에 있는 <span class="ob-ico">☰</span> 버튼을 눌러요<br><small>화면 아래에 공유 버튼 <span class="ob-ico"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M6 1V9M3 4L6 1L9 4M2.5 6.5H1.5V13H10.5V6.5H9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>이 보이면 그걸 바로 눌러도 돼요 → 3번으로</small>'],
+        ['공유 누르기','열린 메뉴에서 <b>공유</b> <span class="ob-ico"><svg viewBox="0 0 12 14" width="10" height="12"><path d="M6 1V9M3 4L6 1L9 4M2.5 6.5H1.5V13H10.5V6.5H9.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>를 눌러요'],
+        ['홈 화면에 추가','목록을 <b>아래로 내려</b> <b>홈 화면에 추가</b> <span class="ob-ico">＋</span>를 눌러요<br><small>안 보이면 맨 아래 <b>더 보기</b>를 눌러요</small>'],
+        ['추가','오른쪽 위 <b>추가</b>를 누르면 끝! 홈 화면에 별 아이콘이 생겨요']]
       :android?[['메뉴','오른쪽 위 <span class="ob-ico">⋮</span> 메뉴를 열어요'],['홈 화면에 추가','<b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요'],['설치','<b>설치</b>를 누르면 끝']]
       :[['iPhone','Safari 공유 버튼 (없으면 주소창 왼쪽 <b>☰</b> → 공유) → <b>홈 화면에 추가</b>'],['Android','Chrome 메뉴 ⋮ → <b>홈 화면에 추가</b>'],['컴퓨터','주소창 오른쪽 설치 아이콘을 눌러요']];
     body=`<div class="ob-card"><div class="ob-artwrap"><div class="ob-phone"><img src="icon-192.png" alt=""><span>별과 마을</span></div></div><p class="caps">Keep it close</p><h2>홈 화면에 마을을 두세요</h2>
@@ -2991,9 +3046,6 @@ const DEV_LETTER=`추억이 담긴 사진, 비밀스러운 메시지, 별이 가
 바쁜 하루 끝에 사진 한 장을 고르던 그 짧은 순간마다,
 당신은 누군가를 떠올리고 있었어요.
 그렇게 쌓인 추억들이, 이제는 하늘의 수많은 별들이 되었네요.
-
-많은 일이 있었던 2026, 정말 수고 많으셨어요.
-웃었던 날도, 버거웠던 날도 다 지나 여기까지 와 준 당신에게 고마워요.
 
 별과 마을은 이제 11개월의 긴 휴식에 들어가요.
 삶이 힘들 때마다, 문득 누군가가 그리울 때마다 이 12월을 떠올려 주세요.
@@ -3099,14 +3151,19 @@ function closeBox(){
     S.boxClosed=true;save();if(!S.boxKept)document.body.classList.add('box-sealed');stage.querySelector('.box-after').innerHTML=boxAfterHTML();
     stage.classList.add('done');},closeAt+900);
 }
+/* every star of this village, one each (mine + each house's partner), peeking from the letter's margins */
+function devLetterHTML(){const idx=[myStar(),...S.houses.map(h=>theirStar(h))],paras=DEV_LETTER.split('\n\n'),gaps=paras.length-1;
+  const per=Array.from({length:gaps},()=>[]);idx.forEach((v,i)=>per[i%Math.max(1,gaps)].push([v,i]));
+  const X=[[8,72],[58,20],[34,86],[80,46],[14,62]],SZ=[30,22,26,18,28,24,20,32];
+  return paras.map(esc).join('').length&&paras.map((t,g)=>esc(t)+(g<gaps?`<span class="dev-gap">${per[g].map(([v,i],q)=>`<span class="dev-star" style="left:${X[g%X.length][q%2]}%;--r:${((i*37)%24)-12}deg;animation-delay:${(5.6+i*.3).toFixed(2)}s,-${(i*.7).toFixed(1)}s">${starBadge(v,SZ[i%SZ.length])}</span>`).join('')}</span>`:'')).join('');}
 function renderEnding(){
   const P=endPanels(),p=P[EN],houses=Math.min(5,S.houses.length);
   const lit=EN<2?houses:EN===2?Math.ceil(houses/2):0;
   let body;
   if(p.last)body=`<div class="end-text end-last"><p class="caps">A Letter from the Developer</p><h2>개발자의 편지</h2>
-     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final">Wish you a Merry Christmas</p></div><div class="roller r-bot" aria-hidden="true"></div></div>
+     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${devLetterHTML()}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final"><span class="df-star">✦</span>Wish you a<br><b>Merry Christmas</b><span class="df-star r">✦</span></p></div><div class="roller r-bot" aria-hidden="true"></div></div>
      <p class="end-see">See you next December</p>
-     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">상자를 닫으면 마을은 내년 겨울까지 깊은 잠에 들어요</p><button class="link-btn" data-act="end-close">마을 둘러보기</button></div></div>`;
+     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">상자를 닫으면 마을은 내년 겨울까지 깊은 잠에 들어요</p></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
   $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
   clearTimeout(enTimer);if(!p.last)enTimer=setTimeout(()=>{if(S.screen==='ending'&&EN<P.length-1){EN++;renderEnding();}},7000);
@@ -3123,7 +3180,8 @@ function renderLock(){
   skyActive=true;fg.style.display='block';ambient();
   clearInterval(lockTimer);lockTimer=setInterval(()=>{if(!isLocked()){clearInterval(lockTimer);document.body.classList.remove('locked');render();return;}const el=$('#lockCount');if(el)el.innerHTML=lockCount();},30000);
 }
-function render(){
+function render(){const y=window.scrollY,k=S.screen+'|'+S.houseId;render0();if(k===render._k&&Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);render._k=k;if(S.screen==='sky'&&S.day===25&&H())setTimeout(()=>watchMatch(H()),300);}
+function render0(){
   if(CLOUD){S.day=realDay();document.body.classList.add('cloud');}
   if(isLocked()){renderLock();return;}
   document.body.classList.toggle('box-sealed',!!(S.onboarded&&S.boxClosed&&!S.boxKept));
@@ -3529,6 +3587,21 @@ function openStocking(){
 }
 /* wishlist */
 let wtab='theirs';
+/* Christmas: inside the real snow globe, my Santas' stars and mine waddle across the snow in a line */
+function openSantaGlobe(){const h=H();const seen=new Set(),santas=[];
+  (S.wishMine||[]).filter(w=>w.c).forEach(w=>{const hs=S.houses.find(x=>x.id===w.by),nm=w.santa||(hs&&hs.name)||'';const key=nm||w.id;
+    const prev=santas.find(x=>x.key===key);if(prev){prev.gifts.push(w.n);return;}santas.push({key,nm,star:hs?theirStar(hs):(hash(key)+3)%30,gifts:[w.n]});});
+  const crew=santas.length?santas.map(x=>x.star):S.houses.map(theirStar);const line=[...crew,myStar()],N=line.length,dur=7+N*.9;
+  const runners=line.map((v,i)=>`<span class="sg-run${i===N-1?' me':''}" style="animation-delay:-${(i*dur/(N+2)).toFixed(2)}s"><span class="sg-wob" style="animation-delay:-${(i*.17).toFixed(2)}s">${starBadge(v,i===N-1?40:34)}</span>${i===N-1?'<em>나</em>':''}</span>`).join('');
+  let flakes='';for(let i=0;i<26;i++)flakes+=`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.53%6).toFixed(2)}s;animation-duration:${(4+i%5).toFixed(1)}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;
+  openModal(`${sheetHead('Merry Christmas','올해 나의 산타')}
+    <div class="sg-wrap"><div class="sg-glass"><div class="sg-sky"></div><div class="sg-snow">${flakes}</div>
+      <svg class="sg-house" viewBox="0 0 140 124" aria-hidden="true">${houseParts(h,true,'sg',false)}</svg>
+      <div class="sg-ground"></div><div class="sg-line">${runners}</div><div class="sg-shine"></div></div>
+      <svg class="sg-base" viewBox="0 0 200 46" aria-hidden="true"><path d="M30 2h140l14 34H16z" fill="#6b3f2a"/><path d="M30 2h140l3 7H27z" fill="#8a5638"/><rect x="10" y="34" width="180" height="10" rx="3" fill="#4a2a1c"/><path d="M70 20h60" stroke="#e7c98a" stroke-width="1.4"/></svg></div>
+    ${santas.length?`<p class="sg-lead">올해 ${santas.length}명의 산타가 다녀갔어요</p><ul class="sg-list">${santas.map(x=>`<li>${starBadge(x.star,30)}<div><b>${esc(x.nm||'익명의')} 산타</b><span>🎁 ${x.gifts.map(esc).join(', ')}</span></div></li>`).join('')}</ul>`
+      :`<p class="sg-lead">올해 스노우볼 소원엔 산타가 오지 않았지만,<br>마을의 별들이 함께 뛰어놀아요</p>`}
+    <button class="link-btn" data-act="globe-list" style="display:block;margin:14px auto 0">위시리스트 보기 →</button>`);}
 function openGlobe(){
   const h=H();
   openModal(`${sheetHead('The Snow Globe','서로의 위시리스트')}
@@ -3690,7 +3763,17 @@ function act(a,t,h,e){
     case 'ob-install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});}S.onboarded=true;OB=0;S.screen='village';save();render();break;
     case 'ob-done':S.onboarded=true;OB=0;S.screen='village';save();render();window.scrollTo(0,0);toast(`${S.myName||''}${S.myName?'님, ':''}마을에 오신 걸 환영해요`);break;
     case 'ob-again':S.onboarded=false;OB=0;save();render();window.scrollTo(0,0);break;
-    case 'ending':closeModal();if(S.boxClosed&&!S.boxKept){showClosedBox();break;}EN=0;S.screen='ending';save();render();window.scrollTo(0,0);break;
+    case 'feedback':openModal(`${sheetHead('Post to the Developer','개발자에게 보내는 편지')}<p class="hint-text" style="margin:0 0 14px">좋았던 점, 불편했던 점, 이런 게 있으면 좋겠다는 마음까지.<br>우체통에 넣어 주시면 개발자가 하나하나 꼭 읽어요.</p>
+      <textarea id="fbIn" class="fb-in" maxlength="1500" rows="6" placeholder="자유롭게 적어 주세요"></textarea><p class="fb-count"><span id="fbN">0</span> / 1500</p>
+      <button class="primary" data-act="feedback-send">우체통에 넣기 ✉</button>`);setTimeout(()=>{const t=$('#fbIn');if(t){t.focus();t.addEventListener('input',()=>{$('#fbN').textContent=t.value.length;});}},50);break;
+    case 'feedback-send':{const t=$('#fbIn'),body=(t&&t.value||'').trim();if(!body){toast('한 줄이라도 적어 주세요');break;}
+      if(!CLOUD){closeModal();toast('우체통에 쏙! 고마워요 ✉');break;}
+      t.disabled=true;sb.from('feedback').insert({body,name:S.myName||null,page:S.screen}).then(({error})=>{if(error){t.disabled=false;toast('잠시 후 다시 넣어 주세요');return;}closeModal();toast('우체통에 쏙! 고마워요 ✉');});break;}
+    case 'share-app':{const url='https://starnvill.vercel.app',text='12월 한 달, 둘만의 작은 집에서 매일 코코아볼을 열어요 ☕✨ 별과 마을에 놀러 와!';
+      if(navigator.share){navigator.share({title:'별과 마을 · Star n Vill\'',text,url}).catch(()=>{});}
+      else{const t=text+'\n'+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요. 친구에게 붙여넣어 보내 주세요'),()=>{prompt('이 링크를 복사해서 보내 주세요',url);});}
+      break;}
+    case 'ending':closeModal();if(S.boxClosed&&!S.boxKept){showClosedBox();break;}if(S.screen==='sky'&&H()&&!endReady(H())){toast('밤하늘을 다 읽으면 열려요');break;}EN=0;S.screen='ending';save();render();window.scrollTo(0,0);break;
     case 'end-next':{const n=endPanels().length;if(EN<n-1){EN++;renderEnding();}break;}
     case 'end-skip':EN=endPanels().length-1;renderEnding();break;
     case 'end-replay':EN=0;renderEnding();break;
@@ -3716,7 +3799,8 @@ function act(a,t,h,e){
     case 'sample-photo':samplePhoto();break;
     case 'send':sendMemory();break;
     case 'theme':if(!REL_THEMES[h.rel].includes(t.dataset.v))break;h.theme=t.dataset.v;save();renderHouseKeepModal();break;
-    case 'globe':if(GLOBE_LOCKED){toast('스노우볼은 잠겨 있어요. 곧 열려요');break;}if(S.day===0){toast('스노우볼 위시리스트는 12월 1일에 열려요');break;}openGlobe();break;
+    case 'globe':if(GLOBE_LOCKED){toast('스노우볼은 잠겨 있어요. 곧 열려요');break;}if(S.day===0){toast('스노우볼 위시리스트는 12월 1일에 열려요');break;}if(S.day>=25){openSantaGlobe();break;}openGlobe();break;
+    case 'globe-list':openGlobe();break;
     case 'cocoa':openCocoa();break;
     case 'cocoa-pour':cocoaPour(t);break;
     case 'cocoa-close':closeCocoa();break;
@@ -3754,7 +3838,8 @@ function act(a,t,h,e){
     case 'save-letter':h.letter=$('#letterIn').value;save();toast(`편지를 별에 맡겼어요. 25일에 ${h.name}에게 열려요`);break;
     case 'bigstar':
       if(S.day!==25){toast(CLOUD?'12월 25일 0시에 열려요':'12월 25일 0시에 열려요. 데모 날짜를 25일로 바꿔 보세요');break;}
-      openModal(`${sheetHead('Most Special Letter',`${esc(h.name)}의 가장 특별한 편지`)}<div class="letter-paper"><span class="seal">V</span>${esc(h.theirLetter)}</div>`);break;
+      openModal(`${sheetHead('Most Special Letter',`${esc(h.name)}의 가장 특별한 편지`)}<div class="letter-paper"><span class="seal">V</span>${esc(h.theirLetter)}</div>`);
+      if(!read25(h).letter){read25(h).letter=1;save();const c=$('.end-cta');if(c)c.outerHTML=endCta(h);}break;
     case 'view':{
       const list=t.dataset.who==='recv'?h.recv:h.sent;const m=list.find(x=>x.id===t.dataset.id);if(!m)break;
       const dark=matDark(m.mat);
