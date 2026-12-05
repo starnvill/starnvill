@@ -1229,7 +1229,8 @@ function auroraSVG(clip,x0,x1,col){const w=x1-x0;let o='';for(let k=0;k<3;k++){c
 const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
 function mixHex(a,b,t){const p=x=>parseInt(x.slice(1),16),A=p(a),B=p(b),ch=(n,k)=>(n>>k)&255,m=k=>Math.round(ch(A,k)+(ch(B,k)-ch(A,k))*t);return '#'+[16,8,0].map(k=>m(k).toString(16).padStart(2,'0')).join('');}
-function colorSkyStops(h,deep){const c=skyCols(h,S.day-1);if(!c.length)c.push('#8ec5e8');const a=c[0],b=c[1]||shade(c[0],.2),glow=mixHex(shade(b,.6),'#ffe2b8',.45);
+function colorSkyStops(h,deep){const c=skyCols(h,S.day-1);if(!c.length)c.push('#8ec5e8');c.sort((x,y)=>lumOf(x)-lumOf(y));  // like a real sunset: darker above, brighter at the horizon
+  const a=c[0],b=c[1]||shade(c[0],.2),glow=mixHex(shade(b,.6),'#ffe2b8',.45);
   return deep?[[0,mixHex(shade(a,-.72),'#0b1030',.4)],[.45,shade(a,-.4)],[.8,shade(b,-.3)],[1,shade(mixHex(b,'#ffe2b8',.3),-.22)]]
              :[[0,mixHex(shade(a,-.6),'#141a40',.45)],[.38,a],[.72,b],[1,glow]];}
 async function colorPick(d,i){const h=H(),c=SKY_COLORS[i];if(!c)return;const q=qaOf(h);if(q.mine[d]!=null)return;q.mine[d]=c[0];
