@@ -910,6 +910,10 @@ body.mid-top .topbar .caps,body.mid-top .topbar h2,body.mid-top .topbar .link-bt
 body.mid-bot :is(.sky-note,.sky-note b,.legend,.legend *,.here-line){color:#fffaf0;opacity:1;transition:color .6s}
 body.mid-bot #app .sect :is(p,h3,span,b,label,em,.who,.bd-val,.caps,select,button.ghost){color:#fffaf0;opacity:1}
 .sky-svg .ms circle,.sky-svg .bigstar .halo{mix-blend-mode:screen}
+.xmas-hint{text-align:center;font-family:var(--font-serif-ko);font-size:12.5px;line-height:1.7;color:var(--champagne);margin:8px auto 12px;max-width:300px;opacity:.95;animation:xh 3.2s ease-in-out infinite alternate}
+@keyframes xh{from{opacity:.7}to{opacity:1}}
+body.box-sealed #app{visibility:hidden}
+.box-note{width:100%;text-align:center;font-size:11.5px;color:var(--muted);margin:8px 0 2px}
 </style>
 </head>
 <body>
@@ -2505,11 +2509,16 @@ function dayLine(){
   return `${dayLabel(d)}${SPECIAL.has(d)?' · <b>특별한 날</b>':''}${d===25?' · <b>크리스마스</b>':''}`;
 }
 /* counts from today (KST) to 25 Dec, so it starts now, not on 1 Dec */
+/* from the 23rd: on Christmas, look around everything first, then come back to the night sky for the last page */
+function xmasHint(where){const d=S.day;if(d<23||d>25||(where==='sky'&&d===24))return '';
+  const t=d===25?(where==='sky'?'':where==='house'?'모두 둘러봤다면, 오른쪽 창문으로 나가 밤하늘을 올려다봐요. 마지막 페이지가 그곳에 있어요':'마을을 천천히 다 둘러본 뒤, 마지막엔 꼭 밤하늘로 돌아와요. 마지막 페이지가 그곳에 있어요')
+    :(d===24?'내일, 크리스마스엔':'모레, 크리스마스엔')+' 마을을 천천히 다 둘러본 뒤 마지막에 꼭 밤하늘로 돌아와요';
+  return t?`<p class="xmas-hint">✦ ${t}</p>`:'';}
 function daysToXmas(){const k=new Date(Date.now()+9*3600e3);const y=k.getUTCFullYear();
   const n=Math.round((Date.UTC(y,11,25)-Date.UTC(y,k.getUTCMonth(),k.getUTCDate()))/864e5);return Math.max(0,n);}
 function renderVillage(){
   const d=S.day;
-  const count=d===25?`<div class="dcount"><span class="xmas">Merry Christmas</span></div><button class="link-btn end-link" data-act="ending">마을의 마지막 페이지 →</button>`
+  const count=d===25?`<div class="dcount"><span class="xmas">Merry Christmas</span></div>`
     :`<div class="dcount"><span class="l">크리스마스까지</span><span class="n">${daysToXmas()}</span><span class="l">일</span></div>`;
   const pills=PLOTS.map((p,i)=>{const h=S.houses[i];
     const st=`left:${((p.x-70*p.s)/360*100).toFixed(2)}%;top:${((p.y-108*p.s-120)/420*100).toFixed(2)}%;width:${(140*p.s/360*100).toFixed(2)}%;height:${((108*p.s+40)/420*100).toFixed(2)}%`;
@@ -2521,7 +2530,7 @@ function renderVillage(){
   $('#app').innerHTML=`${S.screen==='house'?'':`<button class="amb-sound" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>`}
     <header class="v-head"><p class="caps">The Winter Village · MMXXVI</p>
       <h1>Star n Vill<em>'</em></h1><p class="ko-name">별과 마을</p>
-      <p class="v-date">${dayLine()}</p>${count}${S.sound===false?'':'<p class="tap-hint">♪ 화면을 한 번 누르면 음악이 시작돼요</p>'}</header>
+      <p class="v-date">${dayLine()}</p>${count}${xmasHint('village')}${S.sound===false?'':'<p class="tap-hint">♪ 화면을 한 번 누르면 음악이 시작돼요</p>'}</header>
     <div class="scene">${sceneSVG()}${sceneFx(d)}${pills}</div>
     <section class="residents" aria-label="마을 주민"><div class="sect-head"><p class="caps">Residents</p><h3>내 마을의 집들</h3><p>집 한 채에 한 사람, 최대 다섯 채</p></div>${rows}</section>
     ${isStandalone()?'':`<p class="v-a2hs"><button class="a2hs-btn" data-act="a2hs-btn">${installEvt?'＋ 앱으로 설치하기':'＋ 홈 화면에 추가하기'}</button></p>`}
@@ -2589,7 +2598,7 @@ function renderHouse(){
     <div class="topbar"><button class="link-btn" data-act="home">← Village</button>
       <div class="title"><p class="tag">${REL[h.rel].en}</p><h2>${withN(h.name)}</h2></div>
       <span style="min-width:64px"></span></div>
-    <p class="sub-date">${dayLine()}</p>
+    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}
     ${(()=>{const fx=cocoaFx(h,d);return fx?`<p class="fx-line">✦ ${fxNote(fx)}</p>`:'';})()}
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
@@ -2737,7 +2746,7 @@ function renderSky(){
     body=recv.map((m,r)=>{const a=scatterPos(r);const k=L.formed?L.rank.indexOf(r):-1;const p=k>=0?L.stars[k]:a;
       return `<g class="ms" data-ax="${a.x.toFixed(1)}" data-ay="${a.y.toFixed(1)}" data-tx="${p.x.toFixed(1)}" data-ty="${p.y.toFixed(1)}" style="transform:translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)"><g class="wob"><g class="tw" style="animation-delay:-${(Math.random()*6).toFixed(2)}s"><circle r="8" fill="#f2cf7a" opacity=".13"/><circle r="4" fill="#f6dc96" opacity=".18"/><path d="${star4(0,0,4.6)}" fill="#f1dca0"/></g></g></g>`;}).join('');
     note=d===24
-      ?`<b>크리스마스 이브예요.</b><br>${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 떠 있어요.<br>내일 밤, 가장 큰 별이 열려요.`
+      ?`<b>크리스마스 이브예요.</b><br>${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 떠 있어요.<br>내일, 마을을 다 둘러본 뒤 마지막에 꼭 이 밤하늘로 돌아와요.<br>가장 큰 별이 열려요.`
       :`${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 하늘에 떠 있어요.<br>12월 25일 밤, 이 하늘을 다시 올려다봐요.`;
   }else{
     const L=skyLayout(h);
@@ -2763,7 +2772,7 @@ function renderSky(){
   $('#app').innerHTML=`${S.screen==='house'?'':`<button class="amb-sound" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>`}
   <div class="topbar"><button class="link-btn" data-act="back-house">← House</button>
     <div class="title"><p class="caps">The Night Sky</p><h2>${wa(h.name)}의 밤하늘</h2></div><span style="min-width:64px"></span></div>
-  <p class="sub-date">${dayLine()}</p>
+  <p class="sub-date">${dayLine()}</p>${xmasHint('sky')}
   <div class="sky-wrap"><svg class="sky-svg" viewBox="0 0 360 400" role="img" aria-label="${on?'두 사람의 별자리':'추억이 된 별들이 떠 있는 밤하늘'}">
     ${body}
     <g class="bigstar ${on?'on':''}" data-act="bigstar" role="button" tabindex="0" aria-label="${on?'가장 큰 별을 눌러 편지 열기':'가장 큰 별, 12월 25일에 열려요'}">
@@ -2958,12 +2967,12 @@ function boxAfterHTML(){const kept=!!S.boxKept,lk=kept?'':'<span class="lk" aria
   return `<p class="caps">Your Christmas, 2026</p><p class="box-msg">추억 상자를 닫았어요.<br>당신의 12월이 이 안에 고이 잠들었어요.</p>
   ${kept?'':`<p class="box-keep-lead">이 상자를 영원히 간직하고 싶다면</p>`}
   <button class="primary" data-act="${kept?'box-export':'box-keep'}">${lk}추억 내보내기</button><button class="link-btn box-reopen" data-act="${kept?'box-reopen':'box-keep'}">${lk}상자 다시 열기</button>
-  <button class="link-btn box-home" data-act="end-close">마을로 돌아가기</button>`;}
+`;}
 function showClosedBox(){const st0=$('.boxstage');if(st0)st0.remove();const stage=document.createElement('div');stage.className='boxstage done';
   stage.innerHTML=`<div class="box-wrap closed">${giftBox()}</div><div class="box-after">${boxAfterHTML()}</div>`;document.body.appendChild(stage);}
 function keepSheet(){openModal(`${sheetHead('Keep Forever','상자 영원히 보관하기')}<p class="hint-text" style="margin-top:-4px">두 사람의 12월을 언제든 다시 꺼내 볼 수 있게, 상자를 오래오래 간직해요.</p>
   <ul class="keep-list"><li><b>상자 다시 열기</b><span>언제든 마을과 밤하늘, 편지를 다시 봐요</span></li><li><b>사진첩 PDF</b><span>25일 동안의 사진과 메시지를 한 권으로</span></li><li><b>사진 원본 묶음</b><span>주고받은 사진을 고화질 그대로</span></li><li><b>별자리 카드 · 편지 모음</b><span>두 사람의 밤하늘과 가장 특별한 편지</span></li></ul>
-  <p class="keep-price">${BOX_PRICE?esc(BOX_PRICE):'가격은 곧 알려 드릴게요'}</p><button class="primary" data-act="box-buy" style="width:100%">상자 보관하기</button>`);}
+  ${BOX_PRICE?`<p class="keep-price">${esc(BOX_PRICE)}</p>`:''}<button class="primary" data-act="box-buy" style="width:100%">상자 보관하기</button>`);}
 function closeBox(){
   const end=$('.ending');if(!end)return;clearTimeout(enTimer);
   const stage=document.createElement('div');stage.className='boxstage';stage.innerHTML=`<div class="box-wrap opening">${giftBox()}</div><div class="box-after"></div>`;document.body.appendChild(stage);
@@ -2976,7 +2985,7 @@ function closeBox(){
   const closeAt=(reduceM?0:last+1050);
   setTimeout(()=>{stage.querySelector('.box-wrap').classList.remove('opening');stage.querySelector('.box-wrap').classList.add('closed');sfxJingle&&sfxJingle();},closeAt);
   setTimeout(()=>{end.style.visibility='hidden';window.scrollTo(0,0);
-    S.boxClosed=true;save();stage.querySelector('.box-after').innerHTML=boxAfterHTML();
+    S.boxClosed=true;save();if(!S.boxKept)document.body.classList.add('box-sealed');stage.querySelector('.box-after').innerHTML=boxAfterHTML();
     stage.classList.add('done');},closeAt+900);
 }
 function renderEnding(){
@@ -2986,7 +2995,7 @@ function renderEnding(){
   if(p.last)body=`<div class="end-text end-last"><p class="caps">A Letter from the Developer</p><h2>개발자의 편지</h2>
      <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final">Wish you a Merry Christmas</p></div><div class="roller r-bot" aria-hidden="true"></div></div>
      <p class="end-see">See you next December</p>
-     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><button class="link-btn" data-act="end-close">마을 둘러보기</button></div></div>`;
+     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">상자를 닫으면 마을은 내년 겨울까지 깊은 잠에 들어요</p><button class="link-btn" data-act="end-close">마을 둘러보기</button></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
   $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
   clearTimeout(enTimer);if(!p.last)enTimer=setTimeout(()=>{if(S.screen==='ending'&&EN<P.length-1){EN++;renderEnding();}},7000);
@@ -3006,6 +3015,8 @@ function renderLock(){
 function render(){
   if(CLOUD){S.day=realDay();document.body.classList.add('cloud');}
   if(isLocked()){renderLock();return;}
+  document.body.classList.toggle('box-sealed',!!(S.onboarded&&S.boxClosed&&!S.boxKept));
+  if(S.onboarded&&S.boxClosed&&!S.boxKept){if(!$('.boxstage'))showClosedBox();}
   document.body.classList.remove('locked');
   if(!S.onboarded){document.body.classList.add('on-ob');renderOnboard();skyActive=true;fg.style.display='block';ambient();return;}
   document.body.classList.remove('on-ob');
@@ -3578,7 +3589,7 @@ function act(a,t,h,e){
     case 'box-reopen':{const st=$('.boxstage');if(st)st.remove();EN=endPanels().length-1;renderEnding();break;}
     case 'box-export':openModal(`${sheetHead('Export','추억 내보내기')}<p class="hint-text" style="margin-top:-4px">상자 안의 추억을 내 기기에 간직해요.</p><div class="exp-list"><button class="exp" data-act="exp"><b>사진첩 PDF</b><span>25일 동안의 사진과 메시지를 한 권으로</span></button><button class="exp" data-act="exp"><b>사진 원본 묶음</b><span>주고받은 사진을 고화질 그대로 (.zip)</span></button><button class="exp" data-act="exp"><b>별자리 카드</b><span>두 사람의 밤하늘과 궁합을 이미지로</span></button><button class="exp" data-act="exp"><b>편지 모음</b><span>가장 특별한 편지들을 모아서</span></button></div>`);break;
     case 'exp':toast('프로토타입에서는 파일을 만들 수 없어요. 실제 서비스에서 열려요');break;
-    case 'end-close':{const st=$('.boxstage');if(st)st.remove();}clearTimeout(enTimer);S.screen='village';save();render();window.scrollTo(0,0);break;
+    case 'end-close':if(S.boxClosed&&!S.boxKept){showClosedBox();break;}{const st=$('.boxstage');if(st)st.remove();}clearTimeout(enTimer);S.screen='village';save();render();window.scrollTo(0,0);break;
     case 'swap-view':{const hh=H();if(!hh)break;closeModal();swapSides(hh);save();render();window.scrollTo(0,0);toast(S.as==='them'?`지금은 ${S.myName}${batchim(S.myName)?'이에요':'예요'}. ${hh.name}에게 추억을 보내고, 소원을 들어줘 봐요`:'다시 내 시점이에요');break;}
     case 'go-sky':if(t.classList.contains('win-btn'))S.winTips=3;musicStop();if(!S.seenSky){S.seenSky=true;if(t.classList.contains('act-sky')){S.winHint=true;setTimeout(()=>toast('다음부터는 오른쪽 창문을 누르면 밤하늘로 나올 수 있어요'),400);}}goSky();break;
     case 'back-house':{S.screen='house';save();render();window.scrollTo(0,0);audioUnlock();if(S.sound!==false)houseMusic();
