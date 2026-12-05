@@ -1243,17 +1243,17 @@ function hueShift(hex,d){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.sl
 function aurCurtain(c,W,Hh,ac,T,set,hole){const pal=[hueShift(ac,-15),ac,hueShift(ac,15)];
   /* drawn small and scaled up: a soft blur that also works where canvas filters don't (Safari) */
   const mk=(k,dv)=>{const o=(aurCurtain[k]||(aurCurtain[k]=document.createElement('canvas')));const w=Math.max(8,Math.round(W/dv)),h=Math.max(8,Math.round(Hh/dv));if(o.width!==w||o.height!==h){o.width=w;o.height=h;}return o;};
-  const lo=mk('lo',7),mi=mk('mi',2.6);
+  const lo=mk('lo',10),mi=mk('mi',3.6);
   for(const oc of [lo,mi]){const o=oc.getContext('2d'),sx=oc.width/W;o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,oc.width,oc.height);o.setTransform(sx,0,0,oc.height/Hh,0,0);o.globalCompositeOperation='lighter';
     for(const [b0,tilt,amp,hh,al] of set)for(let X=-6;X<=W+6;X+=2){const y=b0-(X/W)*tilt+Math.sin(X/80+T*.35)*amp+Math.sin(X/26+T*.8)*4,
-        h=hh*(.5+.5*Math.abs(Math.sin(X/37+T*.25)*Math.sin(X/97-T*.15))),fl=.72+.28*Math.sin(X/5.3+T*1.3)*Math.sin(X/11.7-T*.7);
+        h=hh*(.5+.5*Math.abs(Math.sin(X/37+T*.25)*Math.sin(X/97-T*.15))),fl=.66+.34*Math.sin(X/5.3+T*2.1)*Math.sin(X/11.7-T*1.1);
       const m=Math.sin(X/140+T*.2+b0*.01)+.35*Math.sin(X/33-T*.4),ac2=m<-.45?pal[0]:m>.45?pal[2]:pal[1],top=m>0?pal[2]:pal[0];
       const g=o.createLinearGradient(0,y+4,0,y-h);g.addColorStop(0,ac2+'00');g.addColorStop(.06,ac2);g.addColorStop(.35,ac2+'77');g.addColorStop(1,top+'00');
       o.globalAlpha=al*fl;o.fillStyle=g;o.fillRect(X,y-h,5,h+4);}
     if(hole){const rg=o.createRadialGradient(hole.x,hole.y,0,hole.x,hole.y,hole.r);rg.addColorStop(0,'rgba(0,0,0,'+hole.k+')');rg.addColorStop(.55,'rgba(0,0,0,'+(hole.k*.75)+')');rg.addColorStop(1,'rgba(0,0,0,0)');
       o.globalCompositeOperation='destination-out';o.globalAlpha=1;o.fillStyle=rg;o.fillRect(0,0,W,Hh);}}
   c.save();c.globalCompositeOperation='lighter';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  c.globalAlpha=.72;c.drawImage(lo,0,0,W,Hh);c.globalAlpha=.42;c.drawImage(mi,0,0,W,Hh);c.restore();}
+  c.globalAlpha=.85;c.drawImage(lo,-W*.02,-Hh*.02,W*1.04,Hh*1.04);c.globalAlpha=.5;c.drawImage(mi,0,0,W,Hh);c.restore();}
 /* one aurora across the whole room: both windows show their own slice of the same sky */
 let winAurCv=null;
 function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas');winAurCv.width=696;winAurCv.height=400;}
@@ -3469,7 +3469,7 @@ function drawSky(t){
   else{g.addColorStop(0,'#05091a');g.addColorStop(.65,'#0c1530');g.addColorStop(1,'#16224a');}cx.fillStyle=g;cx.fillRect(0,0,W,Ht);
   if(f==='aurora'||f==='colorsky'){const ac=f==='aurora'?AUR_GREEN:auroraCol(H());
     if(ac){let hole=null;const sw=S.screen==='sky'&&document.querySelector('.sky-wrap');if(sw){const r=sw.getBoundingClientRect();hole={x:r.left+r.width/2,y:r.top+r.height*.45,r:Math.max(r.width,r.height)*.55,k:.6};}
-      aurCurtain(cx,W,Ht,ac,(t||0)/1000,f==='aurora'?[[Ht*.52,Ht*.22,22,Ht*.34,.46],[Ht*.32,Ht*.22,14,Ht*.2,.18]]:[[Ht*.5,Ht*.22,22,Ht*.3,.4],[Ht*.3,Ht*.22,14,Ht*.18,.15]],hole);}}
+      aurCurtain(cx,W,Ht,ac,(t||0)/1000,f==='aurora'?[[Ht*.52,Ht*.22,22,Ht*.34,.52],[Ht*.32,Ht*.22,14,Ht*.2,.2]]:[[Ht*.5,Ht*.22,22,Ht*.3,.46],[Ht*.3,Ht*.22,14,Ht*.18,.17]],hole);}}
   skyInk(t);
   cx.save();if(f==='aurora'||f==='colorsky')cx.globalCompositeOperation='lighter';for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}cx.restore();
   cx.globalAlpha=1;
