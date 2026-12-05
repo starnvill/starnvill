@@ -153,6 +153,12 @@ h2,h3{font-family:var(--font-serif-ko)}
 .stocking{position:absolute;top:39%;width:12%;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;transform-origin:50% 0}
 .stocking.s-to{left:36.2%}
 .stocking.s-me{left:52%}
+.sock-edit{position:absolute;left:64.5%;top:40.5%;z-index:3;font:inherit;font-size:9px;color:#2a1a12;background:#f3dfae;border:0;border-radius:999px;padding:2px 6px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sock-prev{width:110px;margin:6px auto 4px}.sock-prev svg{width:100%;display:block}
+.sock-h{margin:14px 0 8px;font-size:10px}
+.sock-cs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sock-c{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;padding:4px 0;border-radius:10px}
+.sock-c i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.sock-c.on{color:var(--champagne)}.sock-c.on i{box-shadow:0 0 0 2px var(--champagne)}
+.sock-ps{display:flex;flex-wrap:wrap;gap:6px}.sock-p{font:inherit;font-size:12.5px;color:var(--cream,#efe8da);background:rgba(255,255,255,.04);border:1px solid rgba(200,176,122,.35);border-radius:999px;padding:6px 12px}.sock-p.on{background:rgba(200,176,122,.25);border-color:var(--champagne);color:var(--champagne)}
 .stocking svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
 .stocking .badge{position:absolute;top:-2px;right:-7px;min-width:17px;height:17px;border-radius:50%;background:var(--champagne);color:var(--ink);font-family:var(--font-display);font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 4px}
 .stocking:hover{animation:sway 1.4s ease-in-out}
@@ -1834,7 +1840,7 @@ async function cloudInit(){
     history.replaceState(null,'',location.pathname+(rest?'?'+rest:''));}
   sb=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'snv-auth'}});
   try{const {data}=await sb.auth.getSession();ME=data.session?data.session.user:null;await checkDemo();
-    if(ME){const {data:p,error}=await profSel('name,birthday,star',ME.id);if(error)throw error;
+    if(ME){const {data:p,error}=await profSel('name,birthday,star,sock',ME.id);if(error)throw error;
       if(p){S.myName=p.name;S.myBirthday=bdOf(p.birthday);if(p.star!=null)S.myStar=p.star;S.onboarded=true;await tryJoin();await cloudPull();}
       else{const md=ME.user_metadata||{};S.myName=(md.name||md.full_name||md.nickname||md.preferred_username||md.user_name||'').slice(0,10);S.onboarded=false;OB=2;}}
     else{S.onboarded=false;OB=0;}
@@ -1844,7 +1850,7 @@ async function cloudInit(){
 }
 // works before and after the star column exists (patch 3)
 async function profSel(cols,id){const q=c=>{const x=sb.from('profiles').select(c);return id?x.eq('id',id).maybeSingle():x;};
-  let r=await q(cols);if(r.error&&/star/.test(r.error.message||''))r=await q(cols.replace(',star',''));return r;}
+  let r=await q(cols);if(r.error&&/sock/.test(r.error.message||''))r=await q(cols=cols.replace(',sock',''));if(r.error&&/star/.test(r.error.message||''))r=await q(cols.replace(',star',''));return r;}
 async function cloudSignIn(){
   if(CFG.kakao&&!KAKAO_OPEN)throw new Error('카카오 로그인은 잠시 쉬어요. 이메일로 들어와 주세요');
   if(CFG.kakao&&KAKAO_OPEN){const {error}=await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname+location.search,queryParams:{scope:'profile_nickname'}}});if(error)throw error;return false;}
@@ -1860,7 +1866,7 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
   pulling=(async()=>{
     await checkDemo();
     const q=t=>sb.from(t).select('*');
-    const [hs,ps,ms,ss,ls,ws,cs]=await Promise.all([q('houses'),profSel('id,name,birthday,star'),
+    const [hs,ps,ms,ss,ls,ws,cs]=await Promise.all([q('houses'),profSel('id,name,birthday,star,sock'),
       sb.from('memories').select('id,house_id,author,day,hint,mat,mosaic,opened,created_at').order('created_at'),q('memory_secrets'),q('letters'),q('wishes').order('created_at'),q('wish_claims')]);
     for(const r of [hs,ps,ms,ss,ls,ws,cs])if(r.error)throw r.error;
     const unlocked=realDay()===25;
@@ -1885,11 +1891,11 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
       return {id:r.id,name,rel,tex:r.texture||'brick',roof:r.roof||'slate',color:r.color||null,crown:r.crown||'wreath',deco:dz?{paper:dz.paper,floor:dz.floor,sofa:dz.sofa}:(o.deco||{}),theme:(dz&&THEMES[dz.theme]?dz.theme:null)||(dz?THEME_OF[rel]:o.theme||THEME_OF[rel]),owner:mine,pending:!other,invite:mine?r.invite_code:null,
         sent,recv,wishTheirs,wishMine:[],letter:myL?myL.body:(o.letter||''),
         theirLetter:thL?thL.body:(unlocked?`${name}의 편지는 비어 있어요.`:`${name}의 편지는 25일에 열려요.`),
-        theirBirthday:op?bdOf(op.birthday):null,star:op&&op.star!=null?op.star:null,playlist:o.playlist||defaultPlaylist(name),now:o.now||0};});
+        theirBirthday:op?bdOf(op.birthday):null,star:op&&op.star!=null?op.star:null,sock:op&&op.sock&&typeof op.sock==='object'?op.sock:null,playlist:o.playlist||defaultPlaylist(name),now:o.now||0};});
     const oldW=Object.fromEntries((S.wishMine||[]).map(w=>[w.id,w]));
     S.wishMine=ws.data.filter(w=>w.owner===ME.id).map(w=>{const s=santas.find(x=>x.wish_id===w.id);const cl=cs.data.find(c=>c.wish_id===w.id);
       const by=cl&&houseOfPerson[cl.santa]||null;return {id:w.id,n:w.title,l:w.link||'',c:!!s,by,santa:s?s.santa_name:'',v:(oldW[w.id]||{}).v||false};});
-    if(prof[ME.id]){S.myName=prof[ME.id].name;S.myBirthday=bdOf(prof[ME.id].birthday);if(prof[ME.id].star!=null)S.myStar=prof[ME.id].star;}
+    if(prof[ME.id]){S.myName=prof[ME.id].name;S.myBirthday=bdOf(prof[ME.id].birthday);if(prof[ME.id].star!=null)S.myStar=prof[ME.id].star;if(prof[ME.id].sock&&typeof prof[ME.id].sock==='object')S.mySock=prof[ME.id].sock;}
     const sig=JSON.stringify(houses.map(h=>[h.id,h.name,h.pending,h.sent.map(m=>[m.id,m.opened,!!m.img]),h.recv.map(m=>[m.id,m.hung,!!m.img]),h.wishTheirs.map(w=>[w.id,w.c]),h.theirLetter,h.theirBirthday]))+JSON.stringify(S.wishMine.map(w=>[w.id,w.c]));
     {const r=await sb.rpc('daily_state');if(!r.error){const C={},T={};houses.forEach(h=>{C[h.id]={mine:{},theirs:{}};const ot=(S.tele||{})[h.id]||{};T[h.id]={mine:{},theirs:{},seen:ot.seen||0};});
       (r.data||[]).forEach(x=>{const me=x.author===ME.id;if(x.kind==='cocoa'&&C[x.house_id])C[x.house_id][me?'mine':'theirs'][x.day]={};
@@ -1992,7 +1998,7 @@ async function cloudAct(a,t,h,e){
         if(error&&/invalid|expired/i.test(error.message||''))({data,error}=await sb.auth.verifyOtp({email:OBM.email,token:code,type:'signup'}).then(r=>r.error?{data,error}:r));
         if(error){t.disabled=false;say(/expired|invalid/i.test(error.message||'')?'코드가 맞지 않거나 시간이 지났어요. 다시 받아 주세요.':errKo(error));return true;}
         ME=data.user;OBM=null;try{localStorage.setItem('snv-last-mail',ME.email||'');}catch(err){}S.myName='';S.myBirthday=null;S.houses=[];
-        const {data:p,error:pe}=await profSel('name,birthday,star',ME.id);if(pe)throw pe;
+        const {data:p,error:pe}=await profSel('name,birthday,star,sock',ME.id);if(pe)throw pe;
         if(p){S.myName=p.name;S.myBirthday=bdOf(p.birthday);if(p.star!=null)S.myStar=p.star;S.onboarded=true;save();
           try{await tryJoin();await cloudPull();}catch(err){toast(errKo(err));}
           render();window.scrollTo(0,0);toast(`${p.name}님, 다시 오셨네요`);}
@@ -2511,22 +2517,29 @@ function stockingPeek(f){
   if(f>=3)s+=`<path d="M20 8C15 0 9 3 14 8M20 8C24 0 30 3 25 8" fill="none" stroke="#8c2f3a" stroke-width="1.6"/>`;
   return s;
 }
-function stockingSVG(color,uid,knit,fill){
+const SOCK_PALS=[['클래식','#ebe3d2','#8c2f3a','#5d6343'],['숲','#e9e6d6','#3f5b45','#b08a45'],['밤하늘','#dfe3ee','#25335e','#c8a45c'],['딸기우유','#f7e7e7','#d0707e','#8c2f3a'],['코코아','#efe2cf','#6b4630','#c9a45c'],['라벤더','#ece7f3','#7c6aa8','#d0a3b8'],['민트','#e6f2ee','#4f8f80','#e7a7a0'],['눈사람','#f6f7fa','#7f98c2','#d24a3a']];
+const SOCK_PATS=[['zig','지그재그'],['snow','눈송이'],['stripe','줄무늬'],['heart','하트'],['star','별']];
+function sockPattern(p,m,a){const zz=(y,c)=>`<path d="M4 ${y}L9 ${y-5}L14 ${y}L19 ${y-5}L24 ${y}L29 ${y-5}L34 ${y}L39 ${y-5}L44 ${y}L49 ${y-5}" fill="none" stroke="${c}" stroke-width="2"/>`;
+  if(p==='snow')return `<g fill="none" stroke="${m}" stroke-width="1.1" stroke-linecap="round">${[[16,34],[34,40],[22,52],[40,58],[12,64]].map(([x,y])=>`<path d="M${x-4} ${y}H${x+4}M${x} ${y-4}V${y+4}M${x-3} ${y-3}L${x+3} ${y+3}M${x-3} ${y+3}L${x+3} ${y-3}"/>`).join('')}</g><g fill="${a}">${[[28,30],[10,46],[46,48],[30,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3"/>`).join('')}</g>`;
+  if(p==='stripe')return `<g>${[28,40,52,64].map((y,i)=>`<rect x="0" y="${y}" width="70" height="5" fill="${i%2?a:m}"/>`).join('')}</g>`;
+  if(p==='heart')return `<g fill="${m}">${[[16,34],[34,40],[22,54],[40,60],[12,66]].map(([x,y])=>`<path d="M${x} ${y+3}l-4-4a2.3 2.3 0 0 1 4-2.6a2.3 2.3 0 0 1 4 2.6z"/>`).join('')}</g><g fill="${a}">${[[28,31],[46,48],[30,68]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2"/>`).join('')}</g>`;
+  if(p==='star')return `<g fill="${a}">${[[16,34,4],[36,40,5],[22,55,4.5],[42,60,3.5],[12,66,3]].map(([x,y,r])=>`<path d="${star4(x,y,r)}"/>`).join('')}</g>${zz(46,m)}`;
+  return zz(34,m)+zz(46,a)+`<g fill="${m}"><circle cx="14" cy="56" r="1.4"/><circle cx="22" cy="56" r="1.4"/><circle cx="30" cy="56" r="1.4"/><circle cx="38" cy="56" r="1.4"/></g>`;}
+function stockingSVG(color,uid,knit,fill,sock){
   const f=Math.max(0,Math.min(3,fill||0)),body=STOCK_BODY[f];
-  if(knit) return `<svg viewBox="-4 -4 72 100" aria-hidden="true" data-fill="${f}"><defs><clipPath id="k${uid}"><path d="${body}"/></clipPath></defs>
+  if(knit){const pal=SOCK_PALS[(sock&&sock.c)||0]||SOCK_PALS[0],[,base,m,a]=pal,pat=(sock&&sock.p)||'zig';
+    return `<svg viewBox="-4 -4 72 100" aria-hidden="true" data-fill="${f}"><defs><clipPath id="k${uid}"><path d="${body}"/></clipPath></defs>
   <path d="M24 6Q28 -2 32 6" stroke="#c8b07a" stroke-width="1.2" fill="none"/>${stockingPeek(f)}
-  <path d="${body}" fill="#ebe3d2"/>
+  <path d="${body}" fill="${base}"/>
   <g clip-path="url(#k${uid})">
-    <path d="M4 34L9 29L14 34L19 29L24 34L29 29L34 34L39 29L44 34L49 29" fill="none" stroke="#8c2f3a" stroke-width="2"/>
-    <path d="M4 46L9 41L14 46L19 41L24 46L29 41L34 46L39 41L44 46L49 41" fill="none" stroke="#5d6343" stroke-width="2"/>
-    <g fill="#8c2f3a"><circle cx="14" cy="56" r="1.4"/><circle cx="22" cy="56" r="1.4"/><circle cx="30" cy="56" r="1.4"/><circle cx="38" cy="56" r="1.4"/></g>
-    <path d="M36 74Q47 68 64 80V100H30Z" fill="#8c2f3a"/>
-    <path d="M2 62Q20 70 24 84L2 86Z" fill="#8c2f3a" opacity=".9"/>
+    ${sockPattern(pat,m,a)}
+    <path d="M36 74Q47 68 64 80V100H30Z" fill="${m}"/>
+    <path d="M2 62Q20 70 24 84L2 86Z" fill="${m}" opacity=".9"/>
     ${stockingInner(f)}
   </g>
   <path d="${body}" fill="none" stroke="#c8b07a" stroke-width=".7"/>
-  <rect x="10" y="6" width="36" height="14" fill="#8c2f3a"/><path d="M10 9H46M10 17H46" stroke="#efe8da" stroke-width=".8"/>
-  </svg>`;
+  <rect x="10" y="6" width="36" height="14" fill="${m}"/><path d="M10 9H46M10 17H46" stroke="${base}" stroke-width=".8"/>
+  </svg>`;}
   return `<svg viewBox="-4 -4 72 100" aria-hidden="true" data-fill="${f}"><defs><linearGradient id="v${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color}" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><clipPath id="c${uid}"><path d="${body}"/></clipPath></defs>
   <path d="M24 6Q28 -2 32 6" stroke="#c8b07a" stroke-width="1.2" fill="none"/>${stockingPeek(f)}
   <path d="${body}" fill="${color}"/><path d="${body}" fill="url(#v${uid})" opacity=".55"/>
@@ -2706,8 +2719,8 @@ function renderHouse(){
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
       <button class="wall-btn" data-act="wall" aria-label="벽에 걸린 추억 보기"></button>
-      <button class="stocking s-to" id="stk-to" data-act="scroll" data-v="sent-list" aria-label="${esc(h.name)}에게 보낸 추억 ${h.sent.length}개">${stockingSVG(REL[h.rel].stock,'to',false,unopened)}<span class="tag">${esc(h.name)}에게</span></button>
-      <button class="stocking s-me" id="stk-me" data-act="open-stocking" aria-label="나에게 온 추억${unhung?`, 새 추억 ${unhung}개가 양말 속에 있어요`:''}">${stockingSVG('','me',true,unhung)}${unhung?`<span class="badge new">+${unhung}</span>`:''}<span class="tag me">나에게</span></button>
+      <button class="stocking s-to" id="stk-to" data-act="scroll" data-v="sent-list" aria-label="${esc(h.name)}에게 보낸 추억 ${h.sent.length}개">${h.sock?stockingSVG('','to',true,unopened,h.sock):stockingSVG(REL[h.rel].stock,'to',false,unopened)}<span class="tag">${esc(h.name)}에게</span></button>
+      <button class="stocking s-me" id="stk-me" data-act="open-stocking" aria-label="나에게 온 추억${unhung?`, 새 추억 ${unhung}개가 양말 속에 있어요`:''}">${stockingSVG('','me',true,unhung,S.mySock)}${unhung?`<span class="badge new">+${unhung}</span>`:''}<span class="tag me">나에게</span></button><button class="sock-edit" data-act="sock-edit" aria-label="내 양말 꾸미기">✎ 꾸미기</button>
       <button class="win-btn l${tips?' tip':''}" data-act="home" aria-label="왼쪽 창문, 마을로 돌아가기"><span class="win-lbl"><i>←</i>Village</span>${tips?'<span class="win-tip"><small>TAP</small><b>마을로</b></span>':''}</button><button class="win-btn r${S.winHint?' hint':''}${tips?' tip':''}" data-act="go-sky" aria-label="오른쪽 창문, 밤하늘 보러 가기"><span class="win-lbl">Night Sky<i>→</i></span>${tips?'<span class="win-tip"><small>TAP</small><b>밤하늘로</b></span>':''}</button>
       <button class="lp-btn" data-act="playlist" aria-label="레코드 플레이어, 함께 듣는 플레이리스트 열기"></button>
       <button class="sound-btn" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>
@@ -2869,8 +2882,8 @@ function renderSky(){
         for(let q=0;q<nd;q++){const t=(q+.5)/nd,sd=Math.sin((i*31+j*17+q*7.3))*43758.5,rr=sd-Math.floor(sd),sd2=Math.sin((i*13+j*29+q*3.1))*24634.6,r2=sd2-Math.floor(sd2);
           const off=(rr-.5)*5.5,nx=-(b.y-a.y)/(len||1),ny=(b.x-a.x)/(len||1);
           dust+=`<circle class="dust" style="animation-delay:-${(r2*4).toFixed(2)}s;animation-duration:${(2.2+rr*2.6).toFixed(2)}s" cx="${(a.x+(b.x-a.x)*t+nx*off).toFixed(1)}" cy="${(a.y+(b.y-a.y)*t+ny*off).toFixed(1)}" r="${(.28+r2*.55).toFixed(2)}" fill="${r2>.7?'#ffe8b8':'#e8ecff'}"/>`;}
-        return `<g class="xline" style="animation-delay:${(3+k*.04).toFixed(2)}s">${dust}</g><path class="xline" style="animation-delay:${(3+k*.04).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#d8c08a" stroke-width=".6" stroke-opacity="${both?.32:.1}" stroke-dasharray="1.6 2.6" stroke-linecap="round" fill="none"/>`;}
-      return `<path class="cline" pathLength="1" style="animation-delay:${(2.2+k*.06).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#ffd98a" stroke-width="${both?3.2:0}" stroke-opacity=".13" stroke-linecap="round" fill="none"/><path class="cline" pathLength="1" style="animation-delay:${(2.2+k*.06).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#c8b07a" stroke-width="${both?1:.6}" stroke-opacity="${both?.85:.3}" fill="none"/>`;}).join('');
+        return `<g class="xline" style="animation-delay:${(2.4+k*.04).toFixed(2)}s">${dust}</g><path class="xline" style="animation-delay:${(2.4+k*.04).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#d8c08a" stroke-width=".6" stroke-opacity="${both?.32:.1}" stroke-dasharray="1.6 2.6" stroke-linecap="round" fill="none"/>`;}
+      return `<path class="cline" pathLength="1" style="animation-delay:${(1.6+k*.06).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#ffd98a" stroke-width="${both?3.2:0}" stroke-opacity=".13" stroke-linecap="round" fill="none"/><path class="cline" pathLength="1" style="animation-delay:${(1.6+k*.06).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#c8b07a" stroke-width="${both?1:.6}" stroke-opacity="${both?.85:.3}" fill="none"/>`;}).join('');
     body+=L.stars.map((p,k)=>{const r0=L.rank[k];const st={x:p.x,y:p.y},sx=st.x,sy=st.y;const on2=lit(k);
       return `<g class="glide${on2?' lit':''}" data-dx="${(sx-p.x).toFixed(1)}" data-dy="${(sy-p.y).toFixed(1)}" style="transform:translate(${(sx-p.x).toFixed(1)}px,${(sy-p.y).toFixed(1)}px)"><g opacity="${on2&&FG(p.g)?.5:on2&&XG(p.g)?.62:1}" class="${on2&&FG(p.g)?'floaty':''}" style="${on2&&FG(p.g)?`animation-delay:-${(L.rank[k]*1.7%9).toFixed(1)}s`:''}">${on2&&(XG(p.g)||FG(p.g))?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.2" fill="url(#sglow)" opacity=".85"/><circle class="pop" style="animation-delay:${(3+L.rank[k]*.05).toFixed(2)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#fbf0d6"/></g></g>`:''}${on2&&(XG(p.g)||FG(p.g))?'':`${on2?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="url(#sglow)" style="animation-delay:-${(L.rank[k]*.37%2.8).toFixed(2)}s"/><circle class="bloom" style="animation-delay:${(2.5+L.rank[k]*.09).toFixed(2)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="url(#sglow)"/>`:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#f3dfae" opacity=".05"/>`}<path class="${on2?'pop':''}" style="${on2?`animation-delay:${(2.5+L.rank[k]*.09).toFixed(2)}s`:''}" d="${star4(+p.x.toFixed(1),+p.y.toFixed(1),on2?(p.g==='crown'||p.g==='bridge'?3.4:4.4):2.6)}" fill="${on2?'#ffe8a8':'#5d6787'}" opacity="${on2?1:.7}"/></g></g>`}`;}).join('');
     body+=L.labels.map((l,k)=>`<text class="lbl-in" style="animation-delay:${(3+k*.2).toFixed(1)}s" x="${l.x.toFixed(0)}" y="${l.y.toFixed(0)}" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-size="${l.small?9.5:11.5}" fill="${l.small?'#c8b07a':'#efe8da'}">${esc(l.t)}</text>`).join('');
@@ -3361,7 +3374,7 @@ function commitSent(h,m){
   m.opened=false;m._pending=true;h.sent.push(m);save();closeModal();
   window.scrollTo(0,0);renderHouse();
   playRoomSleigh($('#stk-to'),m.special,()=>{delete m._pending;save();
-    const st=$('#stk-to');if(st){const n=h.sent.filter(x=>!x.opened).length;st.querySelector('svg').outerHTML=stockingSVG(REL[h.rel].stock,'to',false,n);
+    const st=$('#stk-to');if(st){const n=h.sent.filter(x=>!x.opened).length;st.querySelector('svg').outerHTML=h.sock?stockingSVG('','to',true,n,h.sock):stockingSVG(REL[h.rel].stock,'to',false,n);
       const sv=st.querySelector('svg');if(sv.animate&&!reduce)sv.animate([{transform:'scale(.9,1.06)'},{transform:'scale(1.08,.95)',offset:.45},{transform:'scale(.98,1.02)',offset:.75},{transform:'scale(1)'}],{duration:800,easing:'ease-out'});}
     toast(`산타가 굴뚝으로 내려와 ${h.name}의 양말에 넣었어요. ${ga(h.name)} 열어볼 때까지 양말이 부풀어 있어요`);});
 }
@@ -3571,7 +3584,7 @@ function openStocking(){
   const rr=room.getBoundingClientRect(),sr=st.getBoundingClientRect(),all=wallOf(h,new Set(fresh)),tot=all.length;
   const sx=sr.left-rr.left+sr.width/2,sy=sr.top-rr.top+sr.height*.14;
   const svg0=st.querySelector('svg');svg0.animate([{transform:'scale(1)'},{transform:'scale(1.06,.94)'}],{duration:220,easing:'ease-in',fill:'forwards'});
-  setTimeout(()=>{svg0.outerHTML=stockingSVG('','me',true,0);const sv=st.querySelector('svg');sv.animate([{transform:'scale(1.1,.92)'},{transform:'scale(.9,1.08)',offset:.35},{transform:'scale(1.05,.97)',offset:.62},{transform:'scale(.98,1.01)',offset:.82},{transform:'scale(1)'}],{duration:900,easing:'ease-out'});},220);
+  setTimeout(()=>{svg0.outerHTML=stockingSVG('','me',true,0,S.mySock);const sv=st.querySelector('svg');sv.animate([{transform:'scale(1.1,.92)'},{transform:'scale(.9,1.08)',offset:.35},{transform:'scale(1.05,.97)',offset:.62},{transform:'scale(.98,1.01)',offset:.82},{transform:'scale(1)'}],{duration:900,easing:'ease-out'});},220);
   const bd=st.querySelector('.badge');if(bd)bd.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.4)'}],{duration:300,fill:'forwards'});
   const pw=11/360*rr.width;
   fresh.forEach((m,n)=>{const sl=wallSlot(all.findIndex(x=>x.m===m),tot),tx=sl.cx/360*rr.width,ty=(sl.yy+8.3)/380*rr.height,dx=tx-sx,dy=ty-sy;
@@ -3763,6 +3776,17 @@ function act(a,t,h,e){
     case 'ob-install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});}S.onboarded=true;OB=0;S.screen='village';save();render();break;
     case 'ob-done':S.onboarded=true;OB=0;S.screen='village';save();render();window.scrollTo(0,0);toast(`${S.myName||''}${S.myName?'님, ':''}마을에 오신 걸 환영해요`);break;
     case 'ob-again':S.onboarded=false;OB=0;save();render();window.scrollTo(0,0);break;
+    case 'sock-edit':case 'sock-c':case 'sock-p':{const cur=S.sockDraft=(a==='sock-edit'?{...(S.mySock||{c:0,p:'zig'})}:S.sockDraft||{c:0,p:'zig'});
+      if(a==='sock-c')cur.c=+t.dataset.v;if(a==='sock-p')cur.p=t.dataset.v;
+      const html=`${sheetHead('My Stocking','내 양말 꾸미기')}<p class="hint-text" style="margin:0 0 6px">${H()?esc(H().name)+'의 방에도 이 양말이 걸려요':'내가 들어간 모든 집에 이 양말이 걸려요'}</p>
+        <div class="sock-prev">${stockingSVG('','prev',true,2,cur)}</div>
+        <p class="caps sock-h">Colours</p><div class="sock-cs">${SOCK_PALS.map(([n,b,m,x],i)=>`<button class="sock-c${cur.c===i?' on':''}" data-act="sock-c" data-v="${i}" aria-label="${n}"><i style="background:linear-gradient(135deg,${b} 0 34%,${m} 34% 70%,${x} 70%)"></i><span>${n}</span></button>`).join('')}</div>
+        <p class="caps sock-h">Pattern</p><div class="sock-ps">${SOCK_PATS.map(([k,n])=>`<button class="sock-p${cur.p===k?' on':''}" data-act="sock-p" data-v="${k}">${n}</button>`).join('')}</div>
+        <button class="primary" data-act="sock-save" style="margin-top:16px">이 양말로 걸기</button>`;
+      if(a==='sock-edit')openModal(html);else{const b=$('#modal .sheet')||$('#modal');const y=b.scrollTop;openModal(html);const b2=$('#modal .sheet')||$('#modal');b2.scrollTop=y;}break;}
+    case 'sock-save':{S.mySock={...(S.sockDraft||{c:0,p:'zig'})};save();closeModal();const el=$('#stk-me svg');if(el){const h=H();el.outerHTML=stockingSVG('','me',true,0,S.mySock);}
+      if(CLOUD&&ME)sb.from('profiles').update({sock:S.mySock}).eq('id',ME.id).then(({error})=>{if(error)toast('양말은 이 기기에만 저장됐어요');});
+      toast('새 양말을 걸었어요 🧦');break;}
     case 'feedback':openModal(`${sheetHead('Post to the Developer','개발자에게 보내는 편지')}<p class="hint-text" style="margin:0 0 14px">좋았던 점, 불편했던 점, 이런 게 있으면 좋겠다는 마음까지.<br>우체통에 넣어 주시면 개발자가 하나하나 꼭 읽어요.</p>
       <textarea id="fbIn" class="fb-in" maxlength="1500" rows="6" placeholder="자유롭게 적어 주세요"></textarea><p class="fb-count"><span id="fbN">0</span> / 1500</p>
       <button class="primary" data-act="feedback-send">우체통에 넣기 ✉</button>`);setTimeout(()=>{const t=$('#fbIn');if(t){t.focus();t.addEventListener('input',()=>{$('#fbN').textContent=t.value.length;});}},50);break;
