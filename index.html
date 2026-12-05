@@ -61,7 +61,7 @@ button{cursor:pointer}
 :focus-visible{outline:1px solid var(--champagne);outline-offset:4px;border-radius:2px}
 #sky-bg,#snow-fg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #snow-fg{z-index:3}
-body.on-house #snow-fg{z-index:0}
+body.on-house #snow-fg{display:none!important}
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100%;padding:calc(22px + env(safe-area-inset-top)) 20px calc(110px + env(safe-area-inset-bottom))}
 h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 h2,h3{font-family:var(--font-serif-ko)}
@@ -151,7 +151,7 @@ h2,h3{font-family:var(--font-serif-ko)}
 .room>svg.room-live{pointer-events:none;will-change:transform;inset:auto;left:34.722%;top:18.421%;width:30.556%;height:47.368%}
 .win-snow{position:absolute;top:11.579%;height:52.632%;width:16.111%;left:1.667%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 11%,100% 74%,0 100%)}
 .win-snow.r{left:82.222%;clip-path:polygon(0 11%,100% 0,100% 100%,0 74%)}
-.win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
+.win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow:not(.big) .ws1{display:none}.win-snow:not(.big) .ws2{background-size:44px 60px;opacity:.75}.win-snow:not(.big) .ws2{display:none}.win-snow:not(.big) .ws1{background-size:46px 80px;opacity:.55}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
 @keyframes wfall2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(4px,52cqh,0)}100%{transform:translate3d(-2px,106cqh,0)}}
 
 .flame{transform-origin:180px 239px;animation:flick 1.6s ease-in-out infinite alternate}
@@ -3855,7 +3855,7 @@ function drawSky(t){
     if(ac){let hole=null;const sw=S.screen==='sky'&&document.querySelector('.sky-wrap');if(sw){const r=sw.getBoundingClientRect();hole={x:r.left+r.width/2,y:r.top+r.height*.45,r:Math.max(r.width,r.height)*.55,k:.6};}
       const hs=S.screen==='house'?.6:1;aurCurtain(cx,W,Ht,ac,(t||0)/1000,f==='aurora'?[[Ht*.52*hs,Ht*.22,22,Ht*.34*hs,.52],[Ht*.32*hs,Ht*.22,14,Ht*.2*hs,.2]]:[[Ht*.5*hs,Ht*.22,22,Ht*.3*hs,.46],[Ht*.3*hs,Ht*.22,14,Ht*.18*hs,.17]],null,{mi:9,miA:.22,fl:.06,dim:.38});}}
   skyInk(t);
-  cx.save();if(f==='aurora'||f==='colorsky')cx.globalCompositeOperation='lighter';for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}cx.restore();
+  cx.save();if(f==='aurora'||f==='colorsky')cx.globalCompositeOperation='lighter';for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,hz?s.y/.6:s.y,s.r,0,7);cx.fill();}cx.restore();
   cx.globalAlpha=1;
 }
 function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='rgba(255,255,255,.82)';fx.beginPath();const ts=t/1800;for(const f of flakes){if(f.hid)continue;const x=f.x+Math.sin(ts+f.w)*6;fx.moveTo(x+f.r,f.y);fx.arc(x,f.y,f.r,0,6.2832);}fx.fill();}
@@ -3867,7 +3867,7 @@ function snowBlocks(){blocks=[];
 function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}const dt=lastT?Math.min(4,Math.max(.25,(t-lastT)/16.667)):1;lastT=t;if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
   for(const f of flakes){f.y+=f.v*dt;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
-  if(t-skyDrawT>110){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
+  if(t-skyDrawT>110){skyDrawT=t;drawSky(t);}if(S.screen!=='house')drawSnow(t);}requestAnimationFrame(loop);}
 
 /* ---------- events ---------- */
 function fillDemo(){$('#demoDay').innerHTML=[0,...Array.from({length:25},(_,i)=>i+1)].map(d=>`<option value="${d}"${d===S.day?' selected':''}>${dayLabel(d)}${SPECIAL.has(d)?' ✦':''}</option>`).join('');}
