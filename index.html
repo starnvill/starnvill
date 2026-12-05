@@ -914,47 +914,59 @@ body.mid-bot #app .sect :is(p,h3,span,b,label,em,.who,.bd-val,.caps,select,butto
 @keyframes xh{from{opacity:.7}to{opacity:1}}
 body.box-sealed #app{visibility:hidden}
 .box-note{width:100%;text-align:center;font-size:11.5px;color:var(--muted);margin:8px 0 2px}
-.book{position:fixed;inset:0;z-index:60;overflow-y:auto;background:#0b1024;-webkit-overflow-scrolling:touch}
+.book{position:fixed;inset:0;z-index:60;overflow-y:auto;background:radial-gradient(120% 60% at 50% 0%,#1a2246 0%,#0b1024 70%);-webkit-overflow-scrolling:touch}
 body.booking{overflow:hidden}
-.bk-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,16,36,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(200,176,122,.2)}
+.bk-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,16,36,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(200,176,122,.2)}
 .bk-bar .primary{width:auto;padding:9px 16px;font-size:13px}.bk-bar .caps{font-size:10px}
-.bk-pages{display:flex;flex-direction:column;align-items:center;gap:22px;padding:22px 14px 60px}
-.bk-page{position:relative;width:min(92vw,420px);aspect-ratio:1/1.414;background:#f6f1e7;color:#2a2620;border-radius:4px;box-shadow:0 12px 34px rgba(0,0,0,.45);padding:9% 8%;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:var(--font-serif-ko)}
-.bk-page::before{content:"";position:absolute;inset:10px;border:1px solid rgba(160,130,80,.25);border-radius:2px;pointer-events:none}
-.bk-page .caps{color:#a8844a;font-size:9.5px;letter-spacing:.24em;margin:0 0 6px}
-.bk-page h2{font-size:18px;font-weight:500;margin:0 0 14px;color:#3a2f24}
-.bk-cover,.bk-skyp,.bk-end{background:radial-gradient(120% 80% at 50% 0%,#1c2a5a 0%,#0c1330 60%,#070b1c 100%);color:#efe8da}
-.bk-cover::before,.bk-skyp::before,.bk-end::before{border-color:rgba(200,176,122,.3)}
-.bk-cover h1{font-family:var(--font-serif-en,serif);font-weight:400;font-size:30px;margin:10px 0 2px;color:#f3e6c8;text-align:center}.bk-cover h1 i{font-style:italic;color:#c8b07a;margin:0 10px;font-size:24px}
-.bk-sub{margin:0;color:#c8b07a;letter-spacing:.3em;font-size:12px}.bk-foot{margin-top:auto;color:rgba(239,232,218,.6);font-size:11px}
-.bk-sky{width:100%;max-width:300px;margin:auto 0}
-.bk-skyp h2{color:#efe8da}.bk-skyp .bk-note,.bk-end .bk-note{color:rgba(239,232,218,.75)}
-.bk-end{justify-content:center;gap:10px}
-.bk-nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin:auto 0}
-.bk-nums div{display:flex;flex-direction:column;align-items:center;padding:16px 6px;border:1px solid rgba(168,132,74,.3);border-radius:6px;background:rgba(255,255,255,.4)}
-.bk-nums b{font-family:var(--font-serif-en,serif);font-size:34px;font-weight:400;color:#8a6a35}.bk-nums span{font-size:11.5px;color:#6b5d4d}
-.bk-note{text-align:center;font-size:12px;line-height:1.8;color:#6b5d4d;margin:8px 0 0}
-.bk-pols{justify-content:space-around;padding-top:7%}
-.bk-pol{position:relative;width:55%;margin:0;background:var(--mat);padding:7px 7px 0;box-shadow:0 6px 14px rgba(60,40,20,.22)}
-.bk-pols .bk-pol:nth-of-type(2){align-self:flex-end;margin-right:4%}.bk-pols .bk-pol:nth-of-type(1){align-self:flex-start;margin-left:4%}
-.bk-tape{position:absolute;top:-9px;left:50%;width:46px;height:16px;margin-left:-23px;background:rgba(226,206,160,.75);box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.bk-ph{aspect-ratio:1;background:#ddd;overflow:hidden}.bk-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.bk-pol figcaption{padding:8px 4px 9px}.bk-msg{margin:0;font-size:11.5px;line-height:1.55;color:#2a2620;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.bk-meta{margin:5px 0 0;font-size:9.5px;color:#8a7a66;display:flex;justify-content:space-between;gap:6px}
-.bk-pol.dark .bk-msg{color:#f3ecdf}.bk-pol.dark .bk-meta{color:rgba(243,236,223,.65)}
-.bk-sw{width:100%;display:flex;gap:12px;align-items:center;margin:0 0 14px}
-.bk-grad{position:relative;width:38%;aspect-ratio:1/1.2;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.bk-aur{font-style:normal;font-size:10.5px;color:#a8844a}
-.bk-sw p{margin:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px}.bk-sw p span{font-size:11px;color:#6b5d4d}
-.bk-qa{width:100%;padding:10px 0;border-bottom:1px dashed rgba(168,132,74,.35)}
-.bk-q{margin:0 0 6px;font-size:13px;color:#3a2f24}.bk-q small{display:block;font-size:9.5px;color:#a8844a;letter-spacing:.1em;margin-bottom:2px}
-.bk-a{margin:3px 0;font-size:12px;color:#4a4036;line-height:1.6}.bk-a span{display:inline-block;min-width:44px;color:#a8844a;font-size:10.5px}
-.bk-letter{width:100%;white-space:pre-wrap;font-size:12px;line-height:1.85;color:#3a2f24;padding:12px 4px;border-bottom:1px dashed rgba(168,132,74,.35);overflow:hidden;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical}
-.bk-letter small{display:block;font-size:10px;color:#a8844a;margin-bottom:4px}
+.bk-pages{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px 14px 70px}
+.bk-page{--paper:#f5efe3;position:relative;width:min(92vw,420px);aspect-ratio:1/1.414;color:#2c271f;border-radius:3px 6px 6px 3px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 8px 0 14px -10px rgba(80,60,30,.35);padding:10% 9% 9%;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:var(--font-serif-ko);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 50% 40%,#faf6ee 0%,var(--paper) 60%,#ece3d2 100%)}
+.bk-page .caps{color:#a8844a;font-size:9px;letter-spacing:.3em;margin:0 0 8px;font-family:var(--font-display)}
+.bk-page h2{font-size:19px;font-weight:400;margin:0 0 16px;color:#3a2f24;letter-spacing:.04em}
+.bk-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bk-num{position:absolute;bottom:4.5%;left:0;right:0;text-align:center;font-family:var(--font-display);font-style:italic;font-size:11px;color:#a8844a;letter-spacing:.1em}
+.bk-run{position:absolute;top:4.5%;left:0;right:0;margin:0;text-align:center;font-family:var(--font-display);font-style:italic;font-size:10.5px;color:#b59a6a;letter-spacing:.14em}
+.bk-page.dark{background:radial-gradient(110% 80% at 50% 0%,#1d2b5e 0%,#0d1433 55%,#070b1c 100%);color:#efe8da}.bk-page.dark .bk-num{color:#c8b07a}
+.bk-frame{position:absolute;inset:14px;border:1px solid rgba(214,186,122,.55);pointer-events:none}.bk-frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(214,186,122,.22)}
+.bk-foil,.bk-cover h1 span,.bk-nums b{background:linear-gradient(120deg,#f6e3a8 0%,#c9a45c 40%,#f3dc9c 60%,#a8823f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-cover{justify-content:flex-start;text-align:center}
+.bk-cover h1{font-family:var(--font-serif-ko);font-weight:700;font-size:32px;margin:14px 0 4px;line-height:1.25;display:flex;flex-direction:column;align-items:center}.bk-cover h1 i{font-family:var(--font-display);font-style:italic;font-weight:400;color:#c8b07a;font-size:22px;margin:2px 0}
+.bk-sub{margin:4px 0 0;color:#c8b07a;font-size:11px}
+.bk-sky{width:100%;max-width:290px;margin:auto 0 6px}.bk-sky.big{max-width:330px;margin:auto 0}
+.bk-plate{margin-top:auto;font-family:var(--font-display);font-size:10px;letter-spacing:.3em;color:#c8b07a;padding:6px 14px;border-top:1px solid rgba(214,186,122,.4);border-bottom:1px solid rgba(214,186,122,.4)}
+.bk-endpaper{background:#1a2550 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='%23c8b07a' opacity='.35'/%3E%3Ccircle cx='8' cy='50' r='1' fill='%23efe8da' opacity='.4'/%3E%3Ccircle cx='52' cy='10' r='.8' fill='%23efe8da' opacity='.35'/%3E%3C/svg%3E")}
+.bk-open{justify-content:center;text-align:center}
+.bk-prose{font-size:12.5px;line-height:2;color:#5a4d3e;margin:4px 0 22px}.bk-prose.light{color:rgba(239,232,218,.8);margin:14px 0 0}
+.bk-nums{display:flex;gap:10px;width:100%;justify-content:center}
+.bk-nums div{flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 2px;border-top:1px solid rgba(168,132,74,.35);border-bottom:1px solid rgba(168,132,74,.35)}
+.bk-nums b{font-family:var(--font-display);font-size:34px;font-weight:500;line-height:1.1}.bk-nums span{font-size:10.5px;color:#7a6a56;margin-top:4px}
+.bk-pol{position:relative;margin:0;background:var(--mat);padding:6px 6px 0;box-shadow:0 1px 1px rgba(0,0,0,.08),0 10px 18px rgba(60,40,20,.22);transform:rotate(var(--r))}
+.bk-p-two{justify-content:center;gap:5%;padding-top:13%;padding-bottom:12%}.bk-p-two .bk-pol{width:47%}.bk-p-two .bk-pol.a{align-self:flex-start;margin-left:3%}.bk-p-two .bk-pol.b{align-self:flex-end;margin-right:3%}
+.bk-p-hero{justify-content:center}.bk-pol.hero{width:80%;padding:9px 9px 0}.bk-pol.hero .bk-msg{font-size:13.5px;-webkit-line-clamp:4}
+.bk-tape{position:absolute;top:-10px;left:50%;width:52px;height:17px;margin-left:-26px;transform:rotate(var(--tr));background:repeating-linear-gradient(90deg,rgba(232,214,170,.82) 0 6px,rgba(222,202,156,.82) 6px 12px);box-shadow:0 1px 2px rgba(0,0,0,.12);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.bk-ph{position:relative;aspect-ratio:1;background:#ccc;overflow:hidden}.bk-ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.03)}
+.bk-ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22px rgba(0,0,0,.18);pointer-events:none}
+.bk-stamp{position:absolute;right:6px;bottom:5px;font-family:'Courier New',monospace;font-size:9.5px;font-weight:700;color:#ffb35c;text-shadow:0 0 3px rgba(255,120,40,.7);letter-spacing:.06em;opacity:.92}
+.bk-pol figcaption{padding:9px 5px 10px}.bk-msg{margin:0;font-size:11.5px;line-height:1.6;color:#2c271f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bk-who{margin:5px 0 0;text-align:right;font-family:var(--font-display);font-style:italic;font-size:11px;color:#9a8466}
+.bk-pol.dark .bk-msg{color:#f3ecdf}.bk-pol.dark .bk-who{color:rgba(243,236,223,.7)}
+.bk-cols{text-align:center}.bk-sws{display:flex;flex-direction:column;gap:18px;width:100%;margin:auto 0}
+.bk-sw{display:flex;gap:16px;align-items:center;text-align:left}.bk-arch{width:34%;flex:none;filter:drop-shadow(0 6px 10px rgba(40,30,20,.25))}
+.bk-swt{margin:0;display:flex;flex-direction:column;gap:4px}.bk-swt small{font-family:var(--font-display);font-size:10px;letter-spacing:.25em;color:#a8844a}.bk-swt b{font-weight:400;font-size:15px}.bk-swt span{font-size:11.5px;color:#6b5d4d;line-height:1.7}.bk-swt em{font-style:normal;font-size:10.5px;color:#a8844a}
+.bk-qas{text-align:center}.bk-qa{width:100%;text-align:left;padding:12px 14px;margin-bottom:12px;background:rgba(255,255,255,.55);border:1px solid rgba(168,132,74,.22);border-radius:4px;box-shadow:0 2px 6px rgba(60,40,20,.06)}
+.bk-q{margin:0 0 8px;font-size:12.5px;line-height:1.6;color:#3a2f24}.bk-q small{display:block;font-family:var(--font-display);font-size:9.5px;color:#a8844a;letter-spacing:.2em;margin-bottom:3px}
+.bk-a{margin:4px 0 0;font-size:12px;color:#4a4036;line-height:1.6;display:flex;gap:8px}.bk-a span{flex:none;min-width:40px;font-family:var(--font-display);font-style:italic;color:#a8844a}
+.bk-skyp{text-align:center}.bk-skyp h2{color:#f3e6c8}
+.bk-letterp{text-align:center}.bk-paper{position:relative;flex:1;width:100%;margin-top:10px;padding:34px 22px 22px;text-align:left;background:repeating-linear-gradient(180deg,transparent 0 25px,rgba(168,132,74,.16) 25px 26px),#fbf8f1;box-shadow:0 8px 20px rgba(60,40,20,.15)}
+.bk-paper small{display:block;font-family:var(--font-display);font-style:italic;font-size:12px;color:#a8844a;margin-bottom:6px}
+.bk-ltxt{white-space:pre-wrap;font-size:12.5px;line-height:26px;color:#3a2f24}
+.bk-seal{position:absolute;top:-16px;right:18px;width:46px;height:46px}.bk-seal svg,.bk-seal>*{width:100%!important;height:100%!important;position:static!important;margin:0!important}
+.bk-end{justify-content:center;text-align:center;gap:6px}.bk-colo{position:absolute;bottom:10%;left:0;right:0;font-family:var(--font-display);font-size:9.5px;letter-spacing:.2em;color:rgba(200,176,122,.75);line-height:1.9}
 @media print{@page{size:A5;margin:0}
   body.booking>*:not(.book){display:none!important}
   .book{position:static;overflow:visible;background:none}.bk-bar{display:none}.bk-pages{padding:0;gap:0}
   .bk-page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 </style>
 </head>
 <body>
@@ -3015,41 +3027,53 @@ function keepSheet(){openModal(`${sheetHead('Keep Forever','상자 영원히 보
   <ul class="keep-list"><li><b>상자 다시 열기</b><span>언제든 마을과 밤하늘, 편지를 다시 봐요</span></li><li><b>사진첩 PDF</b><span>25일 동안의 사진과 메시지를 한 권으로</span></li><li><b>사진 원본 묶음</b><span>주고받은 사진을 고화질 그대로</span></li><li><b>별자리 카드 · 편지 모음</b><span>두 사람의 밤하늘과 가장 특별한 편지</span></li></ul>
   ${BOX_PRICE?`<p class="keep-price">${esc(BOX_PRICE)}</p>`:''}<button class="primary" data-act="box-buy" style="width:100%">상자 보관하기</button>`);}
 /* ── the keepsake book: everything two people made in December, bound together (unlocked by keeping the box) ── */
-function bookTime(m){if(!m.at)return '';const t=new Date(m.at);if(isNaN(t))return '';const k=new Date(t.getTime()+9*3600e3),hh=k.getUTCHours(),mm=String(k.getUTCMinutes()).padStart(2,'0');return `${hh<12?'오전':'오후'} ${hh%12||12}:${mm}`;}
-function bookPolaroid(m,who,k){const dark=matDark(m.mat),rot=((k*37)%7-3)*.8;
-  return `<figure class="bk-pol ${dark?'dark':''}" style="--mat:${MATS[m.mat]||MATS.ivory};transform:rotate(${rot.toFixed(1)}deg)"><span class="bk-tape" style="transform:rotate(${(k%2?-1:1)*(4+k%3*2)}deg)"></span>
-    <div class="bk-ph">${m.img?`<img src="${m.img}" alt="">`:''}</div>
-    <figcaption><p class="bk-msg">${esc(m.msg||'')}</p><p class="bk-meta">${dayLabel(m.day)}${bookTime(m)?' · '+bookTime(m):''}<span>${who}</span></p></figcaption></figure>`;}
-function bookSky(h){const L=skyLayout(h),lit=k=>L.rank[k]<L.n;let g='';
-  L.lines.forEach(([i,j])=>{const a=L.stars[i],b=L.stars[j];if(!(lit(i)&&lit(j)))return;const x=a.g==='bridge'||a.g==='crown'||b.g==='bridge'||b.g==='crown';
-    g+=x?`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#d8c08a" stroke-width=".6" stroke-opacity=".4" stroke-dasharray="1.6 2.6" fill="none"/>`:`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#ffd98a" stroke-width="3" stroke-opacity=".12" fill="none"/><path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#c8b07a" stroke-width="1" stroke-opacity=".85" fill="none"/>`;});
-  L.stars.forEach((p,k)=>{if(!lit(k))return;if(p.g==='free'){g+=`<circle cx="${p.x}" cy="${p.y}" r="1.6" fill="#e8ecff" opacity=".45"/>`;return;}
-    if(p.g==='bridge'||p.g==='crown'){g+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="url(#bkglow)" opacity=".7"/><circle cx="${p.x}" cy="${p.y}" r="2" fill="#fbf0d6" opacity=".8"/>`;return;}
-    g+=`<circle cx="${p.x}" cy="${p.y}" r="8" fill="url(#bkglow)"/><path d="${star4(p.x,p.y,4.4)}" fill="#ffe8a8"/>`;});
-  L.labels.forEach(l=>{g+=`<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-size="${l.small?9:11}" fill="${l.small?'#c8b07a':'#efe8da'}">${esc(l.t)}</text>`;});
-  let bg='';for(let k=0;k<70;k++){const x=(k*97.3)%360,y=(k*53.7)%400,r=.3+((k*13)%10)/14;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.2+((k*7)%10)/20).toFixed(2)}"/>`;}
-  return `<svg viewBox="0 0 360 360" class="bk-sky"><defs><radialGradient id="bkglow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".85"/><stop offset=".35" stop-color="#ffd77a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient></defs>${bg}<path d="${logoStar(180,62,22)}" fill="#fde3a3"/>${g}</svg>`;}
+function bookTime(m){if(!m.at)return '';const t=new Date(m.at);if(isNaN(t))return '';const k=new Date(t.getTime()+9*3600e3);return String(k.getUTCHours()).padStart(2,'0')+':'+String(k.getUTCMinutes()).padStart(2,'0');}
+const BK_GOLD='<defs><linearGradient id="bkfoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".45" stop-color="#c9a45c"/><stop offset=".7" stop-color="#f3dc9c"/><stop offset="1" stop-color="#a8823f"/></linearGradient><radialGradient id="bkglow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".85"/><stop offset=".35" stop-color="#ffd77a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient></defs>';
+function bkDeco(k){const st=(x,y,r,o)=>`<path d="${star4(x,y,r)}" fill="url(#bkfoil)" opacity="${o}"/>`;const sets=[[[14,18,5,.9],[86,10,3,.6],[92,88,4,.7]],[[10,86,4,.7],[88,16,5,.85],[20,8,2.6,.5]],[[90,90,5,.8],[8,12,3,.6],[50,4,2.4,.45]]];
+  return `<svg class="bk-deco" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${BK_GOLD}${sets[k%3].map(a=>st(...a)).join('')}</svg>`;}
+function bkPol(m,who,k,size){const dark=matDark(m.mat),rot=size==='hero'?-1.2:((k*37)%7-3)*.9,t=bookTime(m);
+  return `<figure class="bk-pol ${size||''} ${dark?'dark':''}" style="--mat:${MATS[m.mat]||MATS.ivory};--r:${rot.toFixed(1)}deg"><span class="bk-tape" style="--tr:${(k%2?-1:1)*(4+k%3*2)}deg"></span>
+    <div class="bk-ph">${m.img?`<img src="${m.img}" alt="">`:''}<span class="bk-stamp">DEC ${String(m.day).padStart(2,'0')}${t?' · '+t:''}</span></div>
+    <figcaption><p class="bk-msg">${esc(m.msg||'')}</p><p class="bk-who">— ${who}</p></figcaption></figure>`;}
+function bookSky(h,big){const L=skyLayout(h),lit=k=>L.rank[k]<L.n;let g='';
+  L.lines.forEach(([i,j])=>{const a=L.stars[i],b=L.stars[j];if(!(lit(i)&&lit(j)))return;const x=['bridge','crown'].includes(a.g)||['bridge','crown'].includes(b.g);
+    g+=x?`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#d8c08a" stroke-width=".6" stroke-opacity=".45" stroke-dasharray="1.6 2.6" fill="none"/>`:`<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#ffd98a" stroke-width="3" stroke-opacity=".13" fill="none"/><path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="url(#bkfoil)" stroke-width="1" fill="none"/>`;});
+  L.stars.forEach((p,k)=>{if(!lit(k))return;if(p.g==='free'){g+=`<circle cx="${p.x}" cy="${p.y}" r="1.4" fill="#e8ecff" opacity=".45"/>`;return;}
+    if(p.g==='bridge'||p.g==='crown'){g+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="url(#bkglow)" opacity=".7"/><circle cx="${p.x}" cy="${p.y}" r="1.9" fill="#fbf0d6" opacity=".85"/>`;return;}
+    g+=`<circle cx="${p.x}" cy="${p.y}" r="8" fill="url(#bkglow)"/><path d="${star4(p.x,p.y,4.4)}" fill="url(#bkfoil)"/>`;});
+  L.labels.forEach(l=>{g+=`<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-size="${l.small?8.5:10.5}" fill="${l.small?'#c8b07a':'#efe8da'}" letter-spacing=".5">${esc(l.t)}</text>`;});
+  let bg='';for(let k=0;k<90;k++){const x=(k*97.3)%360,y=(k*53.7)%360,r=.25+((k*13)%10)/16;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.15+((k*7)%10)/22).toFixed(2)}"/>`;}
+  return `<svg viewBox="0 0 360 360" class="bk-sky ${big?'big':''}">${BK_GOLD}${bg}<circle cx="180" cy="62" r="26" fill="url(#bkglow)"/><path d="${logoStar(180,62,20)}" fill="url(#bkfoil)"/>${g}</svg>`;}
+function bkArch(c1,c2,aur){const id='a'+Math.random().toString(36).slice(2,7);
+  return `<svg viewBox="0 0 100 140" class="bk-arch"><defs><clipPath id="${id}"><path d="M8 140V50a42 42 0 0 1 84 0v90z"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixHex(shade(c1,-.62),'#141a40',.45)}"/><stop offset=".42" stop-color="${c1}"/><stop offset=".76" stop-color="${c2}"/><stop offset="1" stop-color="${mixHex(shade(c2,.6),'#ffe2b8',.45)}"/></linearGradient>${aur?`<linearGradient id="${id}r" x1="0" y1="1" x2="1" y2="0"><stop offset=".2" stop-color="${compHex(c1)}" stop-opacity="0"/><stop offset=".45" stop-color="${compHex(c1)}" stop-opacity=".55"/><stop offset=".7" stop-color="${compHex(c1)}" stop-opacity="0"/></linearGradient>`:''}</defs>
+    <g clip-path="url(#${id})"><rect width="100" height="140" fill="url(#${id}g)"/>${aur?`<rect width="100" height="140" fill="url(#${id}r)"/>`:''}${[[24,30],[70,22],[54,46],[34,60],[80,54]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${.6+i%2*.4}" fill="#fff" opacity=".7"/>`).join('')}<path d="M0 128q25-10 50-2t50-4v18H0z" fill="#0d1430" opacity=".85"/></g>
+    <path d="M8 140V50a42 42 0 0 1 84 0v90" fill="none" stroke="url(#bkfoil)" stroke-width="1.6"/><path d="M50 8v132M8 92h84" stroke="url(#bkfoil)" stroke-width=".8" opacity=".7"/></svg>`;}
 function bookColours(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||n.extra!=='colorsky')continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
-    const col=x=>(SKY_COLORS.find(c=>c[0]===x)||[x,'#8ec5e8'])[1],cs=[a,b].filter(Boolean).map(col).sort((x,y)=>lumOf(x)-lumOf(y)),c1=cs[0],c2=cs[1]||shade(cs[0],.2);
-    out.push(`<div class="bk-sw"><div class="bk-grad" style="background:${a&&a===b?`linear-gradient(160deg,transparent 18%,${compHex(c1)}55 34%,transparent 52%),`:''}linear-gradient(180deg,${mixHex(shade(c1,-.6),'#141a40',.45)} 0%,${c1} 40%,${c2} 74%,${mixHex(shade(c2,.6),'#ffe2b8',.45)} 100%)"></div>
-      <p><b>${dayLabel(d+1)}의 하늘</b><span>나 · ${esc(a||'—')}　${esc(h.name)} · ${esc(b||'—')}</span>${a&&a===b?'<em class="bk-aur">✦ 같은 색을 골라 오로라가 뜬 날</em>':''}</p></div>`);}
+    const col=x=>(SKY_COLORS.find(c=>c[0]===x)||[x,'#8ec5e8'])[1],cs=[a,b].filter(Boolean).map(col).sort((x,y)=>lumOf(x)-lumOf(y));
+    out.push(`<div class="bk-sw">${bkArch(cs[0],cs[1]||shade(cs[0],.2),a&&a===b)}<p class="bk-swt"><small>${short(d+1)}</small><b>${dayLabel(d+1)}의 하늘</b><span>나 · ${esc(a||'—')}<br>${esc(h.name)} · ${esc(b||'—')}</span>${a&&a===b?'<em>✦ 같은 색, 오로라가 뜬 밤</em>':''}</p></div>`);}
   return out;}
 function bookAnswers(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||!(n.kind==='q'||n.kind==='m'))continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
-    out.push(`<div class="bk-qa"><p class="bk-q"><small>${dayLabel(d)}</small>${esc(n.text)}</p>${a?`<p class="bk-a"><span>나</span>${esc(a)}</p>`:''}${b?`<p class="bk-a"><span>${esc(h.name)}</span>${esc(b)}</p>`:''}</div>`);}
+    out.push(`<div class="bk-qa"><p class="bk-q"><small>${short(d)} · Cocoa Ball</small>${esc(n.text)}</p><div class="bk-as">${a?`<p class="bk-a"><span>나</span>${esc(a)}</p>`:''}${b?`<p class="bk-a"><span>${esc(h.name)}</span>${esc(b)}</p>`:''}</div></div>`);}
   return out;}
 function openBook(){const h=H()||S.houses[0];if(!h)return;closeModal();
-  const all=[...h.sent.map(m=>[m,'내가 보낸 추억']),...h.recv.map(m=>[m,`${esc(h.name)}${batchim(h.name)?'이':'가'} 보낸 추억`])].sort((x,y)=>(x[0].day-y[0].day)||String(x[0].at||'').localeCompare(String(y[0].at||'')));
+  const me=S.myName||'나',all=[...h.sent.map(m=>[m,esc(me)]),...h.recv.map(m=>[m,esc(h.name)])].sort((x,y)=>(x[0].day-y[0].day)||String(x[0].at||'').localeCompare(String(y[0].at||'')));
   const opened=Array.from({length:24},(_,i)=>i+1).filter(d=>cocoaOpened(h,d).me).length;
-  const pages=[];
-  pages.push(`<section class="bk-page bk-cover"><p class="caps">Star n Vill' · December 2026</p><h1>${esc(S.myName||'나')}<i>&amp;</i>${esc(h.name)}</h1><p class="bk-sub">우리의 12월</p>${bookSky(h)}<p class="bk-foot">별과 마을에서, 스물다섯 밤 동안</p></section>`);
-  pages.push(`<section class="bk-page bk-stats"><p class="caps">Our December, in Numbers</p><h2>숫자로 남은 우리의 겨울</h2><div class="bk-nums"><div><b>${all.length}</b><span>주고받은 추억</span></div><div><b>${opened}</b><span>함께 연 코코아볼</span></div><div><b>${h.sent.length+h.recv.length}</b><span>밤하늘에 뜬 별</span></div><div><b>25</b><span>함께한 밤</span></div></div><p class="bk-note">매일 고른 사진 한 장, 마음 한 줄이<br>이렇게 한 권이 되었어요.</p></section>`);
-  for(let i=0;i<all.length;i+=2)pages.push(`<section class="bk-page bk-pols"><p class="caps">${i===0?'Polaroids':''}</p>${all.slice(i,i+2).map(([m,w],k)=>bookPolaroid(m,w,i+k)).join('')}</section>`);
-  const sw=bookColours(h);for(let i=0;i<sw.length;i+=3)pages.push(`<section class="bk-page bk-cols"><p class="caps">The Colours We Chose</p><h2>우리가 고른 하늘</h2>${sw.slice(i,i+3).join('')}</section>`);
-  const qa=bookAnswers(h);for(let i=0;i<qa.length;i+=3)pages.push(`<section class="bk-page bk-qas"><p class="caps">Questions &amp; Answers</p><h2>코코아볼에 적은 대답</h2>${qa.slice(i,i+3).join('')}</section>`);
-  pages.push(`<section class="bk-page bk-skyp"><p class="caps">Our Night Sky · Dec 25</p><h2>12월 25일, 우리의 밤하늘</h2>${bookSky(h)}<p class="bk-note">주고받은 추억 ${h.sent.length+h.recv.length}개가 별이 되어,<br>두 사람의 별자리로 이어졌어요.</p></section>`);
-  if(h.theirLetter||h.letter)pages.push(`<section class="bk-page bk-letters"><p class="caps">Most Special Letters</p><h2>가장 특별한 편지</h2>${h.theirLetter?`<div class="bk-letter"><small>${esc(h.name)}${batchim(h.name)?'이':'가'} 나에게</small>${esc(h.theirLetter)}</div>`:''}${h.letter?`<div class="bk-letter"><small>내가 ${esc(h.name)}에게</small>${esc(h.letter)}</div>`:''}</section>`);
-  pages.push(`<section class="bk-page bk-end"><svg viewBox="0 0 40 40" width="38" height="38"><path d="${logoStar(20,20,16)}" fill="#c8b07a"/></svg><p class="caps">See you next December</p><p class="bk-note">상자 속에 고이 간직한,<br>${wa(h.name)} 나의 12월.</p></section>`);
-  const el=document.createElement('div');el.className='book';el.innerHTML=`<div class="bk-bar"><button class="link-btn" data-bk="close">← 닫기</button><span class="caps">Keepsake Book</span><button class="primary" data-bk="pdf">PDF로 저장</button></div><div class="bk-pages">${pages.join('')}</div>`;
+  const pages=[],P=(cls,html)=>pages.push([cls,html]);
+  P('bk-cover dark',`<div class="bk-frame"></div><p class="caps">Star n Vill' · Keepsake Edition</p><h1><span>${esc(me)}</span><i>&amp;</i><span>${esc(h.name)}</span></h1><p class="bk-sub">우 리 의 &nbsp;1 2 월</p>${bookSky(h)}<div class="bk-plate">DECEMBER 2026 · No. ${String((hash(h.id)%900)+100)}</div>`);
+  P('bk-endpaper','');
+  P('bk-open',`${bkDeco(0)}<p class="caps">Prologue</p><h2>스물다섯 밤의 기록</h2><p class="bk-prose">12월 1일부터 크리스마스까지,<br>매일 밤 코코아볼을 열고<br>사진 한 장과 마음 한 줄을 주고받았어요.<br><br>이 책은 그 스물다섯 밤을<br>한 장씩 꿰어 엮은 것이에요.</p><div class="bk-nums"><div><b>${all.length}</b><span>주고받은 추억</span></div><div><b>${opened}</b><span>함께 연 코코아볼</span></div><div><b>${h.sent.length+h.recv.length}</b><span>밤하늘의 별</span></div></div>`);
+  let k=0,lay=0;while(k<all.length){const L=lay%3;
+    if(L===1){const [m,w]=all[k];P('bk-p-hero',`${bkDeco(k)}<p class="bk-run">Our December</p>${bkPol(m,w,k,'hero')}`);k++;}
+    else{const two=all.slice(k,k+2);P('bk-p-two',`${bkDeco(k)}<p class="bk-run">Our December</p>${two.map(([m,w],i)=>bkPol(m,w,k+i,i?'b':'a')).join('')}`);k+=two.length;}
+    lay++;}
+  const sw=bookColours(h);for(let i=0;i<sw.length;i+=2)P('bk-cols',`${bkDeco(i+1)}<p class="caps">The Colours We Chose</p><h2>우리가 고른 하늘</h2><div class="bk-sws">${sw.slice(i,i+2).join('')}</div>`);
+  const qa=bookAnswers(h);for(let i=0;i<qa.length;i+=3)P('bk-qas',`${bkDeco(i+2)}<p class="caps">Questions &amp; Answers</p><h2>코코아볼에 적은 대답</h2>${qa.slice(i,i+3).join('')}`);
+  P('bk-skyp dark',`<div class="bk-frame"></div><p class="caps">December 25 · Our Night Sky</p><h2>12월 25일, 우리의 밤하늘</h2>${bookSky(h,1)}<p class="bk-prose light">주고받은 추억 ${h.sent.length+h.recv.length}개가 별이 되어<br>두 사람의 별자리로 이어졌어요.</p>`);
+  if(h.theirLetter)P('bk-letterp',`<p class="caps">The Most Special Letter</p><div class="bk-paper"><span class="bk-seal">${waxSeal()}</span><small>${esc(h.name)}${batchim(h.name)?'이':'가'} ${esc(me)}에게</small><div class="bk-ltxt">${esc(h.theirLetter)}</div></div>`);
+  if(h.letter)P('bk-letterp',`<p class="caps">The Most Special Letter</p><div class="bk-paper"><span class="bk-seal">${waxSeal()}</span><small>${esc(me)}${batchim(me)?'이':'가'} ${esc(h.name)}에게</small><div class="bk-ltxt">${esc(h.letter)}</div></div>`);
+  P('bk-end dark',`<div class="bk-frame"></div><svg viewBox="0 0 60 60" width="54" height="54">${BK_GOLD}<circle cx="30" cy="30" r="26" fill="url(#bkglow)"/><path d="${logoStar(30,30,18)}" fill="url(#bkfoil)"/></svg><p class="caps">See you next December</p><p class="bk-prose light">상자 속에 고이 간직한,<br>${wa(h.name)} ${esc(me)}의 12월.</p><p class="bk-colo">Sealed on December 25, 2026<br>Star n Vill' · starnvill.vercel.app</p>`);
+  let num=0;const html=pages.map(([c,b])=>{const n=/bk-cover|bk-endpaper/.test(c)?'':`<span class="bk-num">${++num}</span>`;return `<section class="bk-page ${c}">${b}${n}</section>`;}).join('');
+  const el=document.createElement('div');el.className='book';el.innerHTML=`<div class="bk-bar"><button class="link-btn" data-bk="close">← 닫기</button><span class="caps">Keepsake Book</span><button class="primary" data-bk="pdf">PDF로 저장</button></div><div class="bk-pages">${html}</div>`;
   el.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='close'){el.remove();document.body.classList.remove('booking');}else window.print();});
   document.body.appendChild(el);document.body.classList.add('booking');window.scrollTo(0,0);}
 function closeBox(){
