@@ -775,8 +775,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 /* sofa stars: every ~3s one move, picked at random (JS sets .m-<move> on .sofa-people) */
 .sofa-people .sitter,.sofa-people .smug{transform-box:fill-box}
 .sofa-people .sitter{transform-origin:50% 100%}
-.cur{animation:aurSway 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.cur.c2{animation-duration:10s;animation-delay:-4s}
-@keyframes aurSway{0%{transform:translateX(-2px) skewX(-4deg);opacity:.75}50%{opacity:1}100%{transform:translateX(3px) skewX(4deg);opacity:.85}}
+.cur{animation:aurSway 22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.cur.c2{animation-duration:31s;animation-delay:-12s}
+@keyframes aurSway{0%{transform:translateX(-3px) skewX(-3deg);opacity:.85}50%{opacity:1}100%{transform:translateX(4px) skewX(3deg);opacity:.92}}
 @media (prefers-reduced-motion:reduce){.cur{animation:none}}
 .fx-watch .sitter{animation:fxBob 2.6s ease-in-out infinite}.fx-watch g:nth-of-type(4) .sitter{animation-delay:-1.3s}
 @keyframes fxBob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-2px) rotate(-2deg)}60%{transform:translateY(-.6px) rotate(1.5deg)}}
@@ -854,6 +854,7 @@ body.arc-open{overflow:hidden}
 .arc-brand span{font-size:11.5px;letter-spacing:.2em;color:#a99f8c}
 .arc-lead{text-align:center;color:#cfc6b4;font-size:13.5px;margin:6px 0 16px}
 .arc-list{display:flex;flex-direction:column;gap:10px}
+.arc-card.locked{opacity:.42;filter:grayscale(.6);border-style:dashed}
 .arc-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(239,232,218,.05);border:1px solid rgba(200,176,122,.3);border-radius:14px;padding:12px 14px;color:inherit;font:inherit;cursor:pointer}
 .arc-card:active{transform:scale(.99)}
 .arc-ico{flex:0 0 46px;height:46px;border-radius:12px;background:#14214a;display:flex;align-items:center;justify-content:center;border:1px solid rgba(200,176,122,.25)}
@@ -1229,14 +1230,14 @@ function hueShift(hex,d){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.sl
 function aurCurtain(c,W,Hh,ac,T,set){const pal=[hueShift(ac,-15),ac,hueShift(ac,15)];const oc=aurCurtain.oc||(aurCurtain.oc=document.createElement('canvas'));if(oc.width!==W||oc.height!==Hh){oc.width=W;oc.height=Hh;}
   const o=oc.getContext('2d');o.clearRect(0,0,W,Hh);o.globalCompositeOperation='lighter';
   for(const [b0,tilt,amp,hh,al] of set)for(let X=-6;X<=W+6;X+=2){const y=b0-(X/W)*tilt+Math.sin(X/80+T*.35)*amp+Math.sin(X/26+T*.8)*4,
-      h=hh*(.5+.5*Math.abs(Math.sin(X/37+T*.25)*Math.sin(X/97-T*.15))),fl=.55+.45*Math.sin(X/5.3+T*1.3)*Math.sin(X/11.7-T*.7);
+      h=hh*(.5+.5*Math.abs(Math.sin(X/37+T*.25)*Math.sin(X/97-T*.15))),fl=.72+.28*Math.sin(X/5.3+T*1.3)*Math.sin(X/11.7-T*.7);
     const m=Math.sin(X/140+T*.2+b0*.01)+.35*Math.sin(X/33-T*.4),ac2=m<-.45?pal[0]:m>.45?pal[2]:pal[1],top=m>0?pal[2]:pal[0];const g=o.createLinearGradient(0,y+4,0,y-h);g.addColorStop(0,ac2+'00');g.addColorStop(.06,ac2);g.addColorStop(.35,ac2+'77');g.addColorStop(1,top+'00');
     o.globalAlpha=al*fl;o.fillStyle=g;o.fillRect(X,y-h,5,h+4);}
-  c.save();c.globalCompositeOperation='lighter';c.filter='blur(10px)';c.globalAlpha=.9;c.drawImage(oc,0,0);c.filter='blur(3.5px)';c.globalAlpha=.55;c.drawImage(oc,0,0);c.restore();}
+  c.save();c.globalCompositeOperation='lighter';c.filter='blur(10px)';c.globalAlpha=.72;c.drawImage(oc,0,0);c.filter='blur(3.5px)';c.globalAlpha=.42;c.drawImage(oc,0,0);c.restore();}
 function auroraSVG(clip,x0,x1,col){const gid='ag'+clip,cxw=(x0+x1)/2;let rays='',rays2='';
   for(let x=x0-30;x<=x1+30;x+=1.6){const y=150+Math.sin(x/16)*8+Math.sin(x/6)*2,h=38+26*Math.abs(Math.sin(x/9)*Math.sin(x/21+1));rays+=`<rect x="${x.toFixed(1)}" y="${(y-h).toFixed(1)}" width="2.4" height="${h.toFixed(1)}" fill="url(#${gid})"/>`;
     if((x*10|0)%32<16){const y2=128+Math.sin(x/13+2)*7,h2=26+18*Math.abs(Math.sin(x/7+2));rays2+=`<rect x="${x.toFixed(1)}" y="${(y2-h2).toFixed(1)}" width="2.4" height="${h2.toFixed(1)}" fill="url(#${gid})"/>`;}}
-  return `<defs><linearGradient id="${gid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${hueShift(col,-15)}" stop-opacity=".85"/><stop offset=".08" stop-color="${col}" stop-opacity=".85"/><stop offset=".25" stop-color="${col}" stop-opacity=".45"/><stop offset=".6" stop-color="${hueShift(col,15)}" stop-opacity=".2"/><stop offset="1" stop-color="${hueShift(col,15)}" stop-opacity="0"/></linearGradient></defs>
+  return `<defs><linearGradient id="${gid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${hueShift(col,-15)}" stop-opacity="1"/><stop offset=".08" stop-color="${col}" stop-opacity="1"/><stop offset=".25" stop-color="${col}" stop-opacity=".62"/><stop offset=".6" stop-color="${hueShift(col,15)}" stop-opacity=".32"/><stop offset="1" stop-color="${hueShift(col,15)}" stop-opacity="0"/></linearGradient></defs>
   <g clip-path="url(#${clip})" aria-hidden="true"><g transform="rotate(-26 ${cxw} 140)"><g class="cur c2" opacity=".45" filter="url(#aurBlur)">${rays2}</g><g class="cur" filter="url(#aurBlur)">${rays}</g></g></g>`;}
 const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
@@ -3435,7 +3436,7 @@ function drawSky(t){
   else if(f==='colorsky'){colorSkyStops(H(),true).forEach(([o,c])=>g.addColorStop(o,c));}
   else if(f==='pink'){g.addColorStop(0,'#140f33');g.addColorStop(.55,'#3a2468');g.addColorStop(1,'#7a3f86');}
   else{g.addColorStop(0,'#05091a');g.addColorStop(.65,'#0c1530');g.addColorStop(1,'#16224a');}cx.fillStyle=g;cx.fillRect(0,0,W,Ht);
-  if(f==='colorsky'){const ac=auroraCol(H());if(ac)aurCurtain(cx,W,Ht,ac,(t||0)/1000,[[Ht*.5,Ht*.22,22,Ht*.3,.48],[Ht*.36,Ht*.22,16,Ht*.2,.26]]);}
+  if(f==='colorsky'){const ac=auroraCol(H());if(ac)aurCurtain(cx,W,Ht,ac,(t||0)/1000,[[Ht*.5,Ht*.22,22,Ht*.3,.48],[Ht*.3,Ht*.22,14,Ht*.18,.18]]);}
   for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}
   cx.globalAlpha=1;
 }
@@ -3612,6 +3613,9 @@ const GAMES=[
 ];
 const GAME_PLAYS=3;
 const gameById=id=>GAMES.find(g=>g.id===id);
+const GAME_PAIRS=[['catch','stack'],['beat','snow'],['far','catch'],['stack','beat'],['snow','far']];
+function gamesToday(){const t=todayISO();if(t.slice(5)==='12-25')return GAMES.map(g=>g.id);const n=Math.floor(Date.parse(t+'T00:00:00Z')/864e5);return GAME_PAIRS[((n%5)+5)%5];}
+const gameOpen=id=>gamesToday().includes(id);
 /* local record (also the only record in the offline demo) */
 function gLocal(){try{const o=JSON.parse(localStorage.getItem('snv-games')||'{}');return o.d===todayISO()?o:{d:todayISO(),g:{}};}catch(e){return {d:todayISO(),g:{}};}}
 function gLocalSave(o){try{localStorage.setItem('snv-games',JSON.stringify(o));}catch(e){}}
@@ -3665,9 +3669,10 @@ function closeArcade(){if(!ARC)return;if(ARC.stop)ARC.stop();ARC.el.remove();ARC
 function arcFrame(inner,title){if(ARC&&ARC.el)requestAnimationFrame(()=>{if(ARC)ARC.el.scrollTop=0;});return `<div class="arc-shell"><div class="arc-top"><button class="arc-x" data-a="${title?'menu':'close'}">${title?'← 게임 목록':'← 집으로'}</button><p class="arc-brand"><i>Star Boy</i><span>별과 마을 오락실</span></p><span class="arc-sp"></span></div>${inner}</div>`;}
 function arcMenu(){
   if(!ARC)return;const h=ARC.h;if(ARC.stop){ARC.stop();ARC.stop=null;}
-  ARC.el.innerHTML=arcFrame(`<p class="arc-lead">이 집에서 게임마다 하루 ${GAME_PLAYS}번씩. ${esc(h.name)}${batchim(h.name)?'과':'와'} 기록을 겨뤄 봐요.</p>
-  <div class="arc-list">${GAMES.map((g,i)=>{const st=gStat(h,g.id),left=Math.max(0,GAME_PLAYS-st.plays);
-    return `<button class="arc-card" data-a="game" data-g="${g.id}"><span class="arc-ico">${gameIcon(g.id)}</span><span class="arc-txt"><small>${String(i+1).padStart(2,'0')} · ${g.en}</small><b>${g.name}</b><em>${st.best?`오늘 최고 ${fmtN(st.best)}${g.unit} · `:''}${left?`${left}번 남음`:'오늘은 끝 · 내일 또 만나요'}</em></span><span class="arc-go">›</span></button>`;}).join('')}</div>`);
+  ARC.el.innerHTML=arcFrame(`<p class="arc-lead">오늘 열린 게임은 두 개. 이 집에서 게임마다 ${GAME_PLAYS}번씩. ${esc(h.name)}${batchim(h.name)?'과':'와'} 기록을 겨뤄 봐요.</p>
+  <div class="arc-list">${[...GAMES].sort((a,b)=>gameOpen(b.id)-gameOpen(a.id)).map((g,i)=>{const st=gStat(h,g.id),left=Math.max(0,GAME_PLAYS-st.plays);
+    if(!gameOpen(g.id))return `<button class="arc-card locked" data-a="glock"><span class="arc-ico">${gameIcon(g.id)}</span><span class="arc-txt"><small>${g.en}</small><b>${g.name}</b><em>🔒 다른 날 열려요</em></span></button>`;
+    return `<button class="arc-card" data-a="game" data-g="${g.id}"><span class="arc-ico">${gameIcon(g.id)}</span><span class="arc-txt"><small>오늘의 게임 · ${g.en}</small><b>${g.name}</b><em>${st.best?`오늘 최고 ${fmtN(st.best)}${g.unit} · `:''}${left?`${left}번 남음`:'오늘은 끝 · 내일 또 만나요'}</em></span><span class="arc-go">›</span></button>`;}).join('')}</div>`);
 }
 function boardHTML(h,g,b){
   if(!b)return `<p class="arc-note">기록을 불러오지 못했어요.</p>`;
@@ -3690,6 +3695,7 @@ async function arcIntro(id,res){
 }
 function arcPlay(id){
   if(!ARC)return;const h=ARC.h,g=gameById(id);
+  if(!gameOpen(id)){toast('이 게임은 다른 날 열려요');return;}
   if(gStat(h,id).plays>=GAME_PLAYS){toast('오늘은 다 했어요. 내일 또 만나요');return;}
   ARC.el.innerHTML=arcFrame(`<div class="arc-screen"><canvas class="arc-cv"></canvas><p class="arc-how">${g.how}</p></div>`,1);
   const cv=ARC.el.querySelector('.arc-cv');
@@ -3705,7 +3711,7 @@ function arcPlay(id){
 function arcClick(e){
   const t=e.target.closest('[data-a]');if(!t||!ARC)return;
   const a=t.dataset.a;
-  if(a==='close')closeArcade();else if(a==='menu')arcMenu();else if(a==='game')arcIntro(t.dataset.g);else if(a==='play')arcPlay(t.dataset.g);
+  if(a==='close')closeArcade();else if(a==='menu')arcMenu();else if(a==='game')arcIntro(t.dataset.g);else if(a==='play')arcPlay(t.dataset.g);else if(a==='glock')toast('이 게임은 다른 날 열려요. 매일 두 개씩 바뀌어요');
 }
 function gameIcon(id){
   const s={
