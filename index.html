@@ -97,22 +97,26 @@ h2,h3{font-family:var(--font-serif-ko)}
 .post-hit:hover .post-tag{border-color:var(--champagne)}
 .fb-in{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.7;color:var(--cream,#efe8da);background:rgba(255,255,255,.04);border:1px solid rgba(200,176,122,.35);border-radius:10px;padding:12px;resize:vertical}
 .fb-count{text-align:right;font-size:11px;color:var(--muted);margin:4px 0 12px}
-.sg-wrap{width:min(78vw,300px);margin:4px auto 0;display:flex;flex-direction:column;align-items:center}
-.sg-glass{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0f1838;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),inset -14px -18px 40px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.45)}
-.sg-sky{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 15%,#2a3d78 0%,#14204a 55%,#0b1230 100%)}
-.sg-ground{position:absolute;left:-10%;right:-10%;bottom:-18%;height:46%;border-radius:50% 50% 0 0;background:linear-gradient(#f2f5fb,#c9d3e6)}
-.sg-house{position:absolute;left:50%;bottom:30%;width:34%;transform:translateX(-50%)}
+.sg-wrap{position:relative;width:min(78vw,var(--w));margin:6px auto 0;display:flex;flex-direction:column;align-items:center}
+.sg-halo{position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,217,143,.18),rgba(255,217,143,0));pointer-events:none;animation:sgHalo 4s ease-in-out infinite alternate}
+@keyframes sgHalo{from{opacity:.6}to{opacity:1}}
+.sg-glass{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0f1838;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+.sg-sky{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 15%,#2f4584 0%,#18245a 55%,#0b1230 100%)}
+.sg-tw b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d6;box-shadow:0 0 6px 2px rgba(255,236,180,.6);animation:sgTw 2.6s ease-in-out infinite alternate}@keyframes sgTw{from{opacity:.1;transform:scale(.6)}to{opacity:1;transform:scale(1.2)}}
+.sg-ground{position:absolute;left:-10%;right:-10%;bottom:-18%;height:46%;border-radius:50% 50% 0 0;background:radial-gradient(80% 60% at 50% 0%,#ffffff,#dfe6f3 60%,#bfcae0)}
+.sg-house{position:absolute;left:50%;bottom:30%;width:34%;transform:translateX(-50%);filter:drop-shadow(0 0 10px rgba(255,210,140,.35))}
 .sg-line{position:absolute;left:0;right:0;bottom:15%;height:26%}
-.sg-run{position:absolute;bottom:0;left:0;animation:sgRun var(--d,12s) linear infinite;animation-duration:inherit}
-.sg-line{--d:12s}.sg-run{animation-duration:12s}
-@keyframes sgRun{from{transform:translateX(-60px)}to{transform:translateX(min(78vw,300px))}}
+.sg-run{position:absolute;bottom:0;left:0;animation:sgRun 12s linear infinite}
+@keyframes sgRun{from{transform:translateX(-60px)}to{transform:translateX(min(78vw,var(--w)))}}
 .sg-wob{display:block;line-height:0;transform-origin:50% 100%;animation:sgWob .42s ease-in-out infinite alternate}
 @keyframes sgWob{from{transform:rotate(-11deg) translateY(0)}to{transform:rotate(11deg) translateY(-5px)}}
 .sg-run em{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-style:normal;font-size:10px;color:#2a1a12;background:#f3dfae;border-radius:8px;padding:0 5px}
 .sg-snow i{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:sgFall 5s linear infinite}
-@keyframes sgFall{to{transform:translateY(320px) translateX(10px)}}
-.sg-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(40% 30% at 30% 22%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%);pointer-events:none}
-.sg-base{width:74%;margin-top:-8px}
+@keyframes sgFall{to{transform:translateY(calc(var(--w) + 20px)) translateX(10px)}}
+.sg-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(38% 26% at 30% 20%,rgba(255,255,255,.34),rgba(255,255,255,0) 70%),radial-gradient(20% 40% at 86% 58%,rgba(255,255,255,.12),rgba(255,255,255,0) 70%);pointer-events:none}
+.sg-rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),inset 6px 8px 18px rgba(255,255,255,.18),inset -10px -14px 30px rgba(120,150,255,.18),inset 0 -30px 40px rgba(0,0,0,.25)}
+.sg-rim::after{content:"";position:absolute;left:14%;top:9%;width:36%;height:18%;border-radius:50%;border-top:2px solid rgba(255,255,255,.55);transform:rotate(-28deg);filter:blur(.4px)}
+.sg-base{width:80%;margin-top:-12px;position:relative;z-index:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .sg-lead{text-align:center;font-family:var(--font-serif-ko);font-size:15px;line-height:1.7;margin:16px 0 10px}
 .sg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .sg-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(200,176,122,.3);border-radius:12px;background:rgba(200,176,122,.06)}
@@ -156,6 +160,9 @@ h2,h3{font-family:var(--font-serif-ko)}
 .stocking.s-to{left:36.2%}
 .stocking.s-me{left:52%}
 .sock-edit{position:absolute;left:64.5%;top:40.5%;z-index:3;font:inherit;font-size:9px;color:#2a1a12;background:#f3dfae;border:0;border-radius:999px;padding:2px 6px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.acc-prev{width:120px;margin:4px auto 10px}.acc-prev svg{width:100%;display:block}
+.acc-ts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.acc-t{display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid rgba(200,176,122,.25);border-radius:12px;padding:8px 2px}
+.acc-t svg{width:46px;height:50px}.acc-t.on{border-color:var(--champagne);background:rgba(200,176,122,.16);color:var(--champagne)}
 .sock-prev{width:110px;margin:6px auto 4px}.sock-prev svg{width:100%;display:block}
 .sock-h{margin:14px 0 8px;font-size:10px}
 .sock-cs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sock-c{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;padding:4px 0;border-radius:10px}
@@ -795,7 +802,7 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .ob-starname{font-family:var(--font-scene);font-size:13px;color:var(--champagne);margin:6px 0 14px;min-height:18px}
 .house-screen.theme-red{--wall:#6e1a22;--wall-side:#56141a;--wall-deep:#33090e;--rug:#3d1a1a;--chair:#7a1f2a;--chair-2:#8c2a35}
 .house-screen.theme-pink{--wall:#8a4a5e;--wall-side:#6e3a4c;--wall-deep:#42202f;--rug:#4a2433;--chair:#a0546a;--chair-2:#b3677c}
-.deco-entry{text-align:center}.deco-two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.deco-entry{text-align:center}.deco-two{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.deco-two .deco-open{padding:11px 13px;font-size:13px}
 .deco-open{border:1px solid rgba(200,176,122,.55);background:none;color:var(--champagne);font-size:14px;padding:12px 22px;border-radius:2px;letter-spacing:.04em}
 .deco-entry p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .santa-note{text-align:center;padding:6px 4px 2px}
@@ -1014,7 +1021,10 @@ body.booking{overflow:hidden}
   .book{position:static;overflow:visible;background:none}.bk-bar{display:none}.bk-pages{padding:0;gap:0}
   .bk-page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
-.mug-chip{position:absolute;left:40.8%;top:63.2%;transform:translate(-50%,-100%);z-index:3;white-space:nowrap;font:inherit;font-size:10.5px;color:#2a1a12;background:#f3dfae;border:0;border-radius:999px;padding:4px 9px 5px;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:chipBob 1.8s ease-in-out infinite;cursor:pointer}
+.mug-chip{font-family:var(--font-display)!important;font-style:italic;letter-spacing:.02em;position:absolute;left:40.8%;top:63.2%;transform:translate(-50%,-100%);z-index:3;white-space:nowrap;font:inherit;font-size:10.5px;color:#2a1a12;background:#f3dfae;border:0;border-radius:999px;padding:4px 9px 5px;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:chipBob 1.8s ease-in-out infinite;cursor:pointer}
+.game-chip{left:57%;top:79.5%;animation-delay:-.9s}
+.star-say{position:absolute;left:4%;top:57%;z-index:4;max-width:44%;font:inherit;font-size:11px;line-height:1.45;text-align:left;color:#2a1a12;background:#fffaf0;border:0;border-radius:12px 12px 12px 3px;padding:6px 10px;box-shadow:0 4px 12px rgba(0,0,0,.35);transform-origin:0 100%;animation:saySay 4.8s ease forwards;cursor:pointer}
+@keyframes saySay{0%{opacity:0;transform:scale(.6) translateY(6px)}10%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
 .mug-chip::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f3dfae}
 @keyframes chipBob{0%,100%{transform:translate(-50%,-100%)}50%{transform:translate(-50%,calc(-100% - 5px))}}
 .cocoa-call{display:flex;align-items:center;gap:8px;margin:10px auto 14px;font:inherit;font-size:13px;color:#f6ecd6;background:linear-gradient(90deg,rgba(200,176,122,.22),rgba(200,176,122,.1));border:1px solid rgba(200,176,122,.55);border-radius:999px;padding:8px 14px;cursor:pointer;animation:callGlow 2.4s ease-in-out infinite}
@@ -1745,7 +1755,16 @@ function myStar(){if(S.myStar==null)S.myStar=hash(S.myName||'me')%30;return S.my
 function theirStar(h){return h.star!=null?h.star:(hash(h.id)+7)%30;}
 function starD(cx,cy,R,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1);}return d+'Z';}
 function lumOf(hex){const n=parseInt(hex.slice(1),16);return (.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;}
-function starFig(cx,idx,me,mug=true,cy=271){
+/* little things my star can wear: a Santa hat, a scarf, mittens, earmuffs */
+const STAR_ACC=[['hat','산타 모자'],['scarf','목도리'],['mitt','장갑'],['muff','귀마개']];
+function accOf(isMe,h){return isMe?(S.myAcc||{}):((h&&h.acc)||{});}
+function starAcc(cx,cy,a){if(!a)return '';let g='';
+  if(a.mitt)g+=`<g fill="#c8303a"><ellipse cx="${cx-14}" cy="${cy-4}" rx="2.7" ry="2.4"/><ellipse cx="${cx+14}" cy="${cy-4}" rx="2.7" ry="2.4"/></g><g fill="#f6f2ea"><rect x="${cx-16.4}" y="${cy-2.6}" width="4.4" height="1.5" rx=".75"/><rect x="${cx+12}" y="${cy-2.6}" width="4.4" height="1.5" rx=".75"/></g>`;
+  if(a.scarf)g+=`<path d="M${cx-7.4} ${cy+5.2}q7.4 3.6 14.8 0l.6 2.8q-8 4-16 0z" fill="#3f6b53"/><path d="M${cx-4} ${cy+6.4}v2.6M${cx} ${cy+7}v2.6M${cx+4} ${cy+6.4}v2.6" stroke="#f3ead6" stroke-width=".8" opacity=".7"/><path d="M${cx+3.4} ${cy+7.6}l1.8 6.6l3-0.8l-1.8-6.2z" fill="#3f6b53"/><path d="M${cx+5.2} ${cy+14.2}l.3 1.2M${cx+6.6} ${cy+13.8}l.3 1.2M${cx+8} ${cy+13.4}l.3 1.2" stroke="#3f6b53" stroke-width=".7"/>`;
+  if(a.muff)g+=`<path d="M${cx-7.6} ${cy-5}q7.6-9 15.2 0" fill="none" stroke="#6b4630" stroke-width="1.1"/><circle cx="${cx-8}" cy="${cy-3.4}" r="3" fill="#f3dcd2"/><circle cx="${cx+8}" cy="${cy-3.4}" r="3" fill="#f3dcd2"/><circle cx="${cx-8}" cy="${cy-3.4}" r="1.8" fill="#e8b9ae" opacity=".7"/><circle cx="${cx+8}" cy="${cy-3.4}" r="1.8" fill="#e8b9ae" opacity=".7"/>`;
+  if(a.hat)g+=`<path d="M${cx-6.6} ${cy-12.2}q3.6-9.4 13.6-6.4q-2.2 2.2-3 6.4z" fill="#c8303a"/><circle cx="${cx+7.4}" cy="${cy-18.6}" r="1.9" fill="#fbfaf6"/><rect x="${cx-8}" y="${cy-13.6}" width="13.6" height="3.2" rx="1.6" fill="#fbfaf6"/>`;
+  return `<g class="sacc">${g}</g>`;}
+function starFig(cx,idx,me,mug=true,cy=271,acc){
   const col=starOf(idx)[1],dark=lumOf(col)<.45,eye=dark?'#f6efe2':'#2b2119',s=me?1:-1;
   return `<g class="sitter${me?' me':''}" style="--dx:${me?.9:-.9}px;--dir:${s}"><circle class="sglow" cx="${cx}" cy="${cy}" r="19" fill="${col}" opacity=".12"/>
     <path d="${starD(cx,cy+1.4,15,7.8)}" fill="${shade(col,-.3)}" stroke="${shade(col,-.3)}" stroke-width="4.6" stroke-linejoin="round"/>
@@ -1762,9 +1781,10 @@ function starFig(cx,idx,me,mug=true,cy=271){
     <g class="sblush"><circle cx="${cx-5.2}" cy="${cy+3}" r="1.5" fill="#ff8f8f" opacity="${dark?.25:.32}"/><circle cx="${cx+5.2}" cy="${cy+3}" r="1.5" fill="#ff8f8f" opacity="${dark?.25:.32}"/></g>
     <text class="snote" x="${cx+s*9}" y="${cy-10}" font-size="5" fill="#f4ecd8" opacity="0" aria-hidden="true">♪</text>
     <g class="ssp" fill="#fde3a3" aria-hidden="true"><path class="p1" d="${star4(cx-12,cy-8,2.2)}" opacity="0"/><path class="p2" d="${star4(cx+12,cy-11,1.7)}" opacity="0"/><path class="p3" d="${star4(cx+2,cy-17,1.9)}" opacity="0"/></g>
-    ${mug?`<g class="smug"><g transform="translate(${cx+s*11.5} ${cy+9})"><rect x="-2.8" y="-3.6" width="5.6" height="5.8" rx="1.3" fill="#efe6d4"/><path d="M-2.8 -2H2.8" stroke="#8c2f3a" stroke-width=".9"/><path d="M${s*2.8} -2.4q${s*2.2} .4 ${s*2} 2.2q-.2 1.6 ${-s*2} 1.4" fill="none" stroke="#efe6d4" stroke-width=".8"/></g></g>`:''}
+    ${starAcc(cx,cy,acc)}${mug?`<g class="smug"><g transform="translate(${cx+s*11.5} ${cy+9})"><rect x="-2.8" y="-3.6" width="5.6" height="5.8" rx="1.3" fill="#efe6d4"/><path d="M-2.8 -2H2.8" stroke="#8c2f3a" stroke-width=".9"/><path d="M${s*2.8} -2.4q${s*2.2} .4 ${s*2} 2.2q-.2 1.6 ${-s*2} 1.4" fill="none" stroke="#efe6d4" stroke-width=".8"/></g></g>`:''}
   </g>`;
 }
+function myBadge(size){return `<svg class="star-badge" viewBox="0 -2 40 44" width="${size}" height="${size*1.1}" aria-hidden="true">${starFig(20,myStar(),true,false,22,S.myAcc)}</svg>`;}
 function starBadge(idx,size=28){return `<svg class="star-badge" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">${starFig(20,idx,true,false,20)}</svg>`;}
 /* sofa stars: a move (~2.6s) then a 3s rest, so one every 5.6 seconds, at random, never the same twice in a row */
 const STAR_MOVES={both:['smile','talk','surprise','lean','wink','sip','sway','sparkle'],alone:['doze','sip','sway','look','yawn','sparkle']};
@@ -1772,16 +1792,24 @@ let starLast='';
 setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room .sofa-people');if(!g||g.classList.contains('fx-watch'))return;
   const pool=STAR_MOVES[g.classList.contains('both')?'both':'alone'].filter(x=>x!==starLast);const m=pool[Math.floor(Math.random()*pool.length)];starLast=m;
   [...g.classList].filter(c=>c.startsWith('m-')).forEach(c=>g.classList.remove(c));void g.getBoundingClientRect();g.classList.add('m-'+m);},5600);
+/* now and then my star says something: wish on the snow globe, play a game, open the cocoa ball */
+setInterval(()=>{if(document.hidden||S.screen!=='house'||$('.star-say')||!$('#modal').hidden)return;const room=$('.room'),h=H();if(!room||!h||Math.random()>.45)return;
+  const d=S.day,lines=[];
+  if(d>=1&&d<=24&&!GLOBE_LOCKED){lines.push(['스노우볼에 갖고 싶은 선물을 빌어봐! 🎁','globe']);if(!(S.wishMine||[]).length)lines.push(['스노우볼에 소원 하나 적어 볼래? 누가 산타가 될지도 몰라','globe']);}
+  if(d>=1&&d<=24&&!cocoaOpened(h,d).me)lines.push(['오늘의 코코아볼, 같이 열어 보자 ☕','cocoa']);
+  try{if(d>=1&&d<=25&&gamesToday().some(id=>gStat(h,id).plays<GAME_PLAYS))lines.push(['게임기에 오늘의 게임이 열렸어! 한 판 할래?','arcade']);}catch(e){}
+  if(!lines.length)return;const [t,act]=lines[Math.floor(Math.random()*lines.length)];
+  const b=document.createElement('button');b.className='star-say';b.dataset.act=act;b.textContent=t;room.appendChild(b);setTimeout(()=>b.remove(),4900);},16000);
 /* on a lucky day the stars get up and go to see it: windows for skies, the fireplace for warmth, the lights above */
 const FX_WATCH={aurora:['L','wow'],colorsky:['L','wow'],sunset:['L','wow'],pink:['L','wow'],meteor:['L','wow'],snow:['L','wow'],santa:['R','wow'],lights:['U','wow'],warm:['F','cozy'],cat:['C','cozy']};
 function sofaSVG(h){
   const them=hereThem(h),fx=cocoaFx(h,S.day),w=fx&&FX_WATCH[fx];
   if(w&&w[0]!=='C'){const P={L:[[30,224],[56,240],-1.1,-.3],R:[[330,224],[304,240],1.1,-.3],U:[[96,168],[124,186],.5,-1.3],F:[[150,262],[210,262],0,0]}[w[0]];
     const lx=w[0]==='F'?null:P[2];
-    const fig=(c,idx,me)=>`<g style="--lx:${(lx!=null?lx:(me?1:-1))}px;--ly:${P[3]}px">${starFig(c[0],idx,me,false,c[1])}</g>`;
+    const fig=(c,idx,me)=>`<g style="--lx:${(lx!=null?lx:(me?1:-1))}px;--ly:${P[3]}px">${starFig(c[0],idx,me,false,c[1],accOf(me,h))}</g>`;
     return `<g class="sofa-people fx-watch ${w[1]}${w[0]==='L'||w[0]==='R'?' back':''}${them?' both':' alone'}"><g>${PILLOW}</g><g transform="translate(46 0)">${PILLOW}</g>${fig(P[0],myStar(),true)}${them?fig(P[1],theirStar(h),false):''}</g>`;}
-  if(w&&w[0]==='C')return `<g class="sofa-people fx-watch cozy${them?' both':' alone'}" style="--lx:1px;--ly:.2px">${starFig(45,myStar(),true)}${them?starFig(89,theirStar(h),false):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
-  return `<g class="sofa-people${them?' both':' alone'}">${starFig(45,myStar(),true)}${them?starFig(89,theirStar(h),false):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
+  if(w&&w[0]==='C')return `<g class="sofa-people fx-watch cozy${them?' both':' alone'}" style="--lx:1px;--ly:.2px">${starFig(45,myStar(),true,true,271,accOf(true))}${them?starFig(89,theirStar(h),false,true,271,accOf(false,h)):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
+  return `<g class="sofa-people${them?' both':' alone'}">${starFig(45,myStar(),true,true,271,accOf(true))}${them?starFig(89,theirStar(h),false,true,271,accOf(false,h)):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
 }
 function starGrid(act){const cur=myStar();return `<div class="ob-stars" role="radiogroup" aria-label="별 색">${STARS.map(([n],i)=>`<button type="button" role="radio" aria-checked="${i===cur}" aria-label="${n} 별" class="${i===cur?'on':''}" data-act="${act}" data-v="${i}">${starBadge(i,30)}</button>`).join('')}</div><p class="ob-starname">${starOf(cur)[0]} 별</p>`;}
 function starPick(t){const v=+t.dataset.v;S.myStar=v;save();
@@ -1847,7 +1875,7 @@ async function cloudInit(){
     history.replaceState(null,'',location.pathname+(rest?'?'+rest:''));}
   sb=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'snv-auth'}});
   try{const {data}=await sb.auth.getSession();ME=data.session?data.session.user:null;await checkDemo();
-    if(ME){const {data:p,error}=await profSel('name,birthday,star,sock',ME.id);if(error)throw error;
+    if(ME){const {data:p,error}=await profSel('name,birthday,star,sock,acc',ME.id);if(error)throw error;
       if(p){S.myName=p.name;S.myBirthday=bdOf(p.birthday);if(p.star!=null)S.myStar=p.star;S.onboarded=true;await tryJoin();await cloudPull();}
       else{const md=ME.user_metadata||{};S.myName=(md.name||md.full_name||md.nickname||md.preferred_username||md.user_name||'').slice(0,10);S.onboarded=false;OB=2;}}
     else{S.onboarded=false;OB=0;}
@@ -1857,7 +1885,7 @@ async function cloudInit(){
 }
 // works before and after the star column exists (patch 3)
 async function profSel(cols,id){const q=c=>{const x=sb.from('profiles').select(c);return id?x.eq('id',id).maybeSingle():x;};
-  let r=await q(cols);if(r.error&&/sock/.test(r.error.message||''))r=await q(cols=cols.replace(',sock',''));if(r.error&&/star/.test(r.error.message||''))r=await q(cols.replace(',star',''));return r;}
+  let r=await q(cols);if(r.error&&/acc/.test(r.error.message||''))r=await q(cols=cols.replace(',acc',''));if(r.error&&/sock/.test(r.error.message||''))r=await q(cols=cols.replace(',sock',''));if(r.error&&/star/.test(r.error.message||''))r=await q(cols.replace(',star',''));return r;}
 async function cloudSignIn(){
   if(CFG.kakao&&!KAKAO_OPEN)throw new Error('카카오 로그인은 잠시 쉬어요. 이메일로 들어와 주세요');
   if(CFG.kakao&&KAKAO_OPEN){const {error}=await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname+location.search,queryParams:{scope:'profile_nickname'}}});if(error)throw error;return false;}
@@ -1873,7 +1901,7 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
   pulling=(async()=>{
     await checkDemo();
     const q=t=>sb.from(t).select('*');
-    const [hs,ps,ms,ss,ls,ws,cs]=await Promise.all([q('houses'),profSel('id,name,birthday,star,sock'),
+    const [hs,ps,ms,ss,ls,ws,cs]=await Promise.all([q('houses'),profSel('id,name,birthday,star,sock,acc'),
       sb.from('memories').select('id,house_id,author,day,hint,mat,mosaic,opened,created_at').order('created_at'),q('memory_secrets'),q('letters'),q('wishes').order('created_at'),q('wish_claims')]);
     for(const r of [hs,ps,ms,ss,ls,ws,cs])if(r.error)throw r.error;
     const unlocked=realDay()===25;
@@ -1898,11 +1926,11 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
       return {id:r.id,name,rel,tex:r.texture||'brick',roof:r.roof||'slate',color:r.color||null,crown:r.crown||'wreath',deco:dz?{paper:dz.paper,floor:dz.floor,sofa:dz.sofa}:(o.deco||{}),theme:(dz&&THEMES[dz.theme]?dz.theme:null)||(dz?THEME_OF[rel]:o.theme||THEME_OF[rel]),owner:mine,pending:!other,invite:mine?r.invite_code:null,
         sent,recv,wishTheirs,wishMine:[],letter:myL?myL.body:(o.letter||''),
         theirLetter:thL?thL.body:(unlocked?`${name}의 편지는 비어 있어요.`:`${name}의 편지는 25일에 열려요.`),
-        theirBirthday:op?bdOf(op.birthday):null,star:op&&op.star!=null?op.star:null,sock:op&&op.sock&&typeof op.sock==='object'?op.sock:null,playlist:o.playlist||defaultPlaylist(name),now:o.now||0};});
+        theirBirthday:op?bdOf(op.birthday):null,star:op&&op.star!=null?op.star:null,sock:op&&op.sock&&typeof op.sock==='object'?op.sock:null,acc:op&&op.acc&&typeof op.acc==='object'?op.acc:null,playlist:o.playlist||defaultPlaylist(name),now:o.now||0};});
     const oldW=Object.fromEntries((S.wishMine||[]).map(w=>[w.id,w]));
     S.wishMine=ws.data.filter(w=>w.owner===ME.id).map(w=>{const s=santas.find(x=>x.wish_id===w.id);const cl=cs.data.find(c=>c.wish_id===w.id);
       const by=cl&&houseOfPerson[cl.santa]||null;return {id:w.id,n:w.title,l:w.link||'',c:!!s,by,santa:s?s.santa_name:'',v:(oldW[w.id]||{}).v||false};});
-    if(prof[ME.id]){S.myName=prof[ME.id].name;S.myBirthday=bdOf(prof[ME.id].birthday);if(prof[ME.id].star!=null)S.myStar=prof[ME.id].star;if(prof[ME.id].sock&&typeof prof[ME.id].sock==='object')S.mySock=prof[ME.id].sock;}
+    if(prof[ME.id]){S.myName=prof[ME.id].name;S.myBirthday=bdOf(prof[ME.id].birthday);if(prof[ME.id].star!=null)S.myStar=prof[ME.id].star;if(prof[ME.id].sock&&typeof prof[ME.id].sock==='object')S.mySock=prof[ME.id].sock;if(prof[ME.id].acc&&typeof prof[ME.id].acc==='object')S.myAcc=prof[ME.id].acc;}
     const sig=JSON.stringify(houses.map(h=>[h.id,h.name,h.pending,h.sent.map(m=>[m.id,m.opened,!!m.img]),h.recv.map(m=>[m.id,m.hung,!!m.img]),h.wishTheirs.map(w=>[w.id,w.c]),h.theirLetter,h.theirBirthday]))+JSON.stringify(S.wishMine.map(w=>[w.id,w.c]));
     {const r=await sb.rpc('daily_state');if(!r.error){const C={},T={};houses.forEach(h=>{C[h.id]={mine:{},theirs:{}};const ot=(S.tele||{})[h.id]||{};T[h.id]={mine:{},theirs:{},seen:ot.seen||0};});
       (r.data||[]).forEach(x=>{const me=x.author===ME.id;if(x.kind==='cocoa'&&C[x.house_id])C[x.house_id][me?'mine':'theirs'][x.day]={};
@@ -2005,7 +2033,7 @@ async function cloudAct(a,t,h,e){
         if(error&&/invalid|expired/i.test(error.message||''))({data,error}=await sb.auth.verifyOtp({email:OBM.email,token:code,type:'signup'}).then(r=>r.error?{data,error}:r));
         if(error){t.disabled=false;say(/expired|invalid/i.test(error.message||'')?'코드가 맞지 않거나 시간이 지났어요. 다시 받아 주세요.':errKo(error));return true;}
         ME=data.user;OBM=null;try{localStorage.setItem('snv-last-mail',ME.email||'');}catch(err){}S.myName='';S.myBirthday=null;S.houses=[];
-        const {data:p,error:pe}=await profSel('name,birthday,star,sock',ME.id);if(pe)throw pe;
+        const {data:p,error:pe}=await profSel('name,birthday,star,sock,acc',ME.id);if(pe)throw pe;
         if(p){S.myName=p.name;S.myBirthday=bdOf(p.birthday);if(p.star!=null)S.myStar=p.star;S.onboarded=true;save();
           try{await tryJoin();await cloudPull();}catch(err){toast(errKo(err));}
           render();window.scrollTo(0,0);toast(`${p.name}님, 다시 오셨네요`);}
@@ -2732,8 +2760,8 @@ function renderHouse(){
       <button class="lp-btn" data-act="playlist" aria-label="레코드 플레이어, 함께 듣는 플레이리스트 열기"></button>
       <button class="sound-btn" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>
       <button class="tree-btn" data-act="tree" aria-label="트리, 모은 쪽지 다시 보기"></button>
-      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?'<button class="mug-chip" data-act="cocoa">오늘의 코코아볼</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
-      <button class="arcade-btn" data-act="arcade" aria-label="게임기, 미니게임 하기">${arcadeSVG()}</button>
+      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?'<button class="mug-chip" data-act="cocoa">Today\'s Cocoa Ball</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
+      <button class="arcade-btn" data-act="arcade" aria-label="게임기, 미니게임 하기">${arcadeSVG()}</button>${(()=>{try{return gamesToday().every(id=>gStat(h,id).plays===0)?'<button class="mug-chip game-chip" data-act="arcade">Today\'s Games</button>':'';}catch(e){return '';}})()}
       <button class="globe-btn${GLOBE_LOCKED?' locked':''}" data-act="globe" aria-label="스노우볼, ${GLOBE_LOCKED?'잠김':'서로의 위시리스트 열기'}">${globeSVG('rg',bodyOf(h))}</button>
     </div>
     <div class="legend">${unhung?`<span class="lg-new">니트 양말이 부풀었어요 · 눌러서 ${unhung}개를 벽에 걸어요</span>`:''}<span>벨벳 양말 · 내가 ${esc(h.name)}에게<b>${h.sent.length}</b>${unopened?` (${ga(h.name)} 아직 안 연 것 ${unopened})`:''}</span><span>벽 · 서로 걸어 둔 추억<b>${wallOf(h).length}</b></span><span>레코드 · 함께 듣는 플레이리스트</span><span>스노우볼 · 서로 갖고 싶은 선물</span><span>머그잔 · 오늘의 코코아볼</span><span>게임기 · 미니게임과 랭킹</span><span>트리 · 모은 쪽지<b>${Object.keys(cocoaOf(h).mine).length}</b></span>${S.day===25?`<span>선물 · 산타가 두고 간 것<b>${S.wishMine.filter(w=>w.c&&w.by===h.id).length}</b></span>`:''}</div>
@@ -2744,7 +2772,7 @@ function renderHouse(){
       ${sent.length||canAdd?`<div class="grid3">${addCard}${sent.map(m=>matCard(m,'sent')).join('')}</div>`:''}${sent.length?'':`<p class="empty">아직 보낸 추억이 없어요. 첫 추억을 양말에 넣어 보세요.</p>`}</section>
     <section class="sect" id="recv-list"><div class="sect-head"><p class="caps">Received</p><h3>나에게 온 추억</h3><p>${un?'모든 추억이 열렸어요':'12월 25일 0시에 열려요. 그 전엔 힌트만 보여요'}</p></div>
       ${unhung?`<p class="hint-text" style="margin:-6px 0 14px">양말 속에 새 추억 ${unhung}개가 기다리고 있어요</p>`:''}${hungOf(h).length?`<div class="grid3">${hungOf(h).map(m=>un?matCard(m,'recv'):envelope(m)).join('')}</div>`:`<p class="empty">아직 도착한 추억이 없어요.</p>`}</section>
-    <section class="sect deco-entry"><div class="deco-two"><button class="deco-open" data-act="deco-open">✦ 집 꾸미기</button><button class="deco-open" data-act="sock-edit">✦ 나를 꾸미기</button></div><p>집 안과 바깥, 그리고 내 양말을 바꿀 수 있어요</p></section>
+    <section class="sect deco-entry"><div class="deco-two"><button class="deco-open" data-act="deco-open">✦ 집 꾸미기</button><button class="deco-open" data-act="sock-edit">✦ 양말 꾸미기</button><button class="deco-open" data-act="acc-edit">✦ 별 꾸미기</button></div><p>집도, 내 양말도, 내 별도 꾸밀 수 있어요</p></section>
     <p class="house-set"><button class="link-btn" data-act="house-set">⚙ 집 설정</button></p>
   </div>`;
   liftLive();hereWatch(h);roomHints();
@@ -3616,24 +3644,34 @@ function santaBadge(idx,size){return `<svg class="star-badge" viewBox="-4 -12 48
   <path d="M15.6 25q4.4 1.6 8.8 0" fill="none" stroke="#fbfaf6" stroke-width="2" stroke-linecap="round"/>
   <path d="M13 3.5q5-12.5 18-8.5q-3 3-4 9z" fill="#c8303a"/><circle cx="31.5" cy="-5" r="2.4" fill="#fbfaf6"/>
   <rect x="11.2" y="1.8" width="17.6" height="4" rx="2" fill="#fbfaf6"/></svg>`;}
+function globeScene(h,line,me,w){const N=line.length,dur=Math.max(8,7+N*.9);
+  const runners=line.map((x,i)=>`<span class="sg-run${i===me?' me':''}" style="animation-duration:${dur}s;animation-delay:-${(i*dur/(N+2)).toFixed(2)}s"><span class="sg-wob" style="animation-delay:-${(i*.17).toFixed(2)}s">${x}</span>${i===me?'<em>나</em>':''}</span>`).join('');
+  let flakes='';for(let i=0;i<26;i++)flakes+=`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.53%6).toFixed(2)}s;animation-duration:${(4+i%5).toFixed(1)}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;
+  let tw='';for(let i=0;i<9;i++)tw+=`<b style="left:${12+(i*29)%76}%;top:${10+(i*17)%42}%;animation-delay:-${(i*.7).toFixed(1)}s"></b>`;
+  return `<div class="sg-wrap" style="--w:${w}px"><div class="sg-halo"></div><div class="sg-glass"><div class="sg-sky"></div><div class="sg-tw">${tw}</div><div class="sg-snow">${flakes}</div>
+      <svg class="sg-house" viewBox="0 0 140 124" aria-hidden="true">${houseParts(h,true,'sg'+w,false)}</svg>
+      <div class="sg-ground"></div><div class="sg-line">${runners}</div><div class="sg-shine"></div><div class="sg-rim"></div></div>
+      <svg class="sg-base" viewBox="0 0 220 74" aria-hidden="true"><defs><linearGradient id="sgWood${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2e"/><stop offset=".55" stop-color="#5a321f"/><stop offset="1" stop-color="#3b2014"/></linearGradient><linearGradient id="sgGold${w}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8823f"/><stop offset=".5" stop-color="#f3dc9c"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs>
+        <ellipse cx="110" cy="6" rx="78" ry="7" fill="#2a160d"/><path d="M34 6Q34 12 40 14L180 14Q186 12 186 6z" fill="url(#sgGold${w})"/>
+        <path d="M40 14L22 56Q20 62 28 62H192Q200 62 198 56L180 14z" fill="url(#sgWood${w})"/><path d="M40 14L22 56" stroke="#8d5a3a" stroke-width="1" opacity=".6"/>
+        <rect x="16" y="60" width="188" height="10" rx="5" fill="#2e180f"/><rect x="16" y="60" width="188" height="2.4" rx="1.2" fill="url(#sgGold${w})" opacity=".9"/>
+        <rect x="74" y="27" width="72" height="20" rx="3" fill="url(#sgGold${w})"/><rect x="76.5" y="29.5" width="67" height="15" rx="2" fill="none" stroke="#6b4e1f" stroke-width=".6" opacity=".6"/>
+        <text x="110" y="40.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="9.2" fill="#4a3412">Merry Christmas</text>
+        <g transform="translate(50 30)"><ellipse cx="-5" cy="0" rx="6" ry="2.6" transform="rotate(-25)" fill="#3f5b45"/><ellipse cx="5" cy="0" rx="6" ry="2.6" transform="rotate(25)" fill="#4f6d52"/><circle cx="0" cy="2" r="1.8" fill="#c8303a"/><circle cx="2.6" cy="3" r="1.6" fill="#b0242f"/></g>
+        <g transform="translate(170 30)"><ellipse cx="-5" cy="0" rx="6" ry="2.6" transform="rotate(-25)" fill="#3f5b45"/><ellipse cx="5" cy="0" rx="6" ry="2.6" transform="rotate(25)" fill="#4f6d52"/><circle cx="0" cy="2" r="1.8" fill="#c8303a"/><circle cx="-2.6" cy="3" r="1.6" fill="#b0242f"/></g></svg></div>`;}
 function openSantaGlobe(){const h=H();const seen=new Set(),santas=[];
   (S.wishMine||[]).filter(w=>w.c).forEach(w=>{const hs=S.houses.find(x=>x.id===w.by),nm=w.santa||(hs&&hs.name)||'';const key=nm||w.id;
     const prev=santas.find(x=>x.key===key);if(prev){prev.gifts.push(w.n);return;}santas.push({key,nm,star:hs?theirStar(hs):(hash(key)+3)%30,gifts:[w.n]});});
   const crew=santas.length?santas.map(x=>x.star):S.houses.map(theirStar);const line=[...crew,myStar()],N=line.length,dur=7+N*.9;
-  const runners=line.map((v,i)=>`<span class="sg-run${i===N-1?' me':''}" style="animation-delay:-${(i*dur/(N+2)).toFixed(2)}s"><span class="sg-wob" style="animation-delay:-${(i*.17).toFixed(2)}s">${i===N-1?starBadge(v,40):santaBadge(v,48)}</span>${i===N-1?'<em>나</em>':''}</span>`).join('');
-  let flakes='';for(let i=0;i<26;i++)flakes+=`<i style="left:${(i*37)%100}%;animation-delay:-${(i*.53%6).toFixed(2)}s;animation-duration:${(4+i%5).toFixed(1)}s;width:${2+i%3}px;height:${2+i%3}px"></i>`;
   openModal(`${sheetHead('Merry Christmas','올해 나의 산타')}
-    <div class="sg-wrap"><div class="sg-glass"><div class="sg-sky"></div><div class="sg-snow">${flakes}</div>
-      <svg class="sg-house" viewBox="0 0 140 124" aria-hidden="true">${houseParts(h,true,'sg',false)}</svg>
-      <div class="sg-ground"></div><div class="sg-line">${runners}</div><div class="sg-shine"></div></div>
-      <svg class="sg-base" viewBox="0 0 200 46" aria-hidden="true"><path d="M30 2h140l14 34H16z" fill="#6b3f2a"/><path d="M30 2h140l3 7H27z" fill="#8a5638"/><rect x="10" y="34" width="180" height="10" rx="3" fill="#4a2a1c"/><path d="M70 20h60" stroke="#e7c98a" stroke-width="1.4"/></svg></div>
+    ${globeScene(h,line.map((v,i)=>i===N-1?myBadge(40):santaBadge(v,48)),N-1,300)}
     ${santas.length?`<p class="sg-lead">올해 ${santas.length}명의 산타가 다녀갔어요</p><ul class="sg-list">${santas.map(x=>`<li>${santaBadge(x.star,40)}<div><b>${esc(x.nm||'익명의')} 산타</b><span>🎁 ${x.gifts.map(esc).join(', ')}</span></div></li>`).join('')}</ul>`
       :`<p class="sg-lead">올해 스노우볼 소원엔 산타가 오지 않았지만,<br>마을의 별들이 함께 뛰어놀아요</p>`}
     <button class="link-btn" data-act="globe-list" style="display:block;margin:14px auto 0">위시리스트 보기 →</button>`);}
 function openGlobe(){
   const h=H();
   openModal(`${sheetHead('The Snow Globe','서로의 위시리스트')}
-    <div class="globe-hero shake">${globeSVG('wg',bodyOf(h))}</div>
+    ${globeScene(h,[myBadge(38)],0,220)}
     <ol class="how">
       <li><b>적기</b><span>갖고 싶은 선물을 스노우볼에 적어요</span></li>
       <li><b>주문하기</b><span>링크에서 선물을 주문한 뒤 "제가 산타가 되어줄게요"를 눌러요. 누가 했는지는 비밀</span></li>
@@ -3793,12 +3831,19 @@ function act(a,t,h,e){
     case 'ob-again':S.onboarded=false;OB=0;save();render();window.scrollTo(0,0);break;
     case 'sock-edit':case 'sock-c':case 'sock-p':{const cur=S.sockDraft=(a==='sock-edit'?{...(S.mySock||{c:0,p:'zig'})}:S.sockDraft||{c:0,p:'zig'});
       if(a==='sock-c')cur.c=+t.dataset.v;if(a==='sock-p')cur.p=t.dataset.v;
-      const html=`${sheetHead('Decorate Me','나를 꾸미기')}<p class="caps sock-h" style="margin-top:0">My Stocking · 내 양말</p><p class="hint-text" style="margin:0 0 6px">${H()?esc(H().name)+'의 방에도 이 양말이 걸려요':'내가 들어간 모든 집에 이 양말이 걸려요'}</p>
+      const html=`${sheetHead('My Stocking','양말 꾸미기')}<p class="hint-text" style="margin:0 0 6px">${H()?esc(H().name)+'의 방에도 이 양말이 걸려요':'내가 들어간 모든 집에 이 양말이 걸려요'}</p>
         <div class="sock-prev">${stockingSVG('','prev',true,2,cur)}</div>
         <p class="caps sock-h">Colours</p><div class="sock-cs">${SOCK_PALS.map(([n,b,m,x],i)=>`<button class="sock-c${cur.c===i?' on':''}" data-act="sock-c" data-v="${i}" aria-label="${n}"><i style="background:linear-gradient(135deg,${b} 0 34%,${m} 34% 70%,${x} 70%)"></i><span>${n}</span></button>`).join('')}</div>
         <p class="caps sock-h">Pattern</p><div class="sock-ps">${SOCK_PATS.map(([k,n])=>`<button class="sock-p${cur.p===k?' on':''}" data-act="sock-p" data-v="${k}">${n}</button>`).join('')}</div>
         <button class="primary" data-act="sock-save" style="margin-top:16px">이 양말로 걸기</button>`;
       if(a==='sock-edit')openModal(html);else{const b=$('#modal .sheet')||$('#modal');const y=b.scrollTop;openModal(html);const b2=$('#modal .sheet')||$('#modal');b2.scrollTop=y;}break;}
+    case 'acc-edit':case 'acc-t':{const cur=S.accDraft=(a==='acc-edit'?{...(S.myAcc||{})}:S.accDraft||{});if(a==='acc-t')cur[t.dataset.v]=!cur[t.dataset.v];
+      openModal(`${sheetHead('My Star','별 꾸미기')}<p class="hint-text" style="margin:0 0 4px">마음에 드는 걸 골라 내 별에게 입혀 줘요</p>
+        <div class="acc-prev"><svg viewBox="-2 -6 44 48">${starFig(20,myStar(),true,false,22,cur)}</svg></div>
+        <div class="acc-ts">${STAR_ACC.map(([k,n])=>`<button class="acc-t${cur[k]?' on':''}" data-act="acc-t" data-v="${k}"><svg viewBox="-2 -6 44 48">${starFig(20,myStar(),true,false,22,{[k]:1})}</svg><span>${n}</span></button>`).join('')}</div>
+        <button class="primary" data-act="acc-save" style="margin-top:16px">이대로 입히기</button>`);break;}
+    case 'acc-save':{S.myAcc={...(S.accDraft||{})};save();closeModal();render();
+      if(CLOUD&&ME)sb.from('profiles').update({acc:S.myAcc}).eq('id',ME.id).then(({error})=>{if(error)toast('이 기기에만 저장됐어요');});toast('내 별이 새 옷을 입었어요 ✦');break;}
     case 'sock-save':{S.mySock={...(S.sockDraft||{c:0,p:'zig'})};save();closeModal();const el=$('#stk-me svg');if(el){const h=H();el.outerHTML=stockingSVG('','me',true,0,S.mySock);}
       if(CLOUD&&ME)sb.from('profiles').update({sock:S.mySock}).eq('id',ME.id).then(({error})=>{if(error)toast('양말은 이 기기에만 저장됐어요');});
       toast('새 양말을 걸었어요 🧦');break;}
