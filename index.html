@@ -614,10 +614,14 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .locked .end-star{opacity:1}
 .ending.is-last{align-items:flex-start;padding-top:70px;cursor:default}
 .ending.is-last .end-scene{position:absolute}
-.dev-final{position:relative;margin:30px 0 6px;text-align:center;font-family:var(--font-display);font-style:italic;font-size:19px;line-height:1.25;color:#7a3a3f;white-space:normal}
-.dev-final b{display:block;font-weight:500;font-size:40px;letter-spacing:.01em;background:linear-gradient(120deg,#8a2333 0%,#b5485a 35%,#c9a45c 62%,#8a2333 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-.df-star{position:absolute;left:8%;top:38%;font-style:normal;font-size:16px;color:#c9a45c;animation:dfTw 2.4s ease-in-out infinite alternate}.df-star.r{left:auto;right:8%;top:62%;font-size:12px;animation-delay:-1.2s}
-@keyframes dfTw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.dev-close{margin:34px -6px 8px;text-align:center;white-space:normal}
+.dc-orn{display:block;width:78%;margin:0 auto 14px;opacity:0;animation:dcIn 1.4s ease 5.4s forwards}
+.dc-wish{margin:0;font-family:var(--font-display);font-style:italic;font-size:25px;line-height:1.3;color:#6b2a33;opacity:0;animation:dcIn 1.8s ease 5.9s forwards}
+.dc-wish em{display:block;font-size:38px;font-weight:500;letter-spacing:.01em;background:linear-gradient(115deg,#7e1f2e 0%,#a8394a 38%,#c29a52 58%,#7e1f2e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+.dc-amp{margin:10px 0 2px;font-family:var(--font-display);font-style:italic;font-size:22px;color:#b08a45;opacity:0;animation:dcIn 1.4s ease 7s forwards}
+.dc-see{margin:0;font-family:var(--font-display);font-style:italic;font-size:27px;color:#3d3326;letter-spacing:.01em;opacity:0;animation:dcIn 2s ease 7.6s forwards}
+.dc-ko{margin:16px 0 0;font-family:var(--font-serif-ko);font-size:12.5px;color:#8a7258;letter-spacing:.06em;opacity:0;animation:dcIn 1.6s ease 8.6s forwards}
+@keyframes dcIn{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 .dev-gap{display:block;position:relative;height:1.95em}
 .dev-star{position:absolute;top:50%;margin-top:-.5em;line-height:0;z-index:1;pointer-events:none;opacity:0;transform:rotate(var(--r)) scale(.4);animation:devPop .6s cubic-bezier(.3,1.6,.5,1) forwards,devBob 3.2s ease-in-out infinite alternate}
 .dev-star svg{display:block;filter:drop-shadow(0 2px 3px rgba(60,30,20,.18))}
@@ -3174,8 +3178,9 @@ function renderEnding(){
   const lit=EN<2?houses:EN===2?Math.ceil(houses/2):0;
   let body;
   if(p.last)body=`<div class="end-text end-last"><p class="caps">A Letter from the Developer</p><h2>개발자의 편지</h2>
-     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><p class="dev-final"><span class="df-star">✦</span>Wish you a<br><b>Merry Christmas</b><span class="df-star r">✦</span></p></div><div class="roller r-bot" aria-hidden="true"></div></div>
-     <p class="end-see">See you next December</p>
+     <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><div class="dev-close"><svg class="dc-orn" viewBox="0 0 220 20" aria-hidden="true"><path d="M8 10H92M128 10H212" stroke="#b08a45" stroke-width=".7" stroke-dasharray="1 3" stroke-linecap="round"/><path d="${star4(110,10,7)}" fill="#c9a45c"/><path d="${star4(96,10,2.6)}" fill="#c9a45c" opacity=".6"/><path d="${star4(124,10,2.6)}" fill="#c9a45c" opacity=".6"/></svg>
+  <p class="dc-wish">Wish you a <em>Merry Christmas</em></p><p class="dc-amp">&amp;</p><p class="dc-see">see you next December</p>
+  <p class="dc-ko">메리 크리스마스,<br>그리고 다음 12월에 또 만나요</p></div></div><div class="roller r-bot" aria-hidden="true"></div></div>
      <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">상자를 닫으면 마을은 내년 겨울까지 깊은 잠에 들어요</p></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
   $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
