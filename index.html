@@ -1240,14 +1240,15 @@ function aurCurtain(c,W,Hh,ac,T,set){const pal=[hueShift(ac,-15),ac,hueShift(ac,
     const m=Math.sin(X/140+T*.2+b0*.01)+.35*Math.sin(X/33-T*.4),ac2=m<-.45?pal[0]:m>.45?pal[2]:pal[1],top=m>0?pal[2]:pal[0];const g=o.createLinearGradient(0,y+4,0,y-h);g.addColorStop(0,ac2+'00');g.addColorStop(.06,ac2);g.addColorStop(.35,ac2+'77');g.addColorStop(1,top+'00');
     o.globalAlpha=al*fl;o.fillStyle=g;o.fillRect(X,y-h,5,h+4);}
   c.save();c.globalCompositeOperation='lighter';c.filter='blur(10px)';c.globalAlpha=.72;c.drawImage(oc,0,0);c.filter='blur(3.5px)';c.globalAlpha=.42;c.drawImage(oc,0,0);c.restore();}
-const winAurC={};
-function winAurURL(key,col,T,flip){let c=winAurC[key];if(!c){c=document.createElement('canvas');c.width=116;c.height=400;winAurC[key]=c;}
-  const x=c.getContext('2d');x.clearRect(0,0,116,400);x.save();if(flip){x.translate(116,0);x.scale(-1,1);}
-  aurCurtain(x,116,400,col,T,[[248,150,12,175,.48],[168,150,8,100,.22]]);x.restore();return c.toDataURL();}
-function auroraSVG(clip,x0,x1,col){const fl=clip==='winR'?1:0;
-  return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-k="${clip}" data-c="${col}" data-f="${fl}" x="${Math.min(x0,x1)}" y="44" width="58" height="200" preserveAspectRatio="none" href="${winAurURL(clip,col,fl*7,fl)}"/></g>`;}
-setInterval(()=>{if(reduce||document.hidden)return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;const T=performance.now()/1000*.35;
-  els.forEach(e=>e.setAttribute('href',winAurURL(e.dataset.k,e.dataset.c,T+(+e.dataset.f)*7,e.dataset.f==='1')));},180);
+/* one aurora across the whole room: both windows show their own slice of the same sky */
+let winAurCv=null;
+function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas');winAurCv.width=696;winAurCv.height=400;}
+  const x=winAurCv.getContext('2d');x.clearRect(0,0,696,400);
+  aurCurtain(x,696,400,col,T,[[255,70,18,185,.5],[178,70,12,110,.22]]);return winAurCv.toDataURL();}
+function auroraSVG(clip,x0,x1,col){
+  return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-c="${col}" x="6" y="44" width="348" height="200" preserveAspectRatio="none" href="${winAurURL(col,0)}"/></g>`;}
+setInterval(()=>{if(reduce||document.hidden)return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;
+  const u=winAurURL(els[0].dataset.c,performance.now()/1000*.35);els.forEach(e=>e.setAttribute('href',u));},180);
 const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
 function mixHex(a,b,t){const p=x=>parseInt(x.slice(1),16),A=p(a),B=p(b),ch=(n,k)=>(n>>k)&255,m=k=>Math.round(ch(A,k)+(ch(B,k)-ch(A,k))*t);return '#'+[16,8,0].map(k=>m(k).toString(16).padStart(2,'0')).join('');}
