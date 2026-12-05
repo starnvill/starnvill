@@ -3361,7 +3361,7 @@ function enterHouse(id){
   document.querySelectorAll('.plot').forEach(b=>b.style.pointerEvents='none');
   /* footprints go on their own small layer, so the big village picture is not redrawn for every step */
   const NS='http://www.w3.org/2000/svg',sv=scene.querySelector('svg'),layer=document.createElementNS(NS,'svg');
-  layer.setAttribute('viewBox',sv.getAttribute('viewBox'));layer.setAttribute('class','print-layer');layer.setAttribute('aria-hidden','true');scene.appendChild(layer);
+  layer.setAttribute('viewBox',sv.getAttribute('viewBox'));layer.setAttribute('class','print-layer');layer.setAttribute('aria-hidden','true');sv.after(layer);
   const L=route.getTotalLength(),step=8.5,n=Math.floor(L/step),total=i>=3?900:i===2?1050:1200,pts=[];
   for(let k=0;k<=n;k++){const d=Math.min(L,k*step),p=route.getPointAtLength(d),q=route.getPointAtLength(Math.min(L,d+1));
     const ang=Math.atan2(q.y-p.y,q.x-p.x),side=k%2?1:-1,sc=.55+Math.max(0,p.y-250)/290*.75,x=p.x-Math.sin(ang)*2.1*sc*side,y=p.y+Math.cos(ang)*2.1*sc*side;
@@ -3832,7 +3832,7 @@ function shootingStar(){
 /* ---------- sky + snow ---------- */
 const cv=$('#sky-bg');const cx=cv.getContext('2d');const fg=$('#snow-fg');const fx=fg.getContext('2d');let W=0,Ht=0,stars=[],flakes=[],skyActive=true;
 function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;Ht=window.innerHeight;
-  for(const [c,x] of [[cv,cx],[fg,fx]]){c.width=W*dpr;c.height=Ht*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  for(const [c,x,k] of [[cv,cx,dpr],[fg,fx,1]]){c.width=W*k;c.height=Ht*k;x.setTransform(k,0,0,k,0,0);}
   stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:Math.random()*.9+.2,p:Math.random()*6}));
   flakes=Array.from({length:Math.min(90,Math.round(W/5))},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.5+.5,v:Math.random()*.75+.4,w:Math.random()*6}));drawSky(0);drawSnow(0);}
 /* on a bright sky (light colours, sunset) the writing on the night-sky page turns navy */
@@ -3867,7 +3867,7 @@ function snowBlocks(){blocks=[];
 function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}const dt=lastT?Math.min(4,Math.max(.25,(t-lastT)/16.667)):1;lastT=t;if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
   for(const f of flakes){f.y+=f.v*dt;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
-  if(t-skyDrawT>110){skyDrawT=t;drawSky(t);}if(S.screen!=='house')drawSnow(t);}requestAnimationFrame(loop);}
+  if(t-skyDrawT>(S.screen==='village'?220:110)){skyDrawT=t;drawSky(t);}if(S.screen!=='house')drawSnow(t);}requestAnimationFrame(loop);}
 
 /* ---------- events ---------- */
 function fillDemo(){$('#demoDay').innerHTML=[0,...Array.from({length:25},(_,i)=>i+1)].map(d=>`<option value="${d}"${d===S.day?' selected':''}>${dayLabel(d)}${SPECIAL.has(d)?' ✦':''}</option>`).join('');}
