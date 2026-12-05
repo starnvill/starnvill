@@ -1413,7 +1413,7 @@ function aurCurtain(c,W,Hh,ac,T,set,hole,op){op=op||{};const pal=[hueShift(ac,-1
   const mk=(k,dv)=>{const o=(aurCurtain[k]||(aurCurtain[k]=document.createElement('canvas')));const w=Math.max(8,Math.round(W/dv)),h=Math.max(8,Math.round(Hh/dv));if(o.width!==w||o.height!==h){o.width=w;o.height=h;}return o;};
   const lo=mk('lo',op.mi?10:7),mi=mk('mi',op.mi||2.6),fc=op.fl!=null?op.fl:.28;
   for(const oc of [lo,mi]){const o=oc.getContext('2d'),sx=oc.width/W;o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,oc.width,oc.height);o.setTransform(sx,0,0,oc.height/Hh,0,0);o.globalCompositeOperation='lighter';
-    const stp=Math.max(2,1.5/sx),rw=Math.max(5,stp*2.4);
+    const stp=2,rw=5;
     for(const [b0,tilt,amp,hh,al] of set)for(let X=-6;X<=W+6;X+=stp){const y=b0-(X/W)*tilt+Math.sin(X/80+T*.35)*amp+Math.sin(X/26+T*.8)*4,
         h=hh*(op.mi?.72+.28*(.5+.5*Math.sin(X/97+T*.12))*(.5+.5*Math.sin(X/211-T*.08)):.5+.5*Math.abs(Math.sin(X/37+T*.25)*Math.sin(X/97-T*.15))),fl=op.mi?1-fc+fc*Math.sin(X/9+T*.5)*Math.sin(X/23-T*.3):1-fc+fc*Math.sin(X/5.3+T*1.3)*Math.sin(X/11.7-T*.7);
       const m=Math.sin(X/140+T*.2+b0*.01)+.35*Math.sin(X/33-T*.4),ac2=m<-.45?pal[0]:m>.45?pal[2]:pal[1],top=m>0?pal[2]:pal[0];
@@ -1425,8 +1425,8 @@ function aurCurtain(c,W,Hh,ac,T,set,hole,op){op=op||{};const pal=[hueShift(ac,-1
   const dm=op.dim||1;if(op.mi){c.globalCompositeOperation='source-over';c.globalAlpha=.85*dm;c.drawImage(lo,-W*.02,-Hh*.02,W*1.04,Hh*1.04);c.globalAlpha=op.miA*dm;c.drawImage(mi,0,0,W,Hh);}else{c.globalAlpha=.72;c.drawImage(lo,0,0,W,Hh);c.globalAlpha=.42;c.drawImage(mi,0,0,W,Hh);}c.restore();}
 /* one aurora across the whole room: both windows show their own slice of the same sky */
 let winAurCv=null;
-function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas');winAurCv.width=348;winAurCv.height=200;}
-  const x=winAurCv.getContext('2d');x.clearRect(0,0,348,200);x.setTransform(.5,0,0,.5,0,0);
+function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas');winAurCv.width=696;winAurCv.height=400;}
+  const x=winAurCv.getContext('2d');x.clearRect(0,0,696,400);
   aurCurtain(x,696,400,col,T,[[255,70,18,185,.6],[178,70,12,110,.26]],null,{mi:7,miA:.34,fl:.08,dim:.85});return winAurCv.toDataURL();}
 function auroraSVG(clip,x0,x1,col){
   return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-c="${col}" x="6" y="44" width="348" height="200" preserveAspectRatio="none" href="${winAurURL(col,0)}"/></g>`;}
