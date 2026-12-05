@@ -697,6 +697,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .tc-st{font-size:12px;color:var(--muted)}
 .tc-go{color:var(--champagne);font-family:var(--font-display);font-size:18px}
 .tele-q{font-family:var(--font-scene);font-size:17px;line-height:1.7;text-align:center;margin:6px 0 18px;word-break:keep-all}
+.sky-picks{grid-template-columns:1fr 1fr 1fr 1fr}.sky-picks .fort-pick{flex-direction:column;font-size:12.5px;padding:9px 2px}.sky-picks .fort-pick::before{width:22px;height:22px}
+.sky-chosen{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px;align-items:center}.sky-chosen span{display:flex;align-items:center;gap:8px;font-size:14.5px}.sky-chosen i{width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.15)}.sky-chosen .wait{color:#8a7a6a;font-size:13px}
 .fort-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}.fort-picks.cards{grid-template-columns:1fr 1fr 1fr}
 .fort-pick{border:1px solid rgba(140,47,58,.35);background:rgba(255,255,255,.4);border-radius:6px;padding:11px 6px;font:inherit;font-size:14.5px;color:#2b2119;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .fort-pick[style]::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--fc);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
@@ -1204,7 +1206,21 @@ function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h
   const plan={};for(let d=COCOA_SWITCH;d<=24;d++){const tot=COCOA_W.reduce((t,[k,w])=>t+((lists[k]||[]).length?w:0),0);let x=R()*tot,k='q';
     for(const [kk,w] of COCOA_W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
   Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
-function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}const i=d<COCOA_SWITCH?cocoaOrder(h)[d-1]:cocoaPlan(h)[d];const n=cocoaPool(h)[i!=null?i:cocoaOrder(h)[d-1]];return {kind:n[0],text:n[1],extra:n[2]||null};}
+const SKY_COLORS=[['하늘색','#8ec5e8'],['분홍','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
+const COLOR_NOTE='좋아하는 색이 뭐예요? 각자 하나씩 골라요. 내일 이 집의 하늘이 두 사람의 색으로 물들어요.';
+function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=24;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}}return p._cs;}
+function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}
+  if(d>=COCOA_SWITCH&&d===colorSkyDay(h))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
+  const i=d<COCOA_SWITCH?cocoaOrder(h)[d-1]:cocoaPlan(h)[d];const n=cocoaPool(h)[i!=null?i:cocoaOrder(h)[d-1]];return {kind:n[0]==='m'?'q':n[0],text:n[1],extra:n[2]||null};}
+const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
+function colorSkyStops(h,deep){const c=skyCols(h,S.day-1);if(!c.length)c.push('#8ec5e8');const a=c[0],b=c[1]||shade(c[0],.25);return deep?[[0,shade(a,-.72)],[.55,shade(a,-.42)],[1,shade(b,-.22)]]:[[0,shade(a,-.55)],[.5,a],[1,b]];}
+async function colorPick(d,i){const h=H(),c=SKY_COLORS[i];if(!c)return;const q=qaOf(h);if(q.mine[d]!=null)return;q.mine[d]=c[0];
+  if(CLOUD){const {error}=await sb.from('daily_answer').insert({house_id:h.id,day:d,answer:c[0]});if(error&&!/duplicate/i.test(error.message)){delete q.mine[d];toast(errKo(error));return;}pingHouse();try{const r=await sb.rpc('answer_state');if(!r.error)(r.data||[]).forEach(x=>{if(x.house_id===h.id&&x.day===d&&x.author!==ME.id)q.theirs[d]=x.answer;});}catch(e){}}
+  else if(q.theirs[d]==null&&hash(h.id+d)%2)q.theirs[d]=SKY_COLORS[hash(h.id+':cp:'+d)%SKY_COLORS.length][0];
+  save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
+function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=k=>(SKY_COLORS.find(c=>c[0]===k)||['','#ccc'])[1];
+  if(mine==null)return `<div class="fort-picks sky-picks">${SKY_COLORS.map((c,i)=>`<button class="fort-pick" data-act="color-pick" data-d="${d}" data-i="${i}" style="--fc:${c[1]}">${c[0]}</button>`).join('')}</div>`;
+  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(mine)}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(them)}</span>`:`<span class="wait">${ga(h.name)} 고르면 함께 섞여요</span>`}</div><p class="cs-sub">✦ 내일, 이 색으로 물든 하늘을 볼 수 있어요</p>`;}
 /* answers to "today's question": each person writes one; the other's shows once you have answered too */
 function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
 const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
@@ -1279,7 +1295,7 @@ function mugSVG(h){
   </g>`;
 }
 /* lucky things that happen the day after a lucky note */
-function fxWindowFill(fx){return fx==='sunset'?'url(#fxSunset)':fx==='pink'?'url(#fxPink)':'url(#nightw)';}
+function fxWindowFill(fx){return fx==='colorsky'?'url(#fxColor)':fx==='sunset'?'url(#fxSunset)':fx==='pink'?'url(#fxPink)':'url(#nightw)';}
 const FX_DEFS=`<linearGradient id="fxSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2350"/><stop offset=".55" stop-color="#b5536a"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
    <linearGradient id="fxPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f33"/><stop offset=".55" stop-color="#3a2468"/><stop offset="1" stop-color="#7a3f86"/></linearGradient>`;
 function fxSVG(fx){
@@ -1291,7 +1307,7 @@ function fxSVG(fx){
   if(fx==='warm')return `<ellipse cx="180" cy="250" rx="95" ry="55" fill="#f0a650" opacity=".1"/><ellipse cx="180" cy="255" rx="55" ry="30" fill="#ffb75e" opacity=".12"/>`;
   return '';
 }
-function fxNote(fx){return {meteor:'어젯밤 행운 쪽지대로, 창밖에 별똥별이 지나가요',sunset:'행운 쪽지대로, 오늘 창밖은 노을빛이에요',santa:'쉿, 창밖을 봐요. 산타가 지나가고 있어요',pink:'오늘 밤하늘은 분홍과 보라예요',lights:'누군가 이 집에 작은 불빛들을 걸어 두었어요',snow:'함박눈이 내리는 날이에요',cat:'소파에 작은 손님이 잠들어 있어요',warm:'오늘은 벽난로가 유난히 따뜻해요'}[fx]||'';}
+function fxNote(fx){return {colorsky:'오늘 하늘은 두 사람이 고른 색으로 물들었어요',meteor:'어젯밤 행운 쪽지대로, 창밖에 별똥별이 지나가요',sunset:'행운 쪽지대로, 오늘 창밖은 노을빛이에요',santa:'쉿, 창밖을 봐요. 산타가 지나가고 있어요',pink:'오늘 밤하늘은 분홍과 보라예요',lights:'누군가 이 집에 작은 불빛들을 걸어 두었어요',snow:'함박눈이 내리는 날이에요',cat:'소파에 작은 손님이 잠들어 있어요',warm:'오늘은 벽난로가 유난히 따뜻해요'}[fx]||'';}
 
 /* ---------- the cocoa scene (zooms in from the mug) ---------- */
 let CS=null;
@@ -1355,14 +1371,14 @@ function noteCard(h,d){
   if(n.kind==='t'){const mine=teleOf(h).mine[d];
     body+=`<div class="tele-picks" role="group" aria-label="답 고르기">${n.choices.map((x,i)=>`<button class="tele-pick${mine===i?' on':''}" data-act="tele-pick" data-i="${i}"${mine!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>
       <p class="cs-sub">${mine==null?`${wa(h.name)} 같은 코코아볼을 받았어요. 서로의 답은 안 보이고, 한 번 고르면 바꿀 수 없어요.`:'별에 맡겼어요. 내일 아침, 집 문을 열면 통했는지 알려 드려요.'}</p>`;}
-  if(n.kind==='l')body+=`<p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;
+  if(n.kind==='l')body+=n.extra==='colorsky'?colorPickHTML(h,d):`<p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;
   if(QA_KINDS.includes(n.kind)){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d];
     body+=mine==null?`<div class="qa-box"><textarea id="qaInput" maxlength="120" rows="3" placeholder="${n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요'}"></textarea><button class="btn gold" id="qaSend" data-act="qa-send">답하기</button></div><p class="cs-sub">${ga(h.name)} 쓴 답은 내가 답하면 보여요.</p>`
       :`<div class="qa-ans"><p><small>나</small>${esc(mine)}</p><p><small>${esc(h.name)}</small>${them!=null?esc(them):`<em>아직 답하지 않았어요</em>`}</p></div>`;}
   const together=o.them&&o.me?`<p class="cs-together">${esc(h.name)}도 오늘 이 쪽지를 열었어요 ✦</p>`:'';
   const [ok,og]=ornKind(h,d);
   return `<div class="cs-paper"><div class="cs-orn" aria-label="트리에 걸릴 오너먼트"><svg viewBox="-6 -11 12 17" aria-hidden="true">${ORN_DEFS}<path d="M0 -11V-5" stroke="#c8b07a" stroke-width=".45"/>${ok==='star'||ok==='bow'?'<path d="M0 -5V-3" stroke="#c8b07a" stroke-width=".45"/>':''}${ornSVG(0,0,ok,og)}</svg></div><p class="caps">${COCOA_KIND[n.kind]} · ${COCOA_KO[n.kind]}</p>${body}${together}
-    ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)&&((n.kind!=='q'&&n.kind!=='f')||qaOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
+    ${o.me&&(n.kind!=='t'||teleOf(h).mine[d]!=null)&&((n.kind!=='q'&&n.kind!=='f'&&n.extra!=='colorsky')||qaOf(h).mine[d]!=null)?`<button class="ghost" data-act="cocoa-close">트리 보러 가기</button>`:''}</div>`;
 }
 async function cocoaMark(h,d){
   const c=cocoaOf(h);if(c.mine[d])return true;
@@ -1382,6 +1398,7 @@ function openTreeNotes(){
   const h=H(),c=cocoaOf(h);const days=[];for(let k=1;k<=Math.min(24,S.day);k++)if(c.mine[k])days.push(k);
   openModal(`${sheetHead('The Tree','트리에 걸린 쪽지')}<p class="hint-text" style="margin-top:-4px">코코아볼에서 나온 쪽지가 오너먼트가 되어 걸려요.<br>둘 다 연 날에는 쪽지에 ✦ 표시가 붙어요.</p>
     ${days.length?`<div class="tree-notes">${days.reverse().map(k=>{const n=cocoaNote(h,k),o=cocoaOpened(h,k),tp=n.kind==='t'?teleOf(h):null,qa=QA_KINDS.includes(n.kind)?qaOf(h):null,extra=qa&&qa.mine[k]==null?`<div class="qa-box tn-qa"><textarea id="qaIn${k}" maxlength="120" rows="2" placeholder="${n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요'}"></textarea><button class="btn gold" id="qaBt${k}" data-act="qa-send" data-d="${k}">${n.kind==='m'?'남기기':'답하기'}</button></div>`:qa&&qa.mine[k]!=null?`<p class="tn-x">나: ${esc(qa.mine[k])}${qa.theirs[k]!=null?` · ${esc(h.name)}: ${esc(qa.theirs[k])}`:''}</p>`:tp&&tp.mine[k]!=null?`<p class="tn-x">나: ${esc(n.choices[tp.mine[k]])}${tp.theirs[k]!=null&&tp.theirs[k]>=0&&k<S.day?` · ${esc(h.name)}: ${esc(n.choices[tp.theirs[k]])}${tp.theirs[k]===tp.mine[k]?' ✦':''}`:''}</p>`:'';
+      if(n.extra==='colorsky')return `<div class="tn tn-f"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}</p><p>${esc(n.text)}</p>${colorPickHTML(h,k)}</div>`;
       if(n.kind==='f')return `<div class="tn tn-f"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p>${fortHTML(h,k)}</div>`;
       return `<div class="tn"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p><p>${esc(n.text)}</p>${extra}</div>`;}).join('')}</div>`
       :`<p class="empty">아직 걸린 오너먼트가 없어요. 머그잔의 코코아볼을 열어 보세요.</p>`}`);
@@ -1572,7 +1589,7 @@ setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room
   const pool=STAR_MOVES[g.classList.contains('both')?'both':'alone'].filter(x=>x!==starLast);const m=pool[Math.floor(Math.random()*pool.length)];starLast=m;
   [...g.classList].filter(c=>c.startsWith('m-')).forEach(c=>g.classList.remove(c));void g.getBoundingClientRect();g.classList.add('m-'+m);},5600);
 /* on a lucky day the stars get up and go to see it: windows for skies, the fireplace for warmth, the lights above */
-const FX_WATCH={sunset:['L','wow'],pink:['L','wow'],meteor:['L','wow'],snow:['L','wow'],santa:['R','wow'],lights:['U','wow'],warm:['F','cozy'],cat:['C','cozy']};
+const FX_WATCH={colorsky:['L','wow'],sunset:['L','wow'],pink:['L','wow'],meteor:['L','wow'],snow:['L','wow'],santa:['R','wow'],lights:['U','wow'],warm:['F','cozy'],cat:['C','cozy']};
 function sofaSVG(h){
   const them=hereThem(h),fx=cocoaFx(h,S.day),w=fx&&FX_WATCH[fx];
   if(w&&w[0]!=='C'){const P={L:[[30,224],[56,240],-1.1,-.3],R:[[330,224],[304,240],1.1,-.3],U:[[96,168],[124,186],.5,-1.3],F:[[150,262],[210,262],0,0]}[w[0]];
@@ -2201,7 +2218,7 @@ function roomSVG(h){
    <radialGradient id="hearth" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#f0a650" stop-opacity=".6"/><stop offset="1" stop-color="#f0a650" stop-opacity="0"/></radialGradient>
    <radialGradient id="warm" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#f0a650" stop-opacity=".2"/><stop offset=".6" stop-color="#f0a650" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
    <clipPath id="winL"><path d="M6 44L64 66V214L6 244Z"/></clipPath><clipPath id="winR"><path d="M354 44L296 66V214L354 244Z"/></clipPath>
-   ${FX_DEFS}
+   ${FX_DEFS}${fx==='colorsky'?`<linearGradient id="fxColor" x1="0" y1="0" x2="0" y2="1">${colorSkyStops(h).map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`:''}
    <clipPath id="floorClip"><path d="M70 240H290L360 330V380H0V330Z"/></clipPath>
   </defs>
   <path d="M0 0H360L290 40H70Z" fill="var(--wall-deep)"/>
@@ -3384,6 +3401,7 @@ function drawSky(t){
   let f=null;try{f=S.screen==='sky'&&S.day<25&&H()?cocoaFx(H(),S.day):null;}catch(e){}
   const g=cx.createLinearGradient(0,0,0,Ht);
   if(f==='sunset'){g.addColorStop(0,'#141a40');g.addColorStop(.45,'#4a3466');g.addColorStop(.75,'#b8625e');g.addColorStop(1,'#f0a868');}
+  else if(f==='colorsky'){colorSkyStops(H(),true).forEach(([o,c])=>g.addColorStop(o,c));}
   else if(f==='pink'){g.addColorStop(0,'#140f33');g.addColorStop(.55,'#3a2468');g.addColorStop(1,'#7a3f86');}
   else{g.addColorStop(0,'#05091a');g.addColorStop(.65,'#0c1530');g.addColorStop(1,'#16224a');}cx.fillStyle=g;cx.fillRect(0,0,W,Ht);
   for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}
@@ -3490,6 +3508,7 @@ function act(a,t,h,e){
     case 'tree':if(S.day===0){toast('트리는 12월 1일부터 쪽지로 하나씩 채워져요');break;}openTreeNotes();break;
     case 'tele':openTele();break;
     case 'tele-pick':telePick(Number(t.dataset.i));break;
+    case 'color-pick':colorPick(Number(t.dataset.d),Number(t.dataset.i));break;
     case 'fort-pick':fortPick(Number(t.dataset.d),Number(t.dataset.i));break;
     case 'qa-send':qaSend(Number(t.dataset.d)||0);break;
     case 'paper':case 'floor':case 'sofa':decoOf(h)[a]=t.dataset.v;save();renderHouseKeepModal();break;
