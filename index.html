@@ -121,6 +121,10 @@ h2,h3{font-family:var(--font-serif-ko)}
 .sg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .sg-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(200,176,122,.3);border-radius:12px;background:rgba(200,176,122,.06)}
 .sg-list b{display:block;font-weight:500;color:var(--champagne)}.sg-list span{font-size:13px;color:var(--muted)}
+.pill-done.mine{color:#f6ecd6;border-color:#c8303a;background:rgba(200,48,58,.25)}.link-btn.unclaim{font-size:12px;color:#e7a0a6;text-decoration:underline;margin-left:4px}
+.v-santa{text-align:center;margin:14px auto 0;padding:16px 14px 18px;max-width:320px;border:1px solid rgba(200,48,58,.35);border-radius:14px;background:linear-gradient(160deg,rgba(200,48,58,.12),rgba(200,176,122,.05))}
+.v-santa .caps{font-size:9.5px;margin:0 0 6px}.v-santa p{margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--cream,#efe8da)}
+.santa-btn{font:inherit;font-size:13.5px;color:#fff;background:#a8242f;border:0;border-radius:24px;padding:10px 18px;box-shadow:0 4px 14px rgba(168,36,47,.35)}
 .v-share{text-align:center;margin:26px auto 0;padding:16px 14px 18px;max-width:320px;border:1px solid rgba(200,176,122,.3);border-radius:14px;background:rgba(200,176,122,.06)}
 .v-share p{margin:0 0 10px;font-family:var(--font-serif-ko);font-size:14px;color:var(--cream,#efe8da)}
 .share-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:#1a1410;background:var(--champagne);border:0;border-radius:24px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 14px rgba(200,176,122,.3)}
@@ -1412,7 +1416,7 @@ function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas'
   aurCurtain(x,696,400,col,T,[[255,70,18,185,.6],[178,70,12,110,.26]],null,{mi:7,miA:.34,fl:.08,dim:.85});return winAurCv.toDataURL();}
 function auroraSVG(clip,x0,x1,col){
   return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-c="${col}" x="6" y="44" width="348" height="200" preserveAspectRatio="none" href="${winAurURL(col,0)}"/></g>`;}
-setInterval(()=>{if(reduce||document.hidden)return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;
+setInterval(()=>{if(reduce||document.hidden||document.body.classList.contains('arc-open')||document.body.classList.contains('booking'))return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;
   const u=winAurURL(els[0].dataset.c,performance.now()/1000*.35);els.forEach(e=>e.setAttribute('href',u));},180);
 const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
@@ -1680,6 +1684,7 @@ const PAPER={damask:'다마스크',stripe:'스트라이프',star:'작은 별',pl
 const FLOOR={plank:'나무 마루',check:'체커 타일',carpet:'카펫'};
 const SOFA={auto:['기본'],bordeaux:['보르도','#4c1a22','#5b2029'],forest:['포레스트','#2f3a2b','#3b4935'],navy:['네이비','#1b2444','#263159'],camel:['카멜','#755233','#86603e'],cream:['크림','#a39a85','#b8ae98']};
 /* things you can see but not touch yet — set to false to open them */
+const DONATE_URL='';  // e.g. a Toss or KakaoPay 송금 link — the Santa card stays hidden until this is set
 let MEM_LOCKED=true,GLOBE_LOCKED=true;  // unlocked in the account version for harang14@gmail.com's walk-through (DEMO_OK)
 function decoOf(h){if(!h.deco||typeof h.deco!=='object')h.deco={};return h.deco;}
 function sofaStyle(h){const s=SOFA[decoOf(h).sofa];return s&&s[1]?`--chair:${s[1]};--chair-2:${s[2]}`:'';}
@@ -1810,6 +1815,10 @@ let starLast='';
 setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room .sofa-people');if(!g||g.classList.contains('fx-watch'))return;
   const pool=STAR_MOVES[g.classList.contains('both')?'both':'alone'].filter(x=>x!==starLast);const m=pool[Math.floor(Math.random()*pool.length)];starLast=m;
   [...g.classList].filter(c=>c.startsWith('m-')).forEach(c=>g.classList.remove(c));void g.getBoundingClientRect();g.classList.add('m-'+m);},5600);
+/* the Today's cocoa ball / games cues go away as soon as they're done */
+setInterval(()=>{if(S.screen!=='house')return;const h=H();if(!h)return;const d=S.day;
+  if(!(d>=1&&d<=24)||cocoaOpened(h,d).me)document.querySelectorAll('.mug-chip:not(.game-chip),.cocoa-call').forEach(e=>e.remove());
+  try{if(gamesToday().some(id=>gStat(h,id).plays>0)){const g=$('.game-chip');if(g)g.remove();}}catch(e){}},700);
 /* now and then my star says something: wish on the snow globe, play a game, open the cocoa ball */
 setInterval(()=>{if(document.hidden||S.screen!=='house'||$('.star-say')||!$('#modal').hidden)return;const room=$('.room'),h=H();if(!room||!h||Math.random()>.45)return;
   const d=S.day,lines=[];
@@ -2011,6 +2020,9 @@ async function cloudAct(a,t,h,e){
     case 'claim':{const w=h.wishTheirs[Number(t.dataset.i)];if(!w||w.c)return true;t.disabled=true;
       const {error}=await sb.from('wish_claims').insert({wish_id:w.id});if(error){toast(errKo(error));await cloudPull();renderWish();return true;}
       w.c=true;w.mineClaim=true;w.by=h.id;save();renderWish();toast(`산타가 선물을 가지고 출발했어요. ${h.name}에겐 비밀이에요`);return true;}
+    case 'unclaim':{const w=h.wishTheirs[Number(t.dataset.i)];if(!w||!w.mineClaim)return true;t.disabled=true;
+      const {error}=await sb.from('wish_claims').delete().eq('wish_id',w.id).eq('santa',ME.id);if(error){t.disabled=false;toast(errKo(error));return true;}
+      w.c=false;w.mineClaim=false;w.by=null;save();renderWish();toast('산타를 취소했어요. 다른 산타가 맡을 수 있어요');return true;}
     case 'wdel':{const w=S.wishMine[Number(t.dataset.i)];if(!w)return true;const {error}=await sb.from('wishes').delete().eq('id',w.id);if(error){toast(errKo(error));return true;}
       S.wishMine.splice(Number(t.dataset.i),1);save();renderWish();return true;}
     case 'wadd':{const n=$('#wName').value.trim(),l=$('#wLink').value.trim();
@@ -2702,6 +2714,7 @@ function renderVillage(){
     <div class="scene">${sceneSVG()}${sceneFx(d)}${pills}${post}</div>
     <section class="residents" aria-label="마을 주민"><div class="sect-head"><p class="caps">Residents</p><h3>내 마을의 집들</h3><p>집 한 채에 한 사람, 최대 다섯 채</p></div>${rows}</section>
     <div class="v-share"><p>다른 친구한테도 별과 마을을 알려주세요!</p><button class="share-btn" data-act="share-app"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M6 1V9M3 4L6 1L9 4M2.5 6.5H1.5V13H10.5V6.5H9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>별과 마을 공유하기</button></div>
+    ${DONATE_URL?`<div class="v-santa"><p class="caps">Be the Developer's Santa</p><p>별과 마을은 혼자 만드는 작은 마을이에요.<br>마음에 들었다면, 개발자의 산타가 되어 주세요</p><button class="santa-btn" data-act="donate">🎁 개발자의 산타 되어 주기</button></div>`:''}
     ${isStandalone()?'':`<p class="v-a2hs"><button class="a2hs-btn" data-act="a2hs-btn">${installEvt?'＋ 앱으로 설치하기':'＋ 홈 화면에 추가하기'}</button></p>`}
     ${CLOUD?`<p class="v-foot"><button class="link-btn" data-act="account">${esc(S.myName||'나')} · 계정</button></p>`:`<p class="v-foot">지금은 예시로 채운 프로토타입이에요.<br>실제로 친구와 연결되는 건 다음 단계에서 만들어요.</p>`}`;
   santaNote();
@@ -3754,14 +3767,15 @@ function renderWish(){
   if(wtab==='theirs'){
     // the "I'll be Santa" step only appears after the link was opened and the person says they've ordered
     const step=(w,i)=>{
+      if(w.c&&w.mineClaim)return `<span class="pill-done mine">내가 산타예요 🎅</span>`;
       if(w.c)return `<span class="pill-done">산타 예약됨</span>`;
       if(w.l&&!w.v)return `<a class="btn buy" data-act="wlink" data-i="${i}" href="${esc(w.l)}" target="_blank" rel="noopener">선물 보러 가기 ↗</a>`;
       return `<span class="ask"><span>${w.l?'선물을 주문했나요?':'선물을 준비했나요?'}</span><button class="btn gold" data-act="claim" data-i="${i}">네! 제가 산타가 되어줄게요!</button></span>`;
     };
     b.innerHTML=`<p class="tab-intro">${esc(h.name)} 몰래 선물하고 싶다면, 링크에서 먼저 주문한 뒤 "제가 산타가 되어줄게요"를 눌러요.</p>`
       +(h.wishTheirs.length?h.wishTheirs.map((w,i)=>`<div class="wish"><span class="wn">${esc(w.n)}</span>${step(w,i)}
-      ${w.l&&w.v&&!w.c?`<a href="${esc(w.l)}" target="_blank" rel="noopener">링크 다시 열기</a>`:''}
-      ${w.c?`<span class="note">이미 누군가 이 선물을 준비했어요. ${esc(h.name)}에겐 누가 골랐는지 비밀이에요.</span>`:''}</div>`).join(''):`<p class="empty">${ga(h.name)} 아직 아무것도 적지 않았어요.</p>`);
+      ${w.l&&(w.v&&!w.c||w.mineClaim)?`<a href="${esc(w.l)}" target="_blank" rel="noopener">${w.mineClaim?'선물 링크 보기 ↗':'링크 다시 열기'}</a>`:''}
+      ${w.mineClaim?`<span class="note">내가 이 선물의 산타예요. ${esc(h.name)}에겐 25일까지 비밀이에요. <button class="link-btn unclaim" data-act="unclaim" data-i="${i}">산타 취소하기</button></span>`:w.c?`<span class="note">이미 누군가 이 선물을 준비했어요. ${esc(h.name)}에겐 누가 골랐는지 비밀이에요.</span>`:''}</div>`).join(''):`<p class="empty">${ga(h.name)} 아직 아무것도 적지 않았어요.</p>`);
   }else{
     // my own wishes never say whether a Santa has signed up — that stays a surprise until Christmas morning
     const xmas=S.day===25;
@@ -3834,7 +3848,7 @@ function snowBlocks(){blocks=[];
   document.querySelectorAll('.scene [id^="hs-"], .plot .pill:not(.lot-pill), .sky-house').forEach(el=>{
     if(el.id&&el.id.startsWith('hs-')&&!S.houses[Number(el.id.slice(3))])return;
     const r=el.getBoundingClientRect();if(r.bottom<0||r.top>Ht)return;blocks.push([r.left+2,r.top+3,r.right-2,r.bottom]);});}
-function loop(t){if(skyActive){if(t-blockT>400){blockT=t;snowBlocks();}
+function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}if(skyActive){if(t-blockT>400){blockT=t;snowBlocks();}
   for(const f of flakes){f.y+=f.v;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
   if(t-skyDrawT>80){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
@@ -3920,6 +3934,7 @@ function act(a,t,h,e){
     case 'feedback-send':{const t=$('#fbIn'),body=(t&&t.value||'').trim();if(!body){toast('한 줄이라도 적어 주세요');break;}
       if(!CLOUD){closeModal();toast('잘 받았어요. 소중히 읽을게요 ✦');break;}
       t.disabled=true;sb.from('feedback').insert({body,name:S.myName||null,page:S.screen}).then(({error})=>{if(error){t.disabled=false;toast('잠시 후 다시 넣어 주세요');return;}closeModal();toast('잘 받았어요. 소중히 읽을게요 ✦');});break;}
+    case 'donate':openModal(`${sheetHead("Be the Developer's Santa",'개발자의 산타 되어 주기')}<p class="hint-text" style="margin:0 0 16px;line-height:1.8">별과 마을은 한 사람이 밤마다 조금씩 만든 작은 마을이에요.<br>서버비와 다음 겨울의 새 마을을 위해<br>코코아 한 잔 값을 보태 주시면 큰 힘이 돼요.<br><b>금액은 자유, 마음만으로도 충분해요.</b></p><a class="primary" style="display:block;text-align:center;text-decoration:none" href="${esc(DONATE_URL)}" target="_blank" rel="noopener">산타 되어 주기 →</a>`);break;
     case 'share-app':{const url='https://starnvill.vercel.app',text='12월 한 달, 둘만의 작은 집에서 매일 코코아볼을 열어요 ☕✨ 별과 마을에 놀러 와!';
       if(navigator.share){navigator.share({title:'별과 마을 · Star n Vill\'',text,url}).catch(()=>{});}
       else{const t=text+'\n'+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요. 친구에게 붙여넣어 보내 주세요'),()=>{prompt('이 링크를 복사해서 보내 주세요',url);});}
@@ -3975,7 +3990,8 @@ function act(a,t,h,e){
         ${all.length?`<div class="grid3">${all.map(({m,w})=>un?matCard(m,w):envelope(m)).join('')}</div>`:'<p class="empty">아직 걸린 추억이 없어요.</p>'}`);break;}
     case 'wlink':{h.wishTheirs[Number(t.dataset.i)].v=true;save();setTimeout(renderWish,600);break;}
     case 'wtab':wtab=t.dataset.v;renderWish();break;
-    case 'claim':{const w=h.wishTheirs[Number(t.dataset.i)];w.c=true;w.by=w.by||h.id;}save();renderWish();toast(`산타가 선물을 가지고 출발했어요. ${h.name}에겐 비밀이에요`);break;
+    case 'unclaim':{const w=h.wishTheirs[Number(t.dataset.i)];if(w){w.c=false;w.mineClaim=false;w.by=null;}save();renderWish();toast('산타를 취소했어요. 다른 산타가 맡을 수 있어요');break;}
+    case 'claim':{const w=h.wishTheirs[Number(t.dataset.i)];w.c=true;w.mineClaim=true;w.by=w.by||h.id;}save();renderWish();toast(`산타가 선물을 가지고 출발했어요. ${h.name}에겐 비밀이에요`);break;
     case 'wdel':S.wishMine.splice(Number(t.dataset.i),1);save();renderWish();break;
     case 'wadd':{const n=$('#wName').value.trim(),l=$('#wLink').value.trim();
       if(!n){$('#wErr').textContent='갖고 싶은 선물 이름을 적어 주세요.';break;}
@@ -4085,8 +4101,12 @@ function openArcade(){
 }
 function closeArcade(){if(!ARC)return;if(ARC.stop)ARC.stop();ARC.el.remove();ARC=null;document.body.classList.remove('arc-open');}
 function arcFrame(inner,title){if(ARC&&ARC.el)requestAnimationFrame(()=>{if(ARC)ARC.el.scrollTop=0;});return `<div class="arc-shell"><div class="arc-top"><button class="arc-x" data-a="${title?'menu':'close'}">${title?'← 게임 목록':'← 집으로'}</button><p class="arc-brand"><i>Star Boy</i><span>별과 마을 오락실</span></p><span class="arc-sp"></span></div>${inner}</div>`;}
-function arcMenu(){
+async function gSync(h){if(!CLOUD||!sb)return false;let ch=false;
+  await Promise.all(gamesToday().map(async id=>{try{const r=await sb.rpc('game_board',{g:id,hid:h.id});const n=r.data&&r.data.plays;if(typeof n!=='number')return;
+    const o=gLocal(),k=h.id+':'+id,x=o.g[k]||{plays:0,best:0};if(x.plays!==n){x.plays=Math.max(x.plays,n);o.g[k]=x;gLocalSave(o);ch=true;}}catch(e){}}));return ch;}
+function arcMenu(sync=true){
   if(!ARC)return;const h=ARC.h;if(ARC.stop){ARC.stop();ARC.stop=null;}
+  if(sync&&CLOUD)gSync(h).then(ch=>{if(ch&&ARC&&!ARC.game&&!ARC.stop)arcMenu(false);});
   ARC.el.innerHTML=arcFrame(`<p class="arc-lead">오늘 열린 게임은 두 개. 이 집에서 게임마다 ${GAME_PLAYS}번씩. ${esc(h.name)}${batchim(h.name)?'과':'와'} 기록을 겨뤄 봐요.</p>
   <div class="arc-list">${[...GAMES].sort((a,b)=>gameOpen(b.id)-gameOpen(a.id)).map((g,i)=>{const st=gStat(h,g.id),left=Math.max(0,GAME_PLAYS-st.plays);
     if(!gameOpen(g.id))return `<button class="arc-card locked" data-a="glock"><span class="arc-ico">${gameIcon(g.id)}</span><span class="arc-txt"><small>${g.en}</small><b>${g.name}</b><em>🔒 다른 날 열려요</em></span></button>`;
@@ -4106,10 +4126,12 @@ async function arcIntro(id,res){
   const st=gStat(h,id),left=Math.max(0,GAME_PLAYS-st.plays);
   const head=res?`<div class="arc-result"><small>${g.en}</small><b>${fmtN(res.score)}<span>${g.unit}</span></b><p>${res.best?'오늘의 내 최고 기록이에요 ✦':`오늘 최고 ${fmtN(st.best)}${g.unit}`}</p></div>`
     :`<div class="arc-intro"><span class="arc-ico big">${gameIcon(id)}</span><h3>${g.name}</h3><p>${g.how}</p></div>`;
-  ARC.el.innerHTML=arcFrame(`${head}<button class="btn gold arc-play" data-a="play" data-g="${id}" ${left?'':'disabled'}>${left?(res?`한 번 더 (${left}번 남음)`:`시작하기 (${left}번 남음)`):'오늘은 다 했어요 · 내일 또 만나요'}</button><div class="arc-board"><p class="arc-note">기록 불러오는 중…</p></div>`,1);
+  const lbl=l=>l?(res?`한 번 더 (${l}번 남음)`:`시작하기 (${l}번 남음)`):'오늘은 다 했어요 · 내일 또 만나요';
+  ARC.el.innerHTML=arcFrame(`${head}<button class="btn gold arc-play" data-a="play" data-g="${id}" ${left&&!CLOUD?'':'disabled'}>${CLOUD&&left?'남은 횟수 확인 중…':lbl(left)}</button><div class="arc-board"><p class="arc-note">기록 불러오는 중…</p></div>`,1);
   const b=await gBoard(h,id);if(!ARC||ARC.game!==id)return;
   const box=ARC.el.querySelector('.arc-board');if(box)box.innerHTML=boardHTML(h,g,b);
-  if(b&&typeof b.plays==='number'&&CLOUD){const o=gLocal(),k=h.id+':'+id,r=o.g[k]||{plays:0,best:0};if(b.plays>r.plays){r.plays=b.plays;o.g[k]=r;gLocalSave(o);const bt=ARC.el.querySelector('.arc-play'),l=Math.max(0,GAME_PLAYS-b.plays);if(bt){bt.disabled=!l;if(!l)bt.textContent='오늘은 다 했어요 · 내일 또 만나요';}}}
+  if(CLOUD){const o=gLocal(),k=h.id+':'+id,r=o.g[k]||{plays:0,best:0};if(b&&typeof b.plays==='number'&&b.plays>r.plays){r.plays=b.plays;o.g[k]=r;gLocalSave(o);}
+    const l=Math.max(0,GAME_PLAYS-gStat(h,id).plays),bt=ARC.el.querySelector('.arc-play');if(bt){bt.disabled=!l;bt.textContent=lbl(l);}}
 }
 function arcPlay(id){
   if(!ARC)return;const h=ARC.h,g=gameById(id);
@@ -4129,7 +4151,7 @@ function arcPlay(id){
 function arcClick(e){
   const t=e.target.closest('[data-a]');if(!t||!ARC)return;
   const a=t.dataset.a;
-  if(a==='close')closeArcade();else if(a==='menu')arcMenu();else if(a==='game')arcIntro(t.dataset.g);else if(a==='play')arcPlay(t.dataset.g);else if(a==='glock')toast('이 게임은 다른 날 열려요. 매일 두 개씩 바뀌어요');
+  if(a==='close')closeArcade();else if(a==='menu'){ARC.game=null;arcMenu();}else if(a==='game')arcIntro(t.dataset.g);else if(a==='play')arcPlay(t.dataset.g);else if(a==='glock')toast('이 게임은 다른 날 열려요. 매일 두 개씩 바뀌어요');
 }
 function gameIcon(id){
   const s={
