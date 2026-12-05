@@ -151,7 +151,7 @@ h2,h3{font-family:var(--font-serif-ko)}
 .room>svg.room-live{pointer-events:none;will-change:transform;inset:auto;left:34.722%;top:18.421%;width:30.556%;height:47.368%}
 .win-snow{position:absolute;top:11.579%;height:52.632%;width:16.111%;left:1.667%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 11%,100% 74%,0 100%)}
 .win-snow.r{left:82.222%;clip-path:polygon(0 11%,100% 0,100% 100%,0 74%)}
-.win-snow i{position:absolute;top:-6px;border-radius:50%;background:#fff;opacity:.85;animation:wfall2 7s linear infinite;will-change:transform}
+.win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
 @keyframes wfall2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(4px,52cqh,0)}100%{transform:translate3d(-2px,106cqh,0)}}
 
 .flame{transform-origin:180px 239px;animation:flick 1.6s ease-in-out infinite alternate}
@@ -536,8 +536,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .glide.lit circle.bloom{transform-box:fill-box;transform-origin:center;opacity:0;animation:bloom 1.4s ease-out both}
 @keyframes bloom{0%{opacity:0;transform:scale(.6)}30%{opacity:.9}100%{opacity:0;transform:scale(3)}}
 @keyframes spk{0%,100%{opacity:1}50%{opacity:.55}}
-.sparktree .bulb{opacity:.12}
-[data-ph="0"] .sparktree .bulb.b0,[data-ph="1"] .sparktree .bulb.b1,[data-ph="2"] .sparktree .bulb.b2{opacity:1}
+.sparktree .bulb{opacity:1}
+[data-ph="0"] .sparktree .bulb.b0,[data-ph="0"] .sparktree .bulb.b3,[data-ph="1"] .sparktree .bulb.b1,[data-ph="1"] .sparktree .bulb.b4,[data-ph="2"] .sparktree .bulb.b2,[data-ph="2"] .sparktree .bulb.b5,[data-ph="3"] .sparktree .bulb.b3,[data-ph="3"] .sparktree .bulb.b0,[data-ph="4"] .sparktree .bulb.b4,[data-ph="4"] .sparktree .bulb.b1,[data-ph="5"] .sparktree .bulb.b5,[data-ph="5"] .sparktree .bulb.b2{opacity:.22}
 .reduce-motion .sparktree .bulb{opacity:1}
 @keyframes blink{0%{opacity:1}33%{opacity:.12}100%{opacity:.12}}
 .add-mat{background:transparent;border:1px dashed rgba(200,176,122,.55);box-shadow:none;color:var(--champagne);cursor:pointer;transition:border-color .2s,background .2s}
@@ -706,8 +706,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 @keyframes meteor{0%{stroke-dashoffset:30;opacity:0}6%{opacity:1}22%{stroke-dashoffset:-60;opacity:0}100%{stroke-dashoffset:-60;opacity:0}}
 .santa-fly{animation:santa 16s linear infinite}
 @keyframes santa{from{transform:translate(380px,150px)}to{transform:translate(270px,70px)}}
-.fx-lights .bulb,.blink .bulb{opacity:.25;transition:opacity .25s}
-[data-ph="0"] .fx-lights .bulb.b0,[data-ph="1"] .fx-lights .bulb.b1,[data-ph="2"] .fx-lights .bulb.b2,[data-ph="0"] .blink .bulb.b0,[data-ph="1"] .blink .bulb.b1,[data-ph="2"] .blink .bulb.b2{opacity:1}
+.fx-lights .bulb,.blink .bulb{opacity:1}
+[data-ph="0"] :is(.fx-lights,.blink) .bulb.b0,[data-ph="0"] :is(.fx-lights,.blink) .bulb.b3,[data-ph="1"] :is(.fx-lights,.blink) .bulb.b1,[data-ph="1"] :is(.fx-lights,.blink) .bulb.b4,[data-ph="2"] :is(.fx-lights,.blink) .bulb.b2,[data-ph="2"] :is(.fx-lights,.blink) .bulb.b5,[data-ph="3"] :is(.fx-lights,.blink) .bulb.b3,[data-ph="3"] :is(.fx-lights,.blink) .bulb.b0,[data-ph="4"] :is(.fx-lights,.blink) .bulb.b4,[data-ph="4"] :is(.fx-lights,.blink) .bulb.b1,[data-ph="5"] :is(.fx-lights,.blink) .bulb.b5,[data-ph="5"] :is(.fx-lights,.blink) .bulb.b2{opacity:.3}
 .fx-line{text-align:center;font-family:var(--font-serif-ko);font-size:12.5px;color:var(--champagne);margin:-8px 0 12px;opacity:.9}
 .cocoa-open{overflow:hidden}
 .cocoa-scene{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 42%,#2a1a14 0%,#120c0a 55%,#07060a 100%);clip-path:circle(0 at var(--cx) var(--cy));transition:clip-path .7s cubic-bezier(.6,0,.2,1);overflow:auto;-webkit-overflow-scrolling:touch}
@@ -1052,7 +1052,20 @@ body.booking{overflow:hidden}
 .cocoa-call .mug-ico{width:16px;height:19px;color:var(--champagne)}.cocoa-call b{font-weight:500;color:var(--champagne);margin-left:4px}
 @keyframes callGlow{0%,100%{box-shadow:0 0 0 rgba(255,217,143,0)}50%{box-shadow:0 0 18px rgba(255,217,143,.35)}}
 .pill-mug{position:absolute;right:-13px;top:-15px;width:22px;height:26px;filter:drop-shadow(0 0 5px rgba(255,217,143,.55))}.pill-mug svg{width:100%;height:100%;overflow:visible}
-.vc-steam{animation:vcSteam 2.8s ease-in-out infinite}@keyframes vcSteam{0%{opacity:0;transform:translateY(2px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-4px)}}
+.vc-steam{opacity:.6}@keyframes vcSteam{0%{opacity:0;transform:translateY(2px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-4px)}}
+
+/* performance: animations inside the big village/room pictures repaint the whole picture each frame,
+   so they move in a few soft steps instead of every frame */
+.moon-face{animation:none}
+.moon-halo{animation-timing-function:steps(6,jump-none)}.moon-rabbit{animation-timing-function:steps(6,jump-none)}
+.win-star{animation-timing-function:steps(7,jump-none)}
+.steam,.steam.s2,.steam.s3{animation-timing-function:steps(9,jump-none)}
+.both .sglow{animation:none}
+.lp-idle{animation-timing-function:steps(14,jump-none)}
+.glow{animation-timing-function:steps(5,jump-none)}.flame{animation-timing-function:steps(6,jump-none)}
+.chalo{animation-timing-function:steps(6,jump-none)}.wl{animation-timing-function:steps(4,jump-none)}
+.gfall{animation-timing-function:steps(10,jump-none)}.globe-btn svg{animation-timing-function:steps(12,jump-none)}
+.frame-glint{animation-timing-function:steps(10,jump-none)}
 </style>
 </head>
 <body>
@@ -1517,7 +1530,7 @@ const FX_DEFS=`<linearGradient id="fxSunset" x1="0" y1="0" x2="0" y2="1"><stop o
 function fxSVG(fx){
   if(fx==='meteor')return `<g clip-path="url(#winL)"><path class="meteor" d="M58 70L36 92" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g><g clip-path="url(#winR)"><path class="meteor m2" d="M350 64L326 88" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>`;
   if(fx==='santa')return `<g clip-path="url(#winR)"><g class="santa-fly"><path d="M0 0Q6 4 14 1L16 -2H22L20 2Q12 8 2 5Z" fill="#0b1226"/><path d="M-14 -3l4-3 3 2 4-3 2 3-5 2-3-1-3 2Z M-26 -6l4-3 3 2 4-3 2 3-5 2-3-1-3 2Z" fill="#0b1226"/><path d="M-12 -2L2 1" stroke="#0b1226" stroke-width=".5"/><circle cx="-27" cy="-6" r=".9" fill="#ff6b5b"/></g></g>`;
-  if(fx==='lights'){let b='',k=0;[[70,52,126,58],[126,58,180,50],[180,50,234,58],[234,58,290,52]].forEach(([x0,y0,x1,y1])=>{for(let t=.1;t<1;t+=.2){const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*6;b+=`<g class="bulb b${k++%3}"><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="1.6" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}"/><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="4" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}" opacity=".18"/></g>`;}});
+  if(fx==='lights'){let b='',k=0;[[70,52,126,58],[126,58,180,50],[180,50,234,58],[234,58,290,52]].forEach(([x0,y0,x1,y1])=>{for(let t=.1;t<1;t+=.2){const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*6;b+=`<g class="bulb b${(k++*5+1)%6}"><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="1.6" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}"/><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="4" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}" opacity=".18"/></g>`;}});
     return `<g class="fx-lights"><path d="M70 52Q98 64 126 58Q153 58 180 50Q207 58 234 58Q262 64 290 52" fill="none" stroke="#3b3326" stroke-width=".7"/>${b}</g>`;}
   if(fx==='cat')return `<g class="fx-cat" transform="translate(40 26)"><ellipse cx="88" cy="283" rx="13" ry="6" fill="#2b2622"/><circle cx="99" cy="279" r="5" fill="#2b2622"/><path d="M95.5 275.5L96.5 271.5L99 274.5M102.5 275.5L101.5 271.5L99.2 274.3" fill="#2b2622"/><path d="M76 285Q70 288 76 290Q86 291 92 288" fill="none" stroke="#2b2622" stroke-width="2.4" stroke-linecap="round"/><path d="M97 279.5h1.6M100.4 279.5H102" stroke="#c8b07a" stroke-width=".5" opacity=".7"/></g>`;
   if(fx==='warm')return `<ellipse cx="180" cy="250" rx="95" ry="55" fill="#f0a650" opacity=".1"/><ellipse cx="180" cy="255" rx="55" ry="30" fill="#ffb75e" opacity=".12"/>`;
@@ -1708,7 +1721,7 @@ function crownParts(h){
   const c=crownOf(h);
   if(c==='star')return `<circle cx="70" cy="46" r="10" fill="#ffd98f" opacity=".14"/><path d="${star4(70,46,7)}" fill="#e9d29a"/><path d="${star4(70,46,3.2)}" transform="rotate(45 70 46)" fill="#fff4d6" opacity=".9"/>`;
   if(c==='lights'){let b='';const pts=[];for(let k=1;k<12;k++){const t=k/12,x=21.4+97.2*t,y=t<.5?66.6-37.2*(t*2):29.4+37.2*((t-.5)*2);pts.push([x,y+2.4]);}
-    pts.forEach(([x,y],k)=>{const col=['#ffd98f','#ff9a8a','#a9d4ff'][k%3];b+=`<g class="bulb b${k%3}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${col}" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.25" fill="${col}"/></g>`;});
+    pts.forEach(([x,y],k)=>{const col=['#ffd98f','#ff9a8a','#a9d4ff'][k%3];b+=`<g class="bulb b${(k*5+2)%6}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${col}" opacity=".22"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.25" fill="${col}"/></g>`;});
     return `<g class="blink"><path d="M21.4 69L70 31.8L118.6 69" fill="none" stroke="#2a2a26" stroke-width=".5"/>${b}</g><circle cx="70" cy="46" r="3.6" fill="#1a1410" stroke="#c8b07a" stroke-width=".7"/><path d="M70 42.4V49.6M66.4 46H73.6" stroke="#c8b07a" stroke-width=".5"/>`;}
   if(c==='garland')return `<path d="M30 60.5Q50 69 70 61.5Q90 69 110 60.5" fill="none" stroke="#1f3a2a" stroke-width="3.6" stroke-linecap="round"/><path d="M30 60.5Q50 69 70 61.5Q90 69 110 60.5" fill="none" stroke="#4f6e4c" stroke-width="1.2" stroke-dasharray="1.4 1.8" stroke-linecap="round"/>
     <g fill="#c8b07a">${[[40,64.2],[56,65.4],[84,65.4],[100,64.2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.1"/>`).join('')}</g>
@@ -2246,10 +2259,10 @@ function sparkTree(x,y,h,depth,bulbs){
     if(R()<.1)d+=`<circle cx="${cxp}" cy="${cyp}" r="${(r*2.4).toFixed(2)}" fill="${col}" opacity="${(op*.3).toFixed(2)}"/>`;   // soft glow
         d+=`<circle cx="${cxp}" cy="${cyp}" r="${r.toFixed(2)}" fill="${col}" opacity="${op.toFixed(2)}"/>`;
     groups[i%3]+=d;}
-  let b='';const nb=bulbs===false?0:Math.round(h*(.1+near*.06));
+  let b='';const nb=bulbs===false||depth>.6?0:Math.round(h*(.1+near*.06));
   for(let i=0;i<nb;i++){const t=.15+Math.pow(R(),.7)*.82,yy=y-h+t*h*.95,half=w*.46*t,off=(R()*2-1)*half;
     const ci=i%3,c=BULB[ci],rr=(.7+R()*.5)*(.6+near*.6)*(h/70+.5);
-    b+=`<g class="bulb b${ci}">${R()<0?"":""}<circle cx="${(x+off).toFixed(1)}" cy="${yy.toFixed(1)}" r="${(rr*2.6).toFixed(2)}" fill="${c}" opacity=".2"/><circle cx="${(x+off).toFixed(1)}" cy="${yy.toFixed(1)}" r="${rr.toFixed(2)}" fill="${c}"/><circle cx="${(x+off).toFixed(1)}" cy="${yy.toFixed(1)}" r="${(rr*.4).toFixed(2)}" fill="#fff" opacity=".8"/></g>`;}
+    b+=`<g class="bulb b${Math.floor(R()*6)}"><circle cx="${(x+off).toFixed(1)}" cy="${yy.toFixed(1)}" r="${(rr*2.6).toFixed(2)}" fill="${c}" opacity=".2"/><circle cx="${(x+off).toFixed(1)}" cy="${yy.toFixed(1)}" r="${rr.toFixed(2)}" fill="${c}"/><circle cx="${(x+off).toFixed(1)}" cy="${yy.toFixed(1)}" r="${(rr*.4).toFixed(2)}" fill="#fff" opacity=".8"/></g>`;}
   const body=`<path d="M${x} ${(y-h).toFixed(1)}Q${(x+w*.2).toFixed(1)} ${(y-h*.55).toFixed(1)} ${(x+w*.5).toFixed(1)} ${(y-h*.04).toFixed(1)}Q${x} ${(y+h*.03).toFixed(1)} ${(x-w*.5).toFixed(1)} ${(y-h*.04).toFixed(1)}Q${(x-w*.2).toFixed(1)} ${(y-h*.55).toFixed(1)} ${x} ${(y-h).toFixed(1)}Z" fill="url(#${depth>.6?'tbF':'tb'})"/><path d="M${x} ${(y-h).toFixed(1)}Q${(x+w*.2).toFixed(1)} ${(y-h*.55).toFixed(1)} ${(x+w*.5).toFixed(1)} ${(y-h*.04).toFixed(1)}Q${x} ${(y+h*.03).toFixed(1)} ${(x-w*.5).toFixed(1)} ${(y-h*.04).toFixed(1)}Q${(x-w*.2).toFixed(1)} ${(y-h*.55).toFixed(1)} ${x} ${(y-h).toFixed(1)}Z" fill="url(#tShade)"/>`;
   const glow=`<ellipse cx="${x}" cy="${(y-h*.42).toFixed(1)}" rx="${(w*.5).toFixed(1)}" ry="${(h*.58).toFixed(1)}" fill="url(#treeGlow)" opacity="${(.4*near+.15).toFixed(2)}"/>`;
   const pad=2.4*(.55+near*.5)*(h/70+.55)*2.6+1,x0=+(x-w*.5-pad).toFixed(1),y0=+(y-h-pad).toFixed(1),w0=+(w+pad*2).toFixed(1),h0=+(h+pad*2).toFixed(1);
@@ -2383,7 +2396,7 @@ function sceneSVG(){
   items.push({y:524,s:snowman(58,524,1.05,'#5e2a31','top',1)});
   items.push({y:527,s:snowman(86,527,.86,'#4c5238','#26355e',-1)});
   items.sort((a,b)=>a.y-b.y);
-  let back='';for(let i=0;i<19;i++){const x=i*20+((i*7)%9),y=224+((i*37)%12),h=18+((i*13)%14);back+=sparkTree(x,y,h,1,i%3===0);}
+  let back='';for(let i=0;i<19;i++){const x=i*20+((i*7)%9),y=224+((i*37)%12),h=18+((i*13)%14);back+=sparkTree(x,y,h,1,false);}
   return `<svg viewBox="0 60 360 480" aria-hidden="true">
   <defs>
     <linearGradient id="snowMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e8db4"/><stop offset="1" stop-color="#aebad3"/></linearGradient>
@@ -2439,9 +2452,7 @@ function giftsSVG(h){
     out+=`<g class="${h._newGift&&k===n-1?'gift-drop':''}"><ellipse cx="${x}" cy="${y+1}" rx="${w*.6}" ry="2" fill="#000" opacity=".3"/><rect x="${x-w/2}" y="${y-hh}" width="${w}" height="${hh}" fill="${f}" stroke="#c8b07a" stroke-width=".5"/><rect x="${x-w/2-1}" y="${y-hh-3}" width="${w+2}" height="4" fill="${f}" stroke="#c8b07a" stroke-width=".5"/><path d="M${x} ${y-hh-3}V${y}M${x-w/2} ${y-hh/2}H${x+w/2}" stroke="${r}" stroke-width="1.8"/><path d="M${x} ${y-hh-3}C${x-5} ${y-hh-9} ${x-8} ${y-hh-5} ${x-2} ${y-hh-3}M${x} ${y-hh-3}C${x+5} ${y-hh-9} ${x+8} ${y-hh-5} ${x+2} ${y-hh-3}" fill="none" stroke="${r}" stroke-width="1.2"/></g>`;}
   return out;
 }
-function winSnowHTML(side,big){let f='';for(let k=0;k<(big?30:22);k++){const x=((k*37)%100),d=((.6+((k*13)%10)/10*.9)*(big?2:1)*2*1.12).toFixed(1),dur=(5+((k*7)%9)*.55).toFixed(2),del=(-((k*53)%90)/10).toFixed(2);
-    f+=`<i style="left:${x}%;width:${d}px;height:${d}px;animation-duration:${dur}s;animation-delay:${del}s"></i>`;}
-  return `<div class="win-snow ${side}" aria-hidden="true">${f}</div>`;}
+function winSnowHTML(side,big){return `<div class="win-snow ${side}${big?' big':''}" aria-hidden="true"><b class="ws1"></b><b class="ws2"></b></div>`;}
 function windowSnow(id,x0,x1,big){
   let f='';for(let k=0;k<(big?30:22);k++){const x=x0+((k*37)%100)/100*(x1-x0),r=((.6+((k*13)%10)/10*.9)*(big?2:1)).toFixed(2),dur=(5+((k*7)%9)*.55).toFixed(2),del=(-((k*53)%90)/10).toFixed(2);
     f+=`<circle class="wflake" style="animation-duration:${dur}s;animation-delay:${del}s" cx="${x.toFixed(1)}" cy="40" r="${r}"/>`;}
@@ -2620,7 +2631,7 @@ function stockingSVG(color,uid,knit,fill,sock){
 }
 function globeSVG(u,col){
   u=u||'g';col=col||'#4c1a22';
-  const flakes=[[40,30],[52,22],[66,34],[78,26],[46,44],[72,46],[84,40],[36,52],[60,18],[90,30]].map(([x,y],i)=>`<circle class="gfall" style="animation-delay:-${(i*.47).toFixed(2)}s;animation-duration:${(3.2+(i%4)*.6).toFixed(1)}s" cx="${x}" cy="${y}" r="${(1+(i%3)*.35).toFixed(2)}"/>`).join('');
+  const flakes=[[40,30],[66,34],[46,44],[84,40],[60,18],[72,48]].map(([x,y],i)=>`<circle class="gfall" style="animation-delay:-${(i*.47).toFixed(2)}s;animation-duration:${(3.2+(i%4)*.6).toFixed(1)}s" cx="${x}" cy="${y}" r="${(1+(i%3)*.35).toFixed(2)}"/>`).join('');
   return `<svg viewBox="0 0 120 150" aria-hidden="true">
   <defs>
    <radialGradient id="${u}glass" cx="50%" cy="46%" r="52%"><stop offset=".6" stop-color="#a9c2f0" stop-opacity=".03"/><stop offset=".9" stop-color="#a9c2f0" stop-opacity=".2"/><stop offset="1" stop-color="#e8f0ff" stop-opacity=".5"/></radialGradient>
@@ -3376,7 +3387,7 @@ function openAndZoom(i,id,scene){
   setTimeout(()=>{if(g)g.classList.add('door-open');},120);
   setTimeout(()=>{
     document.querySelectorAll('.v-head,.residents,.v-foot,.plot').forEach(el=>el.classList.add('fading'));
-    const z=scene.animate(doorZoom(i,scene),{duration:1250,easing:'linear',fill:'forwards'});
+    zoomUntil=performance.now()+1500;const z=scene.animate(doorZoom(i,scene),{duration:1250,easing:'linear',fill:'forwards'});
     const veil=document.createElement('div');veil.className='veil';document.body.appendChild(veil);
     veil.animate([{opacity:0},{opacity:0,offset:.68},{opacity:1}],{duration:1250,easing:'ease-in',fill:'forwards'});
     z.onfinish=()=>{goHouse(id);
@@ -3403,7 +3414,7 @@ function leaveHouse(){
   const zf=doorZoom(i,scene).reverse().map(f=>({...f,offset:1-f.offset}));
   const veil=document.createElement('div');veil.className='veil';document.body.appendChild(veil);
   veil.animate([{opacity:1},{opacity:1,offset:.2},{opacity:0}],{duration:800,easing:'ease-out',fill:'forwards'}).onfinish=()=>veil.remove();
-  scene.animate(zf,{duration:1300,easing:'cubic-bezier(.3,.2,.4,1)'});
+  zoomUntil=performance.now()+1400;scene.animate(zf,{duration:1300,easing:'cubic-bezier(.3,.2,.4,1)'}).onfinish=()=>{zoomUntil=0;blockT=-1e9;};
   setTimeout(()=>{if(g)g.classList.remove('door-open');},1100);
 }
 
@@ -3848,12 +3859,12 @@ function drawSky(t){
   cx.globalAlpha=1;
 }
 function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='rgba(255,255,255,.82)';fx.beginPath();const ts=t/1800;for(const f of flakes){if(f.hid)continue;const x=f.x+Math.sin(ts+f.w)*6;fx.moveTo(x+f.r,f.y);fx.arc(x,f.y,f.r,0,6.2832);}fx.fill();}
-let blocks=[],blockT=0,skyDrawT=0;
+let blocks=[],blockT=0,skyDrawT=0;var zoomUntil=0;
 function snowBlocks(){blocks=[];
   document.querySelectorAll('.scene [id^="hs-"], .plot .pill:not(.lot-pill), .sky-house').forEach(el=>{
     if(el.id&&el.id.startsWith('hs-')&&!S.houses[Number(el.id.slice(3))])return;
     const r=el.getBoundingClientRect();if(r.bottom<0||r.top>Ht)return;blocks.push([r.left+2,r.top+3,r.right-2,r.bottom]);});}
-function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}if(skyActive){if(t-blockT>700){blockT=t;snowBlocks();}
+function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
   for(const f of flakes){f.y+=f.v;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
   if(t-skyDrawT>110){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
@@ -4036,7 +4047,8 @@ function act(a,t,h,e){
 }
 window.addEventListener('resize',resize);
 /* one shared clock for the tree lights: a single cheap repaint every half second instead of 124 animations */
-if(!reduce){let ph=0;document.body.dataset.ph=0;setInterval(()=>{ph=(ph+1)%3;document.body.dataset.ph=ph;},500);}else document.body.dataset.ph=0;
+/* lights: every 0.9s a different sixth of the bulbs rests; set on #app only and only while a screen with lights is showing */
+if(!reduce){let ph=0;const app=document.getElementById('app');setInterval(()=>{if(document.hidden||performance.now()<zoomUntil||document.body.classList.contains('arc-open')||document.body.classList.contains('booking'))return;ph=(ph+1)%6;app.dataset.ph=ph;},900);}
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 
 load();fillDemo();resize();render();
