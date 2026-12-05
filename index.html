@@ -1211,7 +1211,9 @@ function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h
   Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
 const SKY_COLORS=[['하늘색','#8ec5e8'],['분홍','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
 const COLOR_NOTE='좋아하는 색이 뭐예요? 각자 하나씩 골라요.';
-function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=24;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}}return p._cs;}
+/* every house gets the colour sky once: the first lucky day from the 6th, or else the first free day (by the 23rd, so the sky shows before Christmas) */
+function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=23;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}
+  if(p._cs==null)for(let d=6;d<=23;d++){if(!teleDay(h,d)){p._cs=d;break;}}}return p._cs;}
 function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}
   if(d>=COCOA_SWITCH&&d===colorSkyDay(h))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
   const i=d<COCOA_SWITCH?cocoaOrder(h)[d-1]:cocoaPlan(h)[d];const n=cocoaPool(h)[i!=null?i:cocoaOrder(h)[d-1]];return {kind:n[0]==='m'?'q':n[0],text:n[1],extra:n[2]||null};}
