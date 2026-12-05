@@ -789,7 +789,7 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .ob-starname{font-family:var(--font-scene);font-size:13px;color:var(--champagne);margin:6px 0 14px;min-height:18px}
 .house-screen.theme-red{--wall:#6e1a22;--wall-side:#56141a;--wall-deep:#33090e;--rug:#3d1a1a;--chair:#7a1f2a;--chair-2:#8c2a35}
 .house-screen.theme-pink{--wall:#8a4a5e;--wall-side:#6e3a4c;--wall-deep:#42202f;--rug:#4a2433;--chair:#a0546a;--chair-2:#b3677c}
-.deco-entry{text-align:center}
+.deco-entry{text-align:center}.deco-two{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .deco-open{border:1px solid rgba(200,176,122,.55);background:none;color:var(--champagne);font-size:14px;padding:12px 22px;border-radius:2px;letter-spacing:.04em}
 .deco-entry p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .santa-note{text-align:center;padding:6px 4px 2px}
@@ -2720,7 +2720,7 @@ function renderHouse(){
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
       <button class="wall-btn" data-act="wall" aria-label="벽에 걸린 추억 보기"></button>
       <button class="stocking s-to" id="stk-to" data-act="scroll" data-v="sent-list" aria-label="${esc(h.name)}에게 보낸 추억 ${h.sent.length}개">${h.sock?stockingSVG('','to',true,unopened,h.sock):stockingSVG(REL[h.rel].stock,'to',false,unopened)}<span class="tag">${esc(h.name)}에게</span></button>
-      <button class="stocking s-me" id="stk-me" data-act="open-stocking" aria-label="나에게 온 추억${unhung?`, 새 추억 ${unhung}개가 양말 속에 있어요`:''}">${stockingSVG('','me',true,unhung,S.mySock)}${unhung?`<span class="badge new">+${unhung}</span>`:''}<span class="tag me">나에게</span></button><button class="sock-edit" data-act="sock-edit" aria-label="내 양말 꾸미기">✎ 꾸미기</button>
+      <button class="stocking s-me" id="stk-me" data-act="open-stocking" aria-label="나에게 온 추억${unhung?`, 새 추억 ${unhung}개가 양말 속에 있어요`:''}">${stockingSVG('','me',true,unhung,S.mySock)}${unhung?`<span class="badge new">+${unhung}</span>`:''}<span class="tag me">나에게</span></button>
       <button class="win-btn l${tips?' tip':''}" data-act="home" aria-label="왼쪽 창문, 마을로 돌아가기"><span class="win-lbl"><i>←</i>Village</span>${tips?'<span class="win-tip"><small>TAP</small><b>마을로</b></span>':''}</button><button class="win-btn r${S.winHint?' hint':''}${tips?' tip':''}" data-act="go-sky" aria-label="오른쪽 창문, 밤하늘 보러 가기"><span class="win-lbl">Night Sky<i>→</i></span>${tips?'<span class="win-tip"><small>TAP</small><b>밤하늘로</b></span>':''}</button>
       <button class="lp-btn" data-act="playlist" aria-label="레코드 플레이어, 함께 듣는 플레이리스트 열기"></button>
       <button class="sound-btn" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>
@@ -2737,7 +2737,7 @@ function renderHouse(){
       ${sent.length||canAdd?`<div class="grid3">${addCard}${sent.map(m=>matCard(m,'sent')).join('')}</div>`:''}${sent.length?'':`<p class="empty">아직 보낸 추억이 없어요. 첫 추억을 양말에 넣어 보세요.</p>`}</section>
     <section class="sect" id="recv-list"><div class="sect-head"><p class="caps">Received</p><h3>나에게 온 추억</h3><p>${un?'모든 추억이 열렸어요':'12월 25일 0시에 열려요. 그 전엔 힌트만 보여요'}</p></div>
       ${unhung?`<p class="hint-text" style="margin:-6px 0 14px">양말 속에 새 추억 ${unhung}개가 기다리고 있어요</p>`:''}${hungOf(h).length?`<div class="grid3">${hungOf(h).map(m=>un?matCard(m,'recv'):envelope(m)).join('')}</div>`:`<p class="empty">아직 도착한 추억이 없어요.</p>`}</section>
-    <section class="sect deco-entry"><button class="deco-open" data-act="deco-open">✦ 집 꾸미기</button><p>집 안과 바깥을 바꿀 수 있어요</p></section>
+    <section class="sect deco-entry"><div class="deco-two"><button class="deco-open" data-act="deco-open">✦ 집 꾸미기</button><button class="deco-open" data-act="sock-edit">✦ 나를 꾸미기</button></div><p>집 안과 바깥, 그리고 내 양말을 바꿀 수 있어요</p></section>
     <p class="house-set"><button class="link-btn" data-act="house-set">⚙ 집 설정</button></p>
   </div>`;
   liftLive();hereWatch(h);roomHints();
@@ -3778,7 +3778,7 @@ function act(a,t,h,e){
     case 'ob-again':S.onboarded=false;OB=0;save();render();window.scrollTo(0,0);break;
     case 'sock-edit':case 'sock-c':case 'sock-p':{const cur=S.sockDraft=(a==='sock-edit'?{...(S.mySock||{c:0,p:'zig'})}:S.sockDraft||{c:0,p:'zig'});
       if(a==='sock-c')cur.c=+t.dataset.v;if(a==='sock-p')cur.p=t.dataset.v;
-      const html=`${sheetHead('My Stocking','내 양말 꾸미기')}<p class="hint-text" style="margin:0 0 6px">${H()?esc(H().name)+'의 방에도 이 양말이 걸려요':'내가 들어간 모든 집에 이 양말이 걸려요'}</p>
+      const html=`${sheetHead('Decorate Me','나를 꾸미기')}<p class="caps sock-h" style="margin-top:0">My Stocking · 내 양말</p><p class="hint-text" style="margin:0 0 6px">${H()?esc(H().name)+'의 방에도 이 양말이 걸려요':'내가 들어간 모든 집에 이 양말이 걸려요'}</p>
         <div class="sock-prev">${stockingSVG('','prev',true,2,cur)}</div>
         <p class="caps sock-h">Colours</p><div class="sock-cs">${SOCK_PALS.map(([n,b,m,x],i)=>`<button class="sock-c${cur.c===i?' on':''}" data-act="sock-c" data-v="${i}" aria-label="${n}"><i style="background:linear-gradient(135deg,${b} 0 34%,${m} 34% 70%,${x} 70%)"></i><span>${n}</span></button>`).join('')}</div>
         <p class="caps sock-h">Pattern</p><div class="sock-ps">${SOCK_PATS.map(([k,n])=>`<button class="sock-p${cur.p===k?' on':''}" data-act="sock-p" data-v="${k}">${n}</button>`).join('')}</div>
