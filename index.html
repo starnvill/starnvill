@@ -1238,7 +1238,7 @@ function aurCurtain(c,W,Hh,ac,T,set){const pal=[hueShift(ac,-15),ac,hueShift(ac,
 const winAurC={};
 function winAurURL(key,col,T,flip){let c=winAurC[key];if(!c){c=document.createElement('canvas');c.width=116;c.height=400;winAurC[key]=c;}
   const x=c.getContext('2d');x.clearRect(0,0,116,400);x.save();if(flip){x.translate(116,0);x.scale(-1,1);}
-  aurCurtain(x,116,400,col,T,[[248,150,12,175,.8],[168,150,8,100,.36]]);x.restore();return c.toDataURL();}
+  aurCurtain(x,116,400,col,T,[[248,150,12,175,.48],[168,150,8,100,.22]]);x.restore();return c.toDataURL();}
 function auroraSVG(clip,x0,x1,col){const fl=clip==='winR'?1:0;
   return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-k="${clip}" data-c="${col}" data-f="${fl}" x="${Math.min(x0,x1)}" y="44" width="58" height="200" preserveAspectRatio="none" href="${winAurURL(clip,col,fl*7,fl)}"/></g>`;}
 setInterval(()=>{if(reduce||document.hidden)return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;const T=performance.now()/1000*.35;
