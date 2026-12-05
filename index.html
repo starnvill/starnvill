@@ -272,6 +272,7 @@ h2,h3{font-family:var(--font-serif-ko)}
 .demo button:hover{color:var(--ivory)}
 .toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:40;background:rgba(16,26,54,.96);color:var(--ivory);border:1px solid var(--line);padding:11px 18px;font-family:var(--font-serif-ko);font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.7,.2,1);max-width:calc(100% - 32px);text-align:center}
 .toast.show{transform:translate(-50%,0)}
+.toast:not(.show){visibility:hidden;box-shadow:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
 .smoke circle{fill:rgba(239,232,218,.35);animation:smoke 4s ease-in-out infinite}
 .scene .smoke{display:none}.scene .smoke circle{animation:none}.scene .win-glow{animation:none;opacity:1}
 .scene-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1234,11 +1235,14 @@ function aurCurtain(c,W,Hh,ac,T,set){const pal=[hueShift(ac,-15),ac,hueShift(ac,
     const m=Math.sin(X/140+T*.2+b0*.01)+.35*Math.sin(X/33-T*.4),ac2=m<-.45?pal[0]:m>.45?pal[2]:pal[1],top=m>0?pal[2]:pal[0];const g=o.createLinearGradient(0,y+4,0,y-h);g.addColorStop(0,ac2+'00');g.addColorStop(.06,ac2);g.addColorStop(.35,ac2+'77');g.addColorStop(1,top+'00');
     o.globalAlpha=al*fl;o.fillStyle=g;o.fillRect(X,y-h,5,h+4);}
   c.save();c.globalCompositeOperation='lighter';c.filter='blur(10px)';c.globalAlpha=.72;c.drawImage(oc,0,0);c.filter='blur(3.5px)';c.globalAlpha=.42;c.drawImage(oc,0,0);c.restore();}
-function auroraSVG(clip,x0,x1,col){const gid='ag'+clip,cxw=(x0+x1)/2;let rays='',rays2='';
-  for(let x=x0-30;x<=x1+30;x+=1.6){const y=150+Math.sin(x/16)*8+Math.sin(x/6)*2,h=38+26*Math.abs(Math.sin(x/9)*Math.sin(x/21+1));rays+=`<rect x="${x.toFixed(1)}" y="${(y-h).toFixed(1)}" width="2.4" height="${h.toFixed(1)}" fill="url(#${gid})"/>`;
-    if((x*10|0)%32<16){const y2=128+Math.sin(x/13+2)*7,h2=26+18*Math.abs(Math.sin(x/7+2));rays2+=`<rect x="${x.toFixed(1)}" y="${(y2-h2).toFixed(1)}" width="2.4" height="${h2.toFixed(1)}" fill="url(#${gid})"/>`;}}
-  return `<defs><linearGradient id="${gid}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${hueShift(col,-15)}" stop-opacity="1"/><stop offset=".08" stop-color="${col}" stop-opacity="1"/><stop offset=".25" stop-color="${col}" stop-opacity=".62"/><stop offset=".6" stop-color="${hueShift(col,15)}" stop-opacity=".32"/><stop offset="1" stop-color="${hueShift(col,15)}" stop-opacity="0"/></linearGradient></defs>
-  <g clip-path="url(#${clip})" aria-hidden="true"><g transform="rotate(-26 ${cxw} 140)"><g class="cur c2" opacity=".45" filter="url(#aurBlur)">${rays2}</g><g class="cur" filter="url(#aurBlur)">${rays}</g></g></g>`;}
+const winAurC={};
+function winAurURL(key,col,T,flip){let c=winAurC[key];if(!c){c=document.createElement('canvas');c.width=116;c.height=400;winAurC[key]=c;}
+  const x=c.getContext('2d');x.clearRect(0,0,116,400);x.save();if(flip){x.translate(116,0);x.scale(-1,1);}
+  aurCurtain(x,116,400,col,T,[[248,150,12,175,.8],[168,150,8,100,.36]]);x.restore();return c.toDataURL();}
+function auroraSVG(clip,x0,x1,col){const fl=clip==='winR'?1:0;
+  return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-k="${clip}" data-c="${col}" data-f="${fl}" x="${Math.min(x0,x1)}" y="44" width="58" height="200" preserveAspectRatio="none" href="${winAurURL(clip,col,fl*7,fl)}"/></g>`;}
+setInterval(()=>{if(reduce||document.hidden)return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;const T=performance.now()/1000*.35;
+  els.forEach(e=>e.setAttribute('href',winAurURL(e.dataset.k,e.dataset.c,T+(+e.dataset.f)*7,e.dataset.f==='1')));},180);
 const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
 function mixHex(a,b,t){const p=x=>parseInt(x.slice(1),16),A=p(a),B=p(b),ch=(n,k)=>(n>>k)&255,m=k=>Math.round(ch(A,k)+(ch(B,k)-ch(A,k))*t);return '#'+[16,8,0].map(k=>m(k).toString(16).padStart(2,'0')).join('');}
