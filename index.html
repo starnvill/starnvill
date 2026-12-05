@@ -1400,24 +1400,25 @@ function aurCurtain(c,W,Hh,ac,T,set,hole,op){op=op||{};const pal=[hueShift(ac,-1
   const mk=(k,dv)=>{const o=(aurCurtain[k]||(aurCurtain[k]=document.createElement('canvas')));const w=Math.max(8,Math.round(W/dv)),h=Math.max(8,Math.round(Hh/dv));if(o.width!==w||o.height!==h){o.width=w;o.height=h;}return o;};
   const lo=mk('lo',op.mi?10:7),mi=mk('mi',op.mi||2.6),fc=op.fl!=null?op.fl:.28;
   for(const oc of [lo,mi]){const o=oc.getContext('2d'),sx=oc.width/W;o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,oc.width,oc.height);o.setTransform(sx,0,0,oc.height/Hh,0,0);o.globalCompositeOperation='lighter';
-    for(const [b0,tilt,amp,hh,al] of set)for(let X=-6;X<=W+6;X+=2){const y=b0-(X/W)*tilt+Math.sin(X/80+T*.35)*amp+Math.sin(X/26+T*.8)*4,
+    const stp=Math.max(2,1.5/sx),rw=Math.max(5,stp*2.4);
+    for(const [b0,tilt,amp,hh,al] of set)for(let X=-6;X<=W+6;X+=stp){const y=b0-(X/W)*tilt+Math.sin(X/80+T*.35)*amp+Math.sin(X/26+T*.8)*4,
         h=hh*(op.mi?.72+.28*(.5+.5*Math.sin(X/97+T*.12))*(.5+.5*Math.sin(X/211-T*.08)):.5+.5*Math.abs(Math.sin(X/37+T*.25)*Math.sin(X/97-T*.15))),fl=op.mi?1-fc+fc*Math.sin(X/9+T*.5)*Math.sin(X/23-T*.3):1-fc+fc*Math.sin(X/5.3+T*1.3)*Math.sin(X/11.7-T*.7);
       const m=Math.sin(X/140+T*.2+b0*.01)+.35*Math.sin(X/33-T*.4),ac2=m<-.45?pal[0]:m>.45?pal[2]:pal[1],top=m>0?pal[2]:pal[0];
       const g=o.createLinearGradient(0,y+4,0,y-h);g.addColorStop(0,ac2+'00');g.addColorStop(.06,ac2);g.addColorStop(.35,ac2+'77');g.addColorStop(1,top+'00');
-      o.globalAlpha=al*fl;o.fillStyle=g;o.fillRect(X,y-h,5,h+4);}
+      o.globalAlpha=al*fl;o.fillStyle=g;o.fillRect(X,y-h,rw,h+4);}
     if(hole){const rg=o.createRadialGradient(hole.x,hole.y,0,hole.x,hole.y,hole.r);rg.addColorStop(0,'rgba(0,0,0,'+hole.k+')');rg.addColorStop(.55,'rgba(0,0,0,'+(hole.k*.75)+')');rg.addColorStop(1,'rgba(0,0,0,0)');
       o.globalCompositeOperation='destination-out';o.globalAlpha=1;o.fillStyle=rg;o.fillRect(0,0,W,Hh);}}
   c.save();c.globalCompositeOperation='lighter';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
   const dm=op.dim||1;if(op.mi){c.globalCompositeOperation='source-over';c.globalAlpha=.85*dm;c.drawImage(lo,-W*.02,-Hh*.02,W*1.04,Hh*1.04);c.globalAlpha=op.miA*dm;c.drawImage(mi,0,0,W,Hh);}else{c.globalAlpha=.72;c.drawImage(lo,0,0,W,Hh);c.globalAlpha=.42;c.drawImage(mi,0,0,W,Hh);}c.restore();}
 /* one aurora across the whole room: both windows show their own slice of the same sky */
 let winAurCv=null;
-function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas');winAurCv.width=696;winAurCv.height=400;}
-  const x=winAurCv.getContext('2d');x.clearRect(0,0,696,400);
+function winAurURL(col,T){if(!winAurCv){winAurCv=document.createElement('canvas');winAurCv.width=348;winAurCv.height=200;}
+  const x=winAurCv.getContext('2d');x.clearRect(0,0,348,200);x.setTransform(.5,0,0,.5,0,0);
   aurCurtain(x,696,400,col,T,[[255,70,18,185,.6],[178,70,12,110,.26]],null,{mi:7,miA:.34,fl:.08,dim:.85});return winAurCv.toDataURL();}
 function auroraSVG(clip,x0,x1,col){
   return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-c="${col}" x="6" y="44" width="348" height="200" preserveAspectRatio="none" href="${winAurURL(col,0)}"/></g>`;}
 setInterval(()=>{if(reduce||document.hidden||document.body.classList.contains('arc-open')||document.body.classList.contains('booking'))return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;
-  const u=winAurURL(els[0].dataset.c,performance.now()/1000*.35);els.forEach(e=>e.setAttribute('href',u));},180);
+  const u=winAurURL(els[0].dataset.c,performance.now()/1000*.35);els.forEach(e=>e.setAttribute('href',u));},320);
 const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
 /* keep the hue, drop saturation and light: a dim echo of the sky */
@@ -1821,10 +1822,14 @@ setInterval(()=>{if(S.screen!=='house')return;const h=H();if(!h)return;const d=S
   try{if(gamesToday().some(id=>gStat(h,id).plays>0)){const g=$('.game-chip');if(g)g.remove();}}catch(e){}},700);
 /* now and then my star says something: wish on the snow globe, play a game, open the cocoa ball */
 setInterval(()=>{if(document.hidden||S.screen!=='house'||$('.star-say')||!$('#modal').hidden)return;const room=$('.room'),h=H();if(!room||!h||Math.random()>.45)return;
-  const d=S.day,lines=[];
-  if(d>=1&&d<=24&&!GLOBE_LOCKED){lines.push(['스노우볼에 갖고 싶은 선물을 빌어봐! 🎁','globe']);if(!(S.wishMine||[]).length)lines.push(['스노우볼에 소원 하나 적어 볼래? 누가 산타가 될지도 몰라','globe']);}
-  if(d>=1&&d<=24&&!cocoaOpened(h,d).me)lines.push(['오늘의 코코아볼, 같이 열어 보자 ☕','cocoa']);
-  try{if(d>=1&&d<=25&&gamesToday().some(id=>gStat(h,id).plays<GAME_PLAYS))lines.push(['게임기에 오늘의 게임이 열렸어! 한 판 할래?','arcade']);}catch(e){}
+  const d=S.day,lines=[],sp=$('.room .sofa-people'),alone=!sp||!sp.classList.contains('both');
+  /* alone, my star mutters to itself; together, it talks to its partner */
+  const L=alone?{g:['스노우볼에 갖고 싶은 선물 빌어야지~ 🎁','음… 스노우볼에 소원 하나 적어 둘까?'],c:['오늘 코코아볼 아직 안 열었지… 열어 봐야지 ☕'],a:['게임 한 판 해 볼까? 오늘 게임 열렸던데','심심한데… 게임기나 켜 볼까']}
+               :{g:[`${h.name}, 우리 스노우볼에 소원 빌러 갈래? 🎁`,'스노우볼에 갖고 싶은 거 적었어?'],c:['오늘 코코아볼 같이 열어 볼래? ☕'],a:['게임 한 판 붙을래? 오늘 게임 열렸어','오늘 기록은 내가 이길 거야!']};
+  const one=a=>a[Math.floor(Math.random()*a.length)];
+  if(d>=1&&d<=24&&!GLOBE_LOCKED)lines.push([one(L.g),'globe']);
+  if(d>=1&&d<=24&&!cocoaOpened(h,d).me)lines.push([one(L.c),'cocoa']);
+  try{if(d>=1&&d<=25&&gamesToday().some(id=>gStat(h,id).plays<GAME_PLAYS))lines.push([one(L.a),'arcade']);}catch(e){}
   if(!lines.length)return;const [t,act]=lines[Math.floor(Math.random()*lines.length)];
   const b=document.createElement('button');b.className='star-say';b.dataset.act=act;b.textContent=t;room.appendChild(b);setTimeout(()=>b.remove(),4900);},16000);
 /* on a lucky day the stars get up and go to see it: windows for skies, the fireplace for warmth, the lights above */
@@ -3818,7 +3823,7 @@ const cv=$('#sky-bg');const cx=cv.getContext('2d');const fg=$('#snow-fg');const 
 function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;Ht=window.innerHeight;
   for(const [c,x] of [[cv,cx],[fg,fx]]){c.width=W*dpr;c.height=Ht*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
   stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:Math.random()*.9+.2,p:Math.random()*6}));
-  flakes=Array.from({length:Math.round(W/5)},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.5+.5,v:Math.random()*.75+.4,w:Math.random()*6}));drawSky(0);drawSnow(0);}
+  flakes=Array.from({length:Math.min(90,Math.round(W/5))},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.5+.5,v:Math.random()*.75+.4,w:Math.random()*6}));drawSky(0);drawSnow(0);}
 /* on a bright sky (light colours, sunset) the writing on the night-sky page turns navy */
 let inkT=-1e9;
 function skyInk(t){if(S.screen!=='sky'&&S.screen!=='house'){document.body.classList.remove('ink-top','ink-bot','mid-top','mid-bot');return;}if(t-inkT<700&&t)return;inkT=t||0;
@@ -3842,16 +3847,16 @@ function drawSky(t){
   cx.save();if(f==='aurora'||f==='colorsky')cx.globalCompositeOperation='lighter';for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t/1400+s.p);cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();}cx.restore();
   cx.globalAlpha=1;
 }
-function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='rgba(255,255,255,.82)';for(const f of flakes){if(f.hid)continue;fx.beginPath();fx.arc(f.x+Math.sin(t/1800+f.w)*6,f.y,f.r,0,7);fx.fill();}}
+function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='rgba(255,255,255,.82)';fx.beginPath();const ts=t/1800;for(const f of flakes){if(f.hid)continue;const x=f.x+Math.sin(ts+f.w)*6;fx.moveTo(x+f.r,f.y);fx.arc(x,f.y,f.r,0,6.2832);}fx.fill();}
 let blocks=[],blockT=0,skyDrawT=0;
 function snowBlocks(){blocks=[];
   document.querySelectorAll('.scene [id^="hs-"], .plot .pill:not(.lot-pill), .sky-house').forEach(el=>{
     if(el.id&&el.id.startsWith('hs-')&&!S.houses[Number(el.id.slice(3))])return;
     const r=el.getBoundingClientRect();if(r.bottom<0||r.top>Ht)return;blocks.push([r.left+2,r.top+3,r.right-2,r.bottom]);});}
-function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}if(skyActive){if(t-blockT>400){blockT=t;snowBlocks();}
+function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}if(skyActive){if(t-blockT>700){blockT=t;snowBlocks();}
   for(const f of flakes){f.y+=f.v;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
-  if(t-skyDrawT>80){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
+  if(t-skyDrawT>110){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
 
 /* ---------- events ---------- */
 function fillDemo(){$('#demoDay').innerHTML=[0,...Array.from({length:25},(_,i)=>i+1)].map(d=>`<option value="${d}"${d===S.day?' selected':''}>${dayLabel(d)}${SPECIAL.has(d)?' ✦':''}</option>`).join('');}
