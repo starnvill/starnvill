@@ -353,7 +353,8 @@ h2,h3{font-family:var(--font-serif-ko)}
 .glide{transition:transform 2.4s cubic-bezier(.3,.6,.25,1)}
 .cline{stroke-dasharray:1;stroke-dashoffset:1;animation:draw1 1.2s ease forwards}
 .xline{opacity:0;animation:xin 1.6s ease forwards}@keyframes xin{to{opacity:1}}
-.dust{animation:dustw 3s ease-in-out infinite alternate}@keyframes dustw{from{opacity:.25}to{opacity:.95}}
+.dust{animation:dustw 3s ease-in-out infinite alternate}@keyframes dustw{from{opacity:.12}to{opacity:.55}}
+.floaty{animation:floaty 9s ease-in-out infinite alternate}@keyframes floaty{0%{transform:translate(0,0)}50%{transform:translate(2px,-3px)}100%{transform:translate(-2px,2px)}}
 @keyframes draw1{to{stroke-dashoffset:0}}
 .lbl-in{opacity:0;animation:fadein 1s ease forwards}
 @keyframes fadein{to{opacity:1}}
@@ -2663,12 +2664,12 @@ function skyLayout(h){
   if(A)labels.push({x:B?86:180,y:B?322:330,t:`나의 ${A.ko}`});
   if(B)labels.push({x:A?274:180,y:A?322:330,t:`${h.name}의 ${B.ko}`});
   const need=stars.length;let extra=Math.max(0,n-need);
-  if(A&&B&&extra){
-    const ia=pa.reduce((b,p,k)=>p.x>pa[b].x?k:b,0),ib=pb.reduce((b,p,k)=>p.x<pb[b].x?k:b,0),p1=pa[ia],p2=pb[ib],nb=Math.min(extra,6);
+  if(A&&B&&extra>=6){
+    const ia=pa.reduce((b,p,k)=>p.x>pa[b].x?k:b,0),ib=pb.reduce((b,p,k)=>p.x<pb[b].x?k:b,0),p1=pa[ia],p2=pb[ib],nb=6;
     const cx=(p1.x+p2.x)/2,cy=Math.min(p1.y,p2.y)-64;let prev=ia;
     for(let k=0;k<nb;k++){const t=(k+1)/(nb+1),x=(1-t)*(1-t)*p1.x+2*(1-t)*t*cx+t*t*p2.x,y=(1-t)*(1-t)*p1.y+2*(1-t)*t*cy+t*t*p2.y;stars.push({x,y,g:'bridge'});lines.push([prev,stars.length-1]);prev=stars.length-1;}
     lines.push([prev,pa.length+ib]);labels.push({x:cx,y:cy+14,t:'오작교 · 두 사람이 늘 만나도록',small:true});extra-=nb;
-    const nc=Math.min(extra,7);
+    const nc=extra>=7?7:0;
     if(nc){let pv=-1;for(let k=0;k<nc;k++){const a=(nc>1?160-k*(140/(nc-1)):90)*Math.PI/180;stars.push({x:180+Math.cos(a)*40,y:100+Math.sin(a)*22,g:'crown'});if(pv>=0)lines.push([pv,stars.length-1]);pv=stars.length-1;}
       labels.push({x:180,y:146,t:'왕관자리 · 두 사람을 위한 축복',small:true});extra-=nc;}
   }
@@ -2742,16 +2743,16 @@ function renderSky(){
     const L=skyLayout(h);
     const lit=k=>L.rank[k]<L.n;
     body+=`<defs><radialGradient id="sglow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".85"/><stop offset=".35" stop-color="#ffd77a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient></defs>`;
-    const XG=g=>g==='crown'||g==='bridge';
+    const XG=g=>g==='crown'||g==='bridge',FG=g=>g==='free';
     body+=L.lines.map(([i,j],k)=>{const a=L.stars[i],b=L.stars[j];const both=lit(i)&&lit(j);
-      if(XG(a.g)||XG(b.g)){let dust='';const len=Math.hypot(b.x-a.x,b.y-a.y),nd=both?Math.round(len/2.6):0;
+      if(XG(a.g)||XG(b.g)){let dust='';const len=Math.hypot(b.x-a.x,b.y-a.y),nd=both?Math.round(len/4):0;
         for(let q=0;q<nd;q++){const t=(q+.5)/nd,sd=Math.sin((i*31+j*17+q*7.3))*43758.5,rr=sd-Math.floor(sd),sd2=Math.sin((i*13+j*29+q*3.1))*24634.6,r2=sd2-Math.floor(sd2);
           const off=(rr-.5)*5.5,nx=-(b.y-a.y)/(len||1),ny=(b.x-a.x)/(len||1);
           dust+=`<circle class="dust" style="animation-delay:-${(r2*4).toFixed(2)}s;animation-duration:${(2.2+rr*2.6).toFixed(2)}s" cx="${(a.x+(b.x-a.x)*t+nx*off).toFixed(1)}" cy="${(a.y+(b.y-a.y)*t+ny*off).toFixed(1)}" r="${(.28+r2*.55).toFixed(2)}" fill="${r2>.7?'#ffe8b8':'#e8ecff'}"/>`;}
-        return `<g class="xline" style="animation-delay:${(3+k*.04).toFixed(2)}s">${dust}</g><path class="xline" style="animation-delay:${(3+k*.04).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#d8c08a" stroke-width=".75" stroke-opacity="${both?.55:.15}" stroke-dasharray="2 2.4" stroke-linecap="round" fill="none"/>`;}
+        return `<g class="xline" style="animation-delay:${(3+k*.04).toFixed(2)}s">${dust}</g><path class="xline" style="animation-delay:${(3+k*.04).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#d8c08a" stroke-width=".6" stroke-opacity="${both?.32:.1}" stroke-dasharray="1.6 2.6" stroke-linecap="round" fill="none"/>`;}
       return `<path class="cline" pathLength="1" style="animation-delay:${(2.2+k*.06).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#ffd98a" stroke-width="${both?3.2:0}" stroke-opacity=".13" stroke-linecap="round" fill="none"/><path class="cline" pathLength="1" style="animation-delay:${(2.2+k*.06).toFixed(2)}s" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}" stroke="#c8b07a" stroke-width="${both?1:.6}" stroke-opacity="${both?.85:.3}" fill="none"/>`;}).join('');
     body+=L.stars.map((p,k)=>{const r0=L.rank[k];const st={x:p.x,y:p.y},sx=st.x,sy=st.y;const on2=lit(k);
-      return `<g class="glide${on2?' lit':''}" data-dx="${(sx-p.x).toFixed(1)}" data-dy="${(sy-p.y).toFixed(1)}" style="transform:translate(${(sx-p.x).toFixed(1)}px,${(sy-p.y).toFixed(1)}px)"><g opacity="${on2&&XG(p.g)?.88:1}">${on2&&XG(p.g)?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.2" fill="url(#sglow)" opacity=".85"/><circle class="pop" style="animation-delay:${(3+L.rank[k]*.05).toFixed(2)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#fbf0d6"/></g></g>`:''}${on2&&XG(p.g)?'':`${on2?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="url(#sglow)" style="animation-delay:-${(L.rank[k]*.37%2.8).toFixed(2)}s"/><circle class="bloom" style="animation-delay:${(2.5+L.rank[k]*.09).toFixed(2)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="url(#sglow)"/>`:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#f3dfae" opacity=".05"/>`}<path class="${on2?'pop':''}" style="${on2?`animation-delay:${(2.5+L.rank[k]*.09).toFixed(2)}s`:''}" d="${star4(+p.x.toFixed(1),+p.y.toFixed(1),on2?(p.g==='crown'||p.g==='bridge'?3.4:4.4):2.6)}" fill="${on2?'#ffe8a8':'#5d6787'}" opacity="${on2?1:.7}"/></g></g>`}`;}).join('');
+      return `<g class="glide${on2?' lit':''}" data-dx="${(sx-p.x).toFixed(1)}" data-dy="${(sy-p.y).toFixed(1)}" style="transform:translate(${(sx-p.x).toFixed(1)}px,${(sy-p.y).toFixed(1)}px)"><g opacity="${on2&&FG(p.g)?.5:on2&&XG(p.g)?.62:1}" class="${on2&&FG(p.g)?'floaty':''}" style="${on2&&FG(p.g)?`animation-delay:-${(L.rank[k]*1.7%9).toFixed(1)}s`:''}">${on2&&(XG(p.g)||FG(p.g))?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.2" fill="url(#sglow)" opacity=".85"/><circle class="pop" style="animation-delay:${(3+L.rank[k]*.05).toFixed(2)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2" fill="#fbf0d6"/></g></g>`:''}${on2&&(XG(p.g)||FG(p.g))?'':`${on2?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="8" fill="url(#sglow)" style="animation-delay:-${(L.rank[k]*.37%2.8).toFixed(2)}s"/><circle class="bloom" style="animation-delay:${(2.5+L.rank[k]*.09).toFixed(2)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="url(#sglow)"/>`:`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#f3dfae" opacity=".05"/>`}<path class="${on2?'pop':''}" style="${on2?`animation-delay:${(2.5+L.rank[k]*.09).toFixed(2)}s`:''}" d="${star4(+p.x.toFixed(1),+p.y.toFixed(1),on2?(p.g==='crown'||p.g==='bridge'?3.4:4.4):2.6)}" fill="${on2?'#ffe8a8':'#5d6787'}" opacity="${on2?1:.7}"/></g></g>`}`;}).join('');
     body+=L.labels.map((l,k)=>`<text class="lbl-in" style="animation-delay:${(3+k*.2).toFixed(1)}s" x="${l.x.toFixed(0)}" y="${l.y.toFixed(0)}" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-size="${l.small?9.5:11.5}" fill="${l.small?'#c8b07a':'#efe8da'}">${esc(l.t)}</text>`).join('');
     const short2=L.need-Math.min(L.n,L.need);
     const names=[L.A?`나의 ${L.A.ko}`:'',L.B?`${esc(h.name)}의 ${L.B.ko}`:''].filter(Boolean).join('와 ');
