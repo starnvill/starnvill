@@ -356,9 +356,9 @@ h2,h3{font-family:var(--font-serif-ko)}
 @keyframes gfall{from{transform:translateY(-14px);opacity:0}15%{opacity:1}to{transform:translateY(74px);opacity:.9}}
 
 .print{fill:#3b4766;stroke:rgba(255,255,255,.7);stroke-width:.45}
-.door-leaf{transform-box:fill-box;transform-origin:0 50%;transition:transform .42s cubic-bezier(.3,.7,.3,1)}
+.door-leaf{transform-box:fill-box;transform-origin:0 50%;transition:transform .4s steps(4,jump-end)}
 .door-open .door-leaf{transform:scaleX(.1)}
-.door-spill{opacity:0;transition:opacity .5s}
+.door-spill{opacity:0;transition:opacity .4s steps(3,jump-end)}
 .door-open .door-spill{opacity:.6}
 .scene{will-change:transform}
 .veil{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at 50% 56%,#e9bd7c 0,#b97a3c 48%,#4a2614 100%)}
@@ -3859,13 +3859,13 @@ function drawSky(t){
   cx.globalAlpha=1;
 }
 function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='rgba(255,255,255,.82)';fx.beginPath();const ts=t/1800;for(const f of flakes){if(f.hid)continue;const x=f.x+Math.sin(ts+f.w)*6;fx.moveTo(x+f.r,f.y);fx.arc(x,f.y,f.r,0,6.2832);}fx.fill();}
-let blocks=[],blockT=0,skyDrawT=0;var zoomUntil=0;
+let blocks=[],blockT=0,skyDrawT=0,lastT=0;var zoomUntil=0;
 function snowBlocks(){blocks=[];
   document.querySelectorAll('.scene [id^="hs-"], .plot .pill:not(.lot-pill), .sky-house').forEach(el=>{
     if(el.id&&el.id.startsWith('hs-')&&!S.houses[Number(el.id.slice(3))])return;
     const r=el.getBoundingClientRect();if(r.bottom<0||r.top>Ht)return;blocks.push([r.left+2,r.top+3,r.right-2,r.bottom]);});}
-function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
-  for(const f of flakes){f.y+=f.v;const x=f.x+Math.sin(t/1800+f.w)*6;
+function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}const dt=lastT?Math.min(4,Math.max(.25,(t-lastT)/16.667)):1;lastT=t;if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
+  for(const f of flakes){f.y+=f.v*dt;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
   if(t-skyDrawT>110){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
 
