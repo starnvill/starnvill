@@ -151,7 +151,7 @@ h2,h3{font-family:var(--font-serif-ko)}
 .room>svg.room-live{pointer-events:none;will-change:transform;inset:auto;left:34.722%;top:18.421%;width:30.556%;height:47.368%}
 .win-snow{position:absolute;top:11.579%;height:52.632%;width:16.111%;left:1.667%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 11%,100% 74%,0 100%)}
 .win-snow.r{left:82.222%;clip-path:polygon(0 11%,100% 0,100% 100%,0 74%)}
-.win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow:not(.big) .ws2{display:none}.win-snow:not(.big) .ws1{background-size:46px 80px;opacity:.7}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
+.win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow:not(.big) .ws2{display:none}.win-met i{position:absolute;width:46px;height:2.2px;margin-left:-3px;border-radius:2px;transform-origin:3px 50%;opacity:0;background:linear-gradient(90deg,#fffaf0 0,#ffe3b0 8%,rgba(255,190,200,.75) 32%,rgba(190,170,255,.4) 62%,rgba(150,180,255,0) 100%);border-radius:50%;will-change:transform,opacity;animation:wmet 7.2s cubic-bezier(.3,.5,.5,1) infinite}.win-met i::before{content:'';position:absolute;left:-3px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,232,190,.85) 45%,rgba(255,200,215,0) 72%)}@keyframes wmet{0%{transform:translate(0,0) rotate(-40deg);opacity:0}3%{opacity:1}13%{opacity:.9}19%{transform:translate(-70px,59px) rotate(-40deg);opacity:0}100%{transform:translate(-70px,59px) rotate(-40deg);opacity:0}}.win-met{clip-path:none}.win-snow:not(.big) .ws1{background-size:46px 80px;opacity:.7}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
 @keyframes wfall2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(4px,52cqh,0)}100%{transform:translate3d(-2px,106cqh,0)}}
 
 .flame{transform-origin:180px 239px;animation:flick 1.6s ease-in-out infinite alternate}
@@ -676,8 +676,8 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .ob-hero .ko-name{margin:-10px 0 18px}
 .with{letter-spacing:0;margin-right:.18em}
 .with{font-family:var(--font-display);font-style:italic;color:var(--champagne);font-size:.92em;letter-spacing:.02em;margin-right:.08em}
-.shoot{position:absolute;height:1.6px;border-radius:2px;background:linear-gradient(90deg,rgba(255,244,220,0),rgba(255,244,220,.95));box-shadow:0 0 6px rgba(255,236,190,.8);transform-origin:100% 50%;pointer-events:none}
-.shoot.rtl{background:linear-gradient(270deg,rgba(255,244,220,0),rgba(255,244,220,.95));transform-origin:0 50%}
+.shoot{position:absolute;height:2.4px;border-radius:2px;background:linear-gradient(90deg,rgba(150,180,255,0),rgba(190,170,255,.4) 38%,rgba(255,190,205,.75) 70%,#ffe3b0 92%,#fffaf0);border-radius:50%;filter:drop-shadow(0 0 3px rgba(255,214,180,.7));transform-origin:100% 50%;pointer-events:none}.shoot::after{content:'';position:absolute;right:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 28%,rgba(255,232,190,.85) 45%,rgba(255,200,215,0) 72%)}
+.shoot.rtl{background:linear-gradient(270deg,rgba(150,180,255,0),rgba(190,170,255,.4) 38%,rgba(255,190,205,.75) 70%,#ffe3b0 92%,#fffaf0);transform-origin:0 50%}.shoot.rtl::after{right:auto;left:-4px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cline{stroke-dashoffset:0}.lbl-in{opacity:1}}
 @media (max-width:360px){.v-head h1{font-size:34px}.dcount .n{font-size:54px}.grid3{gap:12px 8px}}
 @media (min-width:640px){
@@ -1385,9 +1385,11 @@ const SKY_COLORS=[['하늘색','#8ec5e8'],['핑크','#f2a7c3'],['보라','#a58fd
 // '분홍' was renamed '핑크' on 6 Dec: answers saved before then still say '분홍'
 const SKY_ALIAS={'분홍':'핑크'},skyName=k=>k==null?k:(SKY_ALIAS[k]||k),skyFind=k=>SKY_COLORS.find(c=>c[0]===skyName(k));
 const COLOR_NOTE='오늘 끌리는 색은 뭐예요? 각자 하나씩 골라요.';
-/* every house gets the colour sky once: the first lucky day from the 6th, or else the first free day (by the 23rd, so the sky shows before Christmas) */
-function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=23;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}
-  if(p._cs==null)for(let d=6;d<=23;d++){if(!teleDay(h,d)){p._cs=d;break;}}}return p._cs;}
+/* every house gets the colour note once, on a random day from the 7th to the 22nd (so the sky shows before Christmas).
+   houses that already opened it on the 6th (the old rule) keep that day */
+function colorSkyDay(h){const p=cocoaPlan(h);
+    const n6=cocoaPool(h)[p[6]],o6=cocoaOpened(h,6);if(!teleDay(h,6)&&n6&&n6[0]==='l'&&(o6.me||o6.them))return 6;
+    const days=[];for(let d=7;d<=22;d++)if(!teleDay(h,d))days.push(d);return days.length?days[hash('csday:'+h.id)%days.length]:null;}
 const AURORA_NOTE='내일 밤엔 오로라가 뜰 것 같은데요?',AUR_GREEN='#5fe0a0';
 /* the colour note is guaranteed once per house; about half the houses get it once more, a few days after the first (from the 7th, never on the aurora day) */
 function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;if(hash('cs2:'+h.id)%2)return null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=7&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
@@ -1455,7 +1457,7 @@ function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=
 /* answers to "today's question": each person writes one; the other's shows once you have answered too */
 function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
 const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
-const QA_KINDS=['q','m','e','l'];  // notes you can write into: questions, missions, and (since 6 Dec) emoji letters and lucky notes
+const QA_KINDS=['q','m','e'];  // notes you can write into: questions, missions, emoji letters (lucky notes just happen, no reply)
 const qaNote=n=>!!n&&QA_KINDS.includes(n.kind)&&n.extra!=='colorsky';  // the colour note keeps its colour picks
 const qaPh=n=>n.kind==='e'?'이모지로 답장해요':n.kind==='l'?'한 줄 답장을 남겨요':n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요';
 const qaBtn=n=>n.kind==='e'||n.kind==='l'?'답장하기':n.kind==='m'?'남기기':'답하기';
@@ -1535,7 +1537,7 @@ function fxWindowFill(fx){return fx==='colorsky'?'url(#fxColor)':fx==='sunset'?'
 const FX_DEFS=`<linearGradient id="fxSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2350"/><stop offset=".55" stop-color="#b5536a"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
    <linearGradient id="fxPink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140f33"/><stop offset=".55" stop-color="#3a2468"/><stop offset="1" stop-color="#7a3f86"/></linearGradient>`;
 function fxSVG(fx){
-  if(fx==='meteor')return `<g clip-path="url(#winL)"><path class="meteor" d="M58 70L36 92" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g><g clip-path="url(#winR)"><path class="meteor m2" d="M350 64L326 88" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></g>`;
+  if(fx==='meteor')return '';
   if(fx==='santa')return `<g clip-path="url(#winR)"><g class="santa-fly"><path d="M0 0Q6 4 14 1L16 -2H22L20 2Q12 8 2 5Z" fill="#0b1226"/><path d="M-14 -3l4-3 3 2 4-3 2 3-5 2-3-1-3 2Z M-26 -6l4-3 3 2 4-3 2 3-5 2-3-1-3 2Z" fill="#0b1226"/><path d="M-12 -2L2 1" stroke="#0b1226" stroke-width=".5"/><circle cx="-27" cy="-6" r=".9" fill="#ff6b5b"/></g></g>`;
   if(fx==='lights'){let b='',k=0;[[70,52,126,58],[126,58,180,50],[180,50,234,58],[234,58,290,52]].forEach(([x0,y0,x1,y1])=>{for(let t=.1;t<1;t+=.2){const x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(t*Math.PI)*6;b+=`<g class="bulb b${(k++*5+1)%6}"><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="1.6" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}"/><circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="4" fill="${['#ffd98f','#ff8f8f','#9fd0ff'][k%3]}" opacity=".18"/></g>`;}});
     return `<g class="fx-lights"><path d="M70 52Q98 64 126 58Q153 58 180 50Q207 58 234 58Q262 64 290 52" fill="none" stroke="#3b3326" stroke-width=".7"/>${b}</g>`;}
@@ -2459,6 +2461,7 @@ function giftsSVG(h){
     out+=`<g class="${h._newGift&&k===n-1?'gift-drop':''}"><ellipse cx="${x}" cy="${y+1}" rx="${w*.6}" ry="2" fill="#000" opacity=".3"/><rect x="${x-w/2}" y="${y-hh}" width="${w}" height="${hh}" fill="${f}" stroke="#c8b07a" stroke-width=".5"/><rect x="${x-w/2-1}" y="${y-hh-3}" width="${w+2}" height="4" fill="${f}" stroke="#c8b07a" stroke-width=".5"/><path d="M${x} ${y-hh-3}V${y}M${x-w/2} ${y-hh/2}H${x+w/2}" stroke="${r}" stroke-width="1.8"/><path d="M${x} ${y-hh-3}C${x-5} ${y-hh-9} ${x-8} ${y-hh-5} ${x-2} ${y-hh-3}M${x} ${y-hh-3}C${x+5} ${y-hh-9} ${x+8} ${y-hh-5} ${x+2} ${y-hh-3}" fill="none" stroke="${r}" stroke-width="1.2"/></g>`;}
   return out;
 }
+function winMetHTML(side){const m=side==='l'?[[72,4,0],[88,26,2.6],[60,14,5.1]]:[[78,8,1.4],[92,30,4]];return `<div class="win-snow win-met ${side}" aria-hidden="true">${m.map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;}
 function winSnowHTML(side,big){return `<div class="win-snow ${side}${big?' big':''}" aria-hidden="true"><b class="ws1"></b><b class="ws2"></b></div>`;}
 function windowSnow(id,x0,x1,big){
   let f='';for(let k=0;k<(big?30:22);k++){const x=x0+((k*37)%100)/100*(x1-x0),r=((.6+((k*13)%10)/10*.9)*(big?2:1)).toFixed(2),dur=(5+((k*7)%9)*.55).toFixed(2),del=(-((k*53)%90)/10).toFixed(2);
@@ -2816,7 +2819,7 @@ function renderHouse(){
     <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me&&!cueSeen(h,S.day,'cocoa')?`<button class="cocoa-call" data-act="cocoa"><svg class="mug-ico" viewBox="-9 -16 20 24" aria-hidden="true"><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="currentColor"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-3 -9q-2 -2.5 0 -5M2 -9q-2 -2.5 0 -5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
     ${(()=>{const fx=cocoaFx(h,d);return fx?`<p class="fx-line">✦ ${fxNote(fx)}</p>`:'';})()}
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
-    <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
+    <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow')+(fx==='meteor'?winMetHTML('l')+winMetHTML('r'):'');})()}
       <button class="wall-btn" data-act="wall" aria-label="벽에 걸린 추억 보기"></button>
       <button class="stocking s-to" id="stk-to" data-act="scroll" data-v="sent-list" aria-label="${esc(h.name)}에게 보낸 추억 ${h.sent.length}개">${h.sock?stockingSVG('','to',true,unopened,h.sock):stockingSVG(REL[h.rel].stock,'to',false,unopened)}<span class="tag">${esc(h.name)}에게</span></button>
       <button class="stocking s-me" id="stk-me" data-act="open-stocking" aria-label="나에게 온 추억${unhung?`, 새 추억 ${unhung}개가 양말 속에 있어요`:''}">${stockingSVG('','me',true,unhung,S.mySock)}${unhung?`<span class="badge new">+${unhung}</span>`:''}<span class="tag me">나에게</span></button>
