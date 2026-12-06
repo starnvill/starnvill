@@ -1460,7 +1460,7 @@ async function qaSend(day){const h=H(),d=day||rDay(),q=qaOf(h);if(q.mine[d]!=nul
   if(CLOUD){const {error}=await sb.from('daily_answer').insert({house_id:h.id,day:d,answer:v});if(error&&!/duplicate/i.test(error.message)){toast(errKo(error));if(bt)bt.disabled=false;return;}pingHouse();try{const r=await sb.rpc('answer_state');if(!r.error)(r.data||[]).forEach(x=>{if(x.house_id===h.id&&x.day===d&&x.author!==ME.id)q.theirs[d]=x.answer;});}catch(e){}}
   else if(q.theirs[d]==null&&hash(h.id+d)%3)q.theirs[d]=QA_DEMO[hash(h.id+':qa:'+d)%QA_DEMO.length];
   q.mine[d]=v;save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else if(day)openTreeNotes();toast('답을 남겼어요');}
-function cocoaFx(h,d){const y=d===25?cocoaNote(h,24):d>1&&d<25?cocoaNote(h,d-1):null;return y&&y.kind==='l'?y.extra:null;}
+function cocoaFx(h,d){const pd=d===25?24:d-1;if(!(pd>=1&&pd<=24))return null;const o=cocoaOpened(h,pd);if(!o.me&&!o.them)return null;const y=cocoaNote(h,pd);return y&&y.kind==='l'?y.extra:null;}
 function cocoaOf(h){S.cocoa=S.cocoa||{};const c=S.cocoa[h.id]=S.cocoa[h.id]||{mine:{},theirs:{}};c.mine=c.mine||{};c.theirs=c.theirs||{};return c;}
 function cocoaOpened(h,d){const c=cocoaOf(h);return {me:!!c.mine[d],them:!!c.theirs[d]};}
 // demo only: the other person "opens" most days so the tree and telepathy can be seen without a friend
