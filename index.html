@@ -1834,7 +1834,7 @@ setInterval(()=>{if(S.screen!=='house')return;const h=H();if(!h)return;const d=S
   if(!(d>=1&&d<=24)||cocoaOpened(h,d).me)document.querySelectorAll('.mug-chip:not(.game-chip),.cocoa-call').forEach(e=>e.remove());
   try{if(gamesToday().some(id=>gStat(h,id).plays>0)){const g=$('.game-chip');if(g)g.remove();}}catch(e){}},700);
 /* now and then my star says something: wish on the snow globe, play a game, open the cocoa ball */
-setInterval(()=>{if(document.hidden||S.screen!=='house'||$('.star-say')||!$('#modal').hidden)return;const room=$('.room'),h=H();if(!room||!h||Math.random()>.45)return;
+if(0)setInterval(()=>{if(document.hidden||S.screen!=='house'||$('.star-say')||!$('#modal').hidden)return;const room=$('.room'),h=H();if(!room||!h||Math.random()>.45)return;
   const d=S.day,lines=[],sp=$('.room .sofa-people'),alone=!sp||!sp.classList.contains('both');
   /* alone, my star mutters to itself; together, it talks to its partner */
   const L=alone?{g:['스노우볼에 갖고 싶은 선물 빌어야지~ 🎁','음… 스노우볼에 소원 하나 적어 둘까?'],c:['오늘 코코아볼 아직 안 열었지… 열어 봐야지 ☕'],a:['게임 한 판 해 볼까? 오늘 게임 열렸던데','심심한데… 게임기나 켜 볼까']}
