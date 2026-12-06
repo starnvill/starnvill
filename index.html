@@ -1382,13 +1382,13 @@ function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h
     for(const [kk,w] of COCOA_W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
   Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
 const SKY_COLORS=[['하늘색','#8ec5e8'],['분홍','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
-const COLOR_NOTE='좋아하는 색이 뭐예요? 각자 하나씩 골라요.';
+const COLOR_NOTE='오늘 끌리는 색은 뭐예요? 각자 하나씩 골라요.';
 /* every house gets the colour sky once: the first lucky day from the 6th, or else the first free day (by the 23rd, so the sky shows before Christmas) */
 function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=23;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}
   if(p._cs==null)for(let d=6;d<=23;d++){if(!teleDay(h,d)){p._cs=d;break;}}}return p._cs;}
 const AURORA_NOTE='내일 밤엔 오로라가 뜰 것 같은데요?',AUR_GREEN='#5fe0a0';
-/* the favourite-colour note comes back once more, a few days after the first (from the 7th, never on the aurora day) */
-function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=7&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
+/* the colour note is guaranteed once per house; about half the houses get it once more, a few days after the first (from the 7th, never on the aurora day) */
+function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;if(hash('cs2:'+h.id)%2)return null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=7&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
     const order=[];for(let d=cs+3;d<=23;d++)order.push(d);for(let d=cs-3;d>=7;d--)order.push(d);
     for(const d of order){if(!ok(d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs2=d;break;}}
     if(p._cs2==null){const mid=order.filter(ok);p._cs2=mid.length?mid[Math.min(mid.length-1,2)]:null;}}return p._cs2;}
@@ -1453,7 +1453,10 @@ function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=
 /* answers to "today's question": each person writes one; the other's shows once you have answered too */
 function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
 const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
-const QA_KINDS=['q','m'];  // notes you can write into: questions, and missions that ask you to write
+const QA_KINDS=['q','m','e','l'];  // notes you can write into: questions, missions, and (since 6 Dec) emoji letters and lucky notes
+const qaNote=n=>!!n&&QA_KINDS.includes(n.kind)&&n.extra!=='colorsky';  // the colour note keeps its colour picks
+const qaPh=n=>n.kind==='e'?'이모지로 답장해요':n.kind==='l'?'한 줄 답장을 남겨요':n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요';
+const qaBtn=n=>n.kind==='e'||n.kind==='l'?'답장하기':n.kind==='m'?'남기기':'답하기';
 async function qaSend(day){const h=H(),d=day||rDay(),q=qaOf(h);if(q.mine[d]!=null||!(d>=1&&d<=24))return;
   const el=day?$(`#qaIn${d}`):$('#qaInput');const v=(el&&el.value||'').trim().slice(0,120);if(!v){toast('한 줄이라도 적어 주세요');return;}
   const bt=day?$(`#qaBt${d}`):$('#qaSend');if(bt)bt.disabled=true;
@@ -1603,8 +1606,8 @@ function noteCard(h,d){
     body+=`<div class="tele-picks" role="group" aria-label="답 고르기">${n.choices.map((x,i)=>`<button class="tele-pick${mine===i?' on':''}" data-act="tele-pick" data-i="${i}"${mine!=null?' disabled':''}>${esc(x)}</button>`).join('')}</div>
       <p class="cs-sub">${mine==null?`${wa(h.name)} 같은 코코아볼을 받았어요. 서로의 답은 안 보이고, 한 번 고르면 바꿀 수 없어요.`:'별에 맡겼어요. 내일 아침, 집 문을 열면 통했는지 알려 드려요.'}</p>`;}
   if(n.kind==='l')body+=n.extra==='colorsky'?colorPickHTML(h,d):`<p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;
-  if(QA_KINDS.includes(n.kind)){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d];
-    body+=mine==null?`<div class="qa-box"><textarea id="qaInput" maxlength="120" rows="3" placeholder="${n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요'}"></textarea><button class="btn gold" id="qaSend" data-act="qa-send">답하기</button></div><p class="cs-sub">${ga(h.name)} 쓴 답은 내가 답하면 보여요.</p>`
+  if(qaNote(n)){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d];
+    body+=mine==null?`<div class="qa-box"><textarea id="qaInput" maxlength="120" rows="3" placeholder="${qaPh(n)}"></textarea><button class="btn gold" id="qaSend" data-act="qa-send">${qaBtn(n)}</button></div><p class="cs-sub">${ga(h.name)} 쓴 답은 내가 답하면 보여요.</p>`
       :`<div class="qa-ans"><p><small>나</small>${esc(mine)}</p><p><small>${esc(h.name)}</small>${them!=null?esc(them):`<em>아직 답하지 않았어요</em>`}</p></div>`;}
   const together=o.them&&o.me?`<p class="cs-together">${esc(h.name)}도 오늘 이 쪽지를 열었어요 ✦</p>`:'';
   const [ok,og]=ornKind(h,d);
@@ -1628,7 +1631,7 @@ function closeCocoa(){if(!CS)return;const {el}=CS;el.classList.remove('in');el.c
 function openTreeNotes(){
   const h=H(),c=cocoaOf(h);const days=[];for(let k=1;k<=Math.min(24,S.day);k++)if(c.mine[k])days.push(k);
   openModal(`${sheetHead('The Tree','트리에 걸린 쪽지')}<p class="hint-text" style="margin-top:-4px">코코아볼에서 나온 쪽지가 오너먼트가 되어 걸려요.<br>둘 다 연 날에는 쪽지에 ✦ 표시가 붙어요.</p>
-    ${days.length?`<div class="tree-notes">${days.reverse().map(k=>{const n=cocoaNote(h,k),o=cocoaOpened(h,k),tp=n.kind==='t'?teleOf(h):null,qa=QA_KINDS.includes(n.kind)?qaOf(h):null,extra=qa&&qa.mine[k]==null?`<div class="qa-box tn-qa"><textarea id="qaIn${k}" maxlength="120" rows="2" placeholder="${n.kind==='m'?'여기에 적어 주세요':'나의 답을 적어 주세요'}"></textarea><button class="btn gold" id="qaBt${k}" data-act="qa-send" data-d="${k}">${n.kind==='m'?'남기기':'답하기'}</button></div>`:qa&&qa.mine[k]!=null?`<p class="tn-x">나: ${esc(qa.mine[k])}${qa.theirs[k]!=null?` · ${esc(h.name)}: ${esc(qa.theirs[k])}`:''}</p>`:tp&&tp.mine[k]!=null?`<p class="tn-x">나: ${esc(n.choices[tp.mine[k]])}${tp.theirs[k]!=null&&tp.theirs[k]>=0&&k<S.day?` · ${esc(h.name)}: ${esc(n.choices[tp.theirs[k]])}${tp.theirs[k]===tp.mine[k]?' ✦':''}`:''}</p>`:'';
+    ${days.length?`<div class="tree-notes">${days.reverse().map(k=>{const n=cocoaNote(h,k),o=cocoaOpened(h,k),tp=n.kind==='t'?teleOf(h):null,qa=qaNote(n)?qaOf(h):null,extra=qa&&qa.mine[k]==null?`<div class="qa-box tn-qa"><textarea id="qaIn${k}" maxlength="120" rows="2" placeholder="${qaPh(n)}"></textarea><button class="btn gold" id="qaBt${k}" data-act="qa-send" data-d="${k}">${qaBtn(n)}</button></div>`:qa&&qa.mine[k]!=null?`<p class="tn-x">나: ${esc(qa.mine[k])}${qa.theirs[k]!=null?` · ${esc(h.name)}: ${esc(qa.theirs[k])}`:''}</p>`:tp&&tp.mine[k]!=null?`<p class="tn-x">나: ${esc(n.choices[tp.mine[k]])}${tp.theirs[k]!=null&&tp.theirs[k]>=0&&k<S.day?` · ${esc(h.name)}: ${esc(n.choices[tp.theirs[k]])}${tp.theirs[k]===tp.mine[k]?' ✦':''}`:''}</p>`:'';
       if(n.extra==='colorsky')return `<div class="tn tn-f"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}</p><p>${esc(n.text)}</p>${colorPickHTML(h,k)}</div>`;
       if(n.kind==='f')return `<div class="tn tn-f"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p>${fortHTML(h,k)}</div>`;
       return `<div class="tn"><p class="tn-d">12월 ${k}일 · ${COCOA_KO[n.kind]}${o.them?' · 함께 ✦':''}</p><p>${esc(n.text)}</p>${extra}</div>`;}).join('')}</div>`
@@ -1875,7 +1878,7 @@ const PILLOW=`<g transform="rotate(-10 44 270)"><rect x="34" y="259" width="21" 
 const CFG=window.SNV_SUPABASE||null;
 /* Kakao sign-in is paused: existing Kakao accounts stay signed in; new people use email. Set true to bring the button back. */
 const KAKAO_OPEN=false;
-const CLOUD=!!(CFG&&window.supabase&&/^https?:$/.test(location.protocol)&&!/[?&]demo\b/.test(location.search));
+const CLOUD=!!(CFG&&window.supabase&&/^https?:$/.test(location.protocol));  // ?demo was removed on 6 Dec: the real site never falls back to the prototype
 let sb=null,ME=null,cloudReady=false,cloudErr='';
 const REL_DB={love:'lovers',friend:'friends',family:'family'},REL_APP={lovers:'love',friends:'friend',family:'family'};
 const THEME_OF={love:'red',friend:'olive',family:'blue'};
@@ -2738,7 +2741,17 @@ function renderVillage(){
   santaNote();
 }
 /* a note from Santa: shown once per device, in November (new key so people who saw the old one see this once too) */
-function santaNote(){let seen=false;try{seen=!!localStorage.getItem('snv-santa-once');}catch(e){}
+/* a thank-you from Santa to people whose Feedback Box note changed the village (once per person) */
+const SANTA_THANKS={'6f609085-64a3-48f2-b574-e9ece065d628':{key:'snv-thanks-reply',what:'이제 모든 코코아볼 쪽지에<br><b>답장 칸</b>이 생겼어요.'}};
+function santaThanks(){const t=ME&&SANTA_THANKS[ME.id];if(!t)return false;let seen=false;try{seen=!!localStorage.getItem(t.key);}catch(e){}if(seen)return false;
+  setTimeout(()=>{if(S.screen!=='village'||!$('#modal').hidden)return;try{localStorage.setItem(t.key,'1');}catch(e){}
+    openModal(`<div class="santa-note"><p class="caps">A Note from Santa</p><h2>쪽지 잘 받았어요</h2>
+      <p>우체통에 넣어 준 소중한 피드백이<br>마을에 반영되었어요.</p>
+      <p>${t.what}</p>
+      <p>마을을 같이 만들어 줘서 고마워요 ✦</p>
+      <p class="sig">— 산타가</p>
+      <button class="primary" data-act="close">확인했어요</button></div>`);},900);return true;}
+function santaNote(){if(santaThanks())return;let seen=false;try{seen=!!localStorage.getItem('snv-santa-once');}catch(e){}
   if(seen||kstParts().m!==11)return;
   setTimeout(()=>{if(S.screen!=='village'||!$('#modal').hidden)return;try{localStorage.setItem('snv-santa-once','1');}catch(e){}
     openModal(`<div class="santa-note"><p class="caps">A Note from Santa</p><h2>마을에 온 걸 환영해요</h2>
@@ -3209,7 +3222,7 @@ function bookColours(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=co
     const col=x=>(SKY_COLORS.find(c=>c[0]===x)||[x,'#8ec5e8'])[1],cs=[a,b].filter(Boolean).map(col).sort((x,y)=>lumOf(x)-lumOf(y));
     out.push(`<div class="bk-sw">${bkArch(cs[0],cs[1]||shade(cs[0],.2),a&&a===b)}<p class="bk-swt"><small>${short(d+1)}</small><b>${dayLabel(d+1)}의 하늘</b><span>나 · ${esc(a||'—')}<br>${esc(h.name)} · ${esc(b||'—')}</span>${a&&a===b?'<em>✦ 같은 색, 오로라가 뜬 밤</em>':''}</p></div>`);}
   return out;}
-function bookAnswers(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||!(n.kind==='q'||n.kind==='m'))continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
+function bookAnswers(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!qaNote(n))continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
     out.push(`<div class="bk-qa"><p class="bk-q"><small>${short(d)} · Cocoa Ball</small>${esc(n.text)}</p><div class="bk-as">${a?`<p class="bk-a"><span>나</span>${esc(a)}</p>`:''}${b?`<p class="bk-a"><span>${esc(h.name)}</span>${esc(b)}</p>`:''}</div></div>`);}
   return out;}
 function openBook(){const h=H()||S.houses[0];if(!h)return;closeModal();
