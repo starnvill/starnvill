@@ -1799,12 +1799,13 @@ function theirStar(h){return h.star!=null?h.star:(hash(h.id)+7)%30;}
 function starD(cx,cy,R,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;d+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1);}return d+'Z';}
 function lumOf(hex){const n=parseInt(hex.slice(1),16);return (.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;}
 /* little things my star can wear: a Santa hat, a scarf, mittens, earmuffs */
+const SCARF_COLS=['#3f6b53','#a8343e','#34497f','#c99a3a','#8a6fa8','#d9777f','#5f8fa6','#6b4a3a'];
 const STAR_ACC=[['hat','산타 모자'],['scarf','목도리'],['mitt','장갑']];
 function accOf(isMe,h){return isMe?(S.myAcc||{}):((h&&h.acc)||{});}
 function starAcc(cx,cy,a){if(!a)return '';let g='';
   if(a.mitt){const m=`<g transform="rotate(-14)"><path d="M-.4 -3.4h2.2a3.4 3.4 0 0 1 0 6.8h-2.2z" fill="#c23a44"/><path d="M1.4 -1.6q1.6 0 2.4 1" fill="none" stroke="#e46a72" stroke-width=".45" stroke-linecap="round" opacity=".8"/><circle cx="2.6" cy="1.2" r=".5" fill="#f6efe2" opacity=".9"/><rect x="-2" y="-3.8" width="2.2" height="7.6" rx="1.1" fill="#f8f3ea"/></g>`;
     g+=`<g transform="translate(${cx+14.4} ${cy-4.6})">${m}</g><g transform="translate(${cx-14.4} ${cy-4.6}) scale(-1 1)">${m}</g>`;}
-  if(a.scarf)g+=`<path d="M${cx-10.4} ${cy+3.6}q10.4 3.2 20.8 0l.3 3.2q-10.7 3.4-21.4 0z" fill="#3f6b53"/><path d="M${cx-6} ${cy+4.8}v3M${cx-2} ${cy+5.3}v3.1M${cx+2} ${cy+5.3}v3.1M${cx+6} ${cy+4.8}v3" stroke="#f3ead6" stroke-width=".7" opacity=".55"/><path d="M${cx+5.6} ${cy+6.6}l.9 6.4l2.6-.3l-.6-6.6z" fill="#355a46"/><path d="M${cx+6.6} ${cy+13.3}v1M${cx+8} ${cy+13.1}v1" stroke="#355a46" stroke-width=".55" stroke-linecap="round"/><ellipse cx="${cx+6.8}" cy="${cy+6.6}" rx="1.8" ry="1.4" fill="#4b7c61"/>`;
+  if(a.scarf){const sc=SCARF_COLS[(+a.scarf||1)%SCARF_COLS.length],sd=shade(sc,-.18),sl=shade(sc,.15);g+=`<path d="M${cx-10.4} ${cy+3.6}q10.4 3.2 20.8 0l.3 3.2q-10.7 3.4-21.4 0z" fill="${sc}"/><path d="M${cx-6} ${cy+4.8}v3M${cx-2} ${cy+5.3}v3.1M${cx+2} ${cy+5.3}v3.1M${cx+6} ${cy+4.8}v3" stroke="#f3ead6" stroke-width=".7" opacity=".55"/><path d="M${cx+5.6} ${cy+6.6}l.9 6.4l2.6-.3l-.6-6.6z" fill="${sd}"/><path d="M${cx+6.6} ${cy+13.3}v1M${cx+8} ${cy+13.1}v1" stroke="${sd}" stroke-width=".55" stroke-linecap="round"/><ellipse cx="${cx+6.8}" cy="${cy+6.6}" rx="1.8" ry="1.4" fill="${sl}"/>`;}
   if(a.hat)g+=`<path d="M${cx-5.6} ${cy-13.2}q2.6-10.2 13.4-7.6q-3.2 2.4-4.4 7.6z" fill="#c8303a"/><circle cx="${cx+8}" cy="${cy-20.6}" r="2" fill="#fbfaf6"/><rect x="${cx-7}" y="${cy-14.6}" width="14" height="3.4" rx="1.7" fill="#fbfaf6"/>`;
   return `<g class="sacc">${g}</g>`;}
 function starFig(cx,idx,me,mug=true,cy=271,acc){
@@ -3950,7 +3951,7 @@ function act(a,t,h,e){
         <p class="caps sock-h">Pattern</p><div class="sock-ps">${SOCK_PATS.map(([k,n])=>`<button class="sock-p${cur.p===k?' on':''}" data-act="sock-p" data-v="${k}">${n}</button>`).join('')}</div>
         <button class="primary" data-act="sock-save" style="margin-top:16px">이 양말로 걸기</button>`;
       if(a==='sock-edit')openModal(html);else{const b=$('#modal .sheet')||$('#modal');const y=b.scrollTop;openModal(html);const b2=$('#modal .sheet')||$('#modal');b2.scrollTop=y;}break;}
-    case 'acc-edit':case 'acc-t':{const cur=S.accDraft=(a==='acc-edit'?{...(S.myAcc||{})}:S.accDraft||{});if(a==='acc-t')cur[t.dataset.v]=!cur[t.dataset.v];
+    case 'acc-edit':case 'acc-t':{const cur=S.accDraft=(a==='acc-edit'?{...(S.myAcc||{})}:S.accDraft||{});if(a==='acc-t')cur[t.dataset.v]=cur[t.dataset.v]?0:(t.dataset.v==='scarf'?1+Math.floor(Math.random()*SCARF_COLS.length):1);
       openModal(`${sheetHead('My Star','별 꾸미기')}<p class="hint-text" style="margin:0 0 4px">마음에 드는 걸 골라 내 별에게 입혀 줘요</p>
         <div class="acc-prev"><svg viewBox="-6 -8 52 52">${starFig(20,myStar(),true,false,22,cur)}</svg></div>
         <div class="acc-ts">${STAR_ACC.map(([k,n])=>`<button class="acc-t${cur[k]?' on':''}" data-act="acc-t" data-v="${k}"><svg viewBox="-6 -8 52 52">${starFig(20,myStar(),true,false,22,{[k]:1})}</svg><span>${n}</span></button>`).join('')}</div>
