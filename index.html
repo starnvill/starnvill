@@ -1381,7 +1381,9 @@ function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h
   const plan={};for(let d=COCOA_SWITCH;d<=24;d++){const tot=COCOA_W.reduce((t,[k,w])=>t+((lists[k]||[]).length?w:0),0);let x=R()*tot,k='q';
     for(const [kk,w] of COCOA_W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
   Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
-const SKY_COLORS=[['하늘색','#8ec5e8'],['분홍','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
+const SKY_COLORS=[['하늘색','#8ec5e8'],['핑크','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
+// '분홍' was renamed '핑크' on 6 Dec: answers saved before then still say '분홍'
+const SKY_ALIAS={'분홍':'핑크'},skyName=k=>k==null?k:(SKY_ALIAS[k]||k),skyFind=k=>SKY_COLORS.find(c=>c[0]===skyName(k));
 const COLOR_NOTE='오늘 끌리는 색은 뭐예요? 각자 하나씩 골라요.';
 /* every house gets the colour sky once: the first lucky day from the 6th, or else the first free day (by the 23rd, so the sky shows before Christmas) */
 function colorSkyDay(h){const p=cocoaPlan(h);if(p._cs===undefined){p._cs=null;for(let d=6;d<=23;d++){if(teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs=d;break;}}
@@ -1404,7 +1406,7 @@ function compHex(hex){const n=parseInt(hex.slice(1),16);let r=(n>>16)/255,g=(n>>
   if(mx!==mn){const d=mx-mn;S0=L>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H/=6;}
   H=(H+.5)%1;L=Math.min(.72,Math.max(.55,L));S0=Math.max(.55,S0);const q=L<.5?L*(1+S0):L+S0-L*S0,p=2*L-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p;};
   return '#'+[f(H+1/3),f(H),f(H-1/3)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');}
-function auroraCol(h){const q=qaOf(h),d=S.day-1;return q.mine[d]!=null&&q.mine[d]===q.theirs[d]?compHex((SKY_COLORS.find(c=>c[0]===q.mine[d])||[0,'#8ec5e8'])[1]):null;}
+function auroraCol(h){const q=qaOf(h),d=S.day-1;return q.mine[d]!=null&&skyName(q.mine[d])===skyName(q.theirs[d])?compHex((skyFind(q.mine[d])||[0,'#8ec5e8'])[1]):null;}
 function hueShift(hex,d){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
   if(mx!==mn){const e=mx-mn;s=l>.5?e/(2-mx-mn):e/(mx+mn);h=mx===r?(g-b)/e+(g<b?6:0):mx===g?(b-r)/e+2:(r-g)/e+4;h*=60;}
   h=((h+d)%360+360)%360;const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0');};return '#'+f(0)+f(8)+f(4);}
@@ -1432,7 +1434,7 @@ function auroraSVG(clip,x0,x1,col){
   return `<g clip-path="url(#${clip})" aria-hidden="true"><image class="win-aur" data-c="${col}" x="6" y="44" width="348" height="200" preserveAspectRatio="none" href="${winAurURL(col,0)}"/></g>`;}
 setInterval(()=>{if(reduce||document.hidden||document.body.classList.contains('arc-open')||document.body.classList.contains('booking'))return;const els=document.querySelectorAll('.win-aur');if(!els.length)return;
   const u=winAurURL(els[0].dataset.c,performance.now()/1000*.35);els.forEach(e=>e.setAttribute('href',u));},320);
-const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(SKY_COLORS.find(c=>c[0]===k)||[])[1]).filter(Boolean);};
+const skyCols=(h,d)=>{const q=qaOf(h);return [q.mine[d],q.theirs[d]].map(k=>(skyFind(k)||[])[1]).filter(Boolean);};
 /* sunset-style: night at the top, my colour, then theirs, glowing bright at the horizon */
 /* keep the hue, drop saturation and light: a dim echo of the sky */
 function toneDown(hex){let r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,sat=0,l=(mx+mn)/2;
@@ -1447,9 +1449,9 @@ async function colorPick(d,i){const h=H(),c=SKY_COLORS[i];if(!c)return;const q=q
   if(CLOUD){const {error}=await sb.from('daily_answer').insert({house_id:h.id,day:d,answer:c[0]});if(error&&!/duplicate/i.test(error.message)){delete q.mine[d];toast(errKo(error));return;}pingHouse();try{const r=await sb.rpc('answer_state');if(!r.error)(r.data||[]).forEach(x=>{if(x.house_id===h.id&&x.day===d&&x.author!==ME.id)q.theirs[d]=x.answer;});}catch(e){}}
   else if(q.theirs[d]==null&&hash(h.id+d)%2)q.theirs[d]=SKY_COLORS[hash(h.id+':cp:'+d)%SKY_COLORS.length][0];
   save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
-function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=k=>(SKY_COLORS.find(c=>c[0]===k)||['','#ccc'])[1];
+function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=k=>(skyFind(k)||['','#ccc'])[1];
   if(mine==null)return `<div class="fort-picks sky-picks">${SKY_COLORS.map((c,i)=>`<button class="fort-pick" data-act="color-pick" data-d="${d}" data-i="${i}" style="--fc:${c[1]}">${c[0]}</button>`).join('')}</div>`;
-  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(mine)}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(them)}</span>`:`<span class="wait">${ga(h.name)} 고르면 여기에 보여요</span>`}</div><p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;}
+  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(skyName(mine))}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(skyName(them))}</span>`:`<span class="wait">${ga(h.name)} 고르면 여기에 보여요</span>`}</div><p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;}
 /* answers to "today's question": each person writes one; the other's shows once you have answered too */
 function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
 const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
@@ -3218,8 +3220,8 @@ function bkArch(c1,c2,aur){const id='a'+Math.random().toString(36).slice(2,7);
   return `<svg viewBox="0 0 100 140" class="bk-arch"><defs><clipPath id="${id}"><path d="M8 140V50a42 42 0 0 1 84 0v90z"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixHex(shade(c1,-.62),'#141a40',.45)}"/><stop offset=".42" stop-color="${c1}"/><stop offset=".76" stop-color="${c2}"/><stop offset="1" stop-color="${mixHex(shade(c2,.6),'#ffe2b8',.45)}"/></linearGradient>${aur?`<linearGradient id="${id}r" x1="0" y1="1" x2="1" y2="0"><stop offset=".2" stop-color="${compHex(c1)}" stop-opacity="0"/><stop offset=".45" stop-color="${compHex(c1)}" stop-opacity=".55"/><stop offset=".7" stop-color="${compHex(c1)}" stop-opacity="0"/></linearGradient>`:''}</defs>
     <g clip-path="url(#${id})"><rect width="100" height="140" fill="url(#${id}g)"/>${aur?`<rect width="100" height="140" fill="url(#${id}r)"/>`:''}${[[24,30],[70,22],[54,46],[34,60],[80,54]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${.6+i%2*.4}" fill="#fff" opacity=".7"/>`).join('')}<path d="M0 128q25-10 50-2t50-4v18H0z" fill="#0d1430" opacity=".85"/></g>
     <path d="M8 140V50a42 42 0 0 1 84 0v90" fill="none" stroke="url(#bkfoil)" stroke-width="1.6"/><path d="M50 8v132M8 92h84" stroke="url(#bkfoil)" stroke-width=".8" opacity=".7"/></svg>`;}
-function bookColours(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||n.extra!=='colorsky')continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
-    const col=x=>(SKY_COLORS.find(c=>c[0]===x)||[x,'#8ec5e8'])[1],cs=[a,b].filter(Boolean).map(col).sort((x,y)=>lumOf(x)-lumOf(y));
+function bookColours(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||n.extra!=='colorsky')continue;const a=skyName(q.mine[d]),b=skyName(q.theirs[d]);if(!a&&!b)continue;
+    const col=x=>(skyFind(x)||[x,'#8ec5e8'])[1],cs=[a,b].filter(Boolean).map(col).sort((x,y)=>lumOf(x)-lumOf(y));
     out.push(`<div class="bk-sw">${bkArch(cs[0],cs[1]||shade(cs[0],.2),a&&a===b)}<p class="bk-swt"><small>${short(d+1)}</small><b>${dayLabel(d+1)}의 하늘</b><span>나 · ${esc(a||'—')}<br>${esc(h.name)} · ${esc(b||'—')}</span>${a&&a===b?'<em>✦ 같은 색, 오로라가 뜬 밤</em>':''}</p></div>`);}
   return out;}
 function bookAnswers(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!qaNote(n))continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
@@ -3284,7 +3286,7 @@ function bookFortune(h,me,them){const seed=hash(me+'|'+them+'|'+h.id+'|2027'),pi
     family:['가족운',[`식탁에 둘러앉는 시간이 늘어나는 해예요. 오래 미뤄 둔 가족사진을 찍기 좋고, 그 사진이 한 해의 가장 소중한 장면이 돼요.`,`표현이 서툴던 마음을 꺼내기 좋은 해예요. 짧은 문자 하나, 작은 선물 하나가 서로에게 생각보다 큰 위로가 돼요.`,`서로의 건강과 웃음이 가장 큰 복인 해예요. 주말의 산책, 함께 보는 영화 같은 평범한 시간이 한 해를 든든하게 채워 줘요.`]]};
   const rl=RELT[h.rel]||RELT.love;
   const MON=[['3월','새 학기처럼 설레는 시작이 기다려요'],['4월','꽃길처럼 일이 술술 풀려요'],['5월','함께 떠나는 짧은 여행에 운이 따라요'],['7월','오래 바라던 소식이 들려와요'],['9월','선선한 바람과 함께 좋은 인연이 와요'],['10월','노력한 만큼 열매를 거둬요']];
-  const q=qaOf(h),cnt={};Object.values(q.mine||{}).concat(Object.values(q.theirs||{})).forEach(v=>{if(SKY_COLORS.find(c=>c[0]===v))cnt[v]=(cnt[v]||0)+1;});
+  const q=qaOf(h),cnt={};Object.values(q.mine||{}).concat(Object.values(q.theirs||{})).forEach(v=>{if(skyFind(v)){v=skyName(v);cnt[v]=(cnt[v]||0)+1;}});
   const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||pick(SKY_COLORS,3)[0];
   const PLACE=[['바다가 보이는 창가','파도 소리가 마음을 맑게 해 줘요'],['둘만 아는 산책길','걷다 보면 좋은 생각이 떠올라요'],['오래된 서점의 구석 자리','우연히 펼친 책에 답이 있어요'],['해 질 녘 강가','노을이 소원을 들어 줘요'],['눈 오는 날의 골목','첫눈을 함께 맞으면 한 해가 포근해요'],['처음 가 보는 동네의 작은 카페','새로운 길에서 행운을 만나요']];
   const ITEM=[['따뜻한 머그잔','함께 마시는 한 잔이 하루를 지켜 줘요'],['손편지 한 장','쓰는 순간 마음이 단단해져요'],['필름 카메라','남긴 사진마다 복이 깃들어요'],['같은 노래가 담긴 플레이리스트','같이 듣는 노래가 행운의 주문이 돼요'],['나눠 가진 키링','서로를 떠올리게 하는 부적이에요'],['작은 향초','불을 켜는 밤마다 마음이 편안해져요']];
