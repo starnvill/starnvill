@@ -1387,17 +1387,18 @@ const SKY_ALIAS={'분홍':'핑크'},skyName=k=>k==null?k:(SKY_ALIAS[k]||k),skyFi
 const COLOR_NOTE='오늘 끌리는 색은 뭐예요? 각자 하나씩 골라요.';
 /* every house gets the colour note once, on a random day from the 7th to the 22nd (so the sky shows before Christmas).
    houses that already opened it on the 6th (the old rule) keep that day */
+function fxDays(h){const lo=Math.min(22,Math.max(7,h.born||1)),out=[];for(let d=lo;d<=22;d++)if(!teleDay(h,d))out.push(d);return out;}
 function colorSkyDay(h){const p=cocoaPlan(h);
-    const n6=cocoaPool(h)[p[6]],o6=cocoaOpened(h,6);if(!teleDay(h,6)&&n6&&n6[0]==='l'&&(o6.me||o6.them))return 6;
-    const days=[];for(let d=7;d<=22;d++)if(!teleDay(h,d))days.push(d);return days.length?days[hash('csday:'+h.id)%days.length]:null;}
+    const n6=cocoaPool(h)[p[6]],o6=cocoaOpened(h,6);if((h.born||1)<=6&&!teleDay(h,6)&&n6&&n6[0]==='l'&&(o6.me||o6.them))return 6;
+    const days=fxDays(h);return days.length?days[hash('csday:'+h.id)%days.length]:null;}
 const AURORA_NOTE='내일 밤엔 오로라가 뜰 것 같은데요?',AUR_GREEN='#5fe0a0';
 /* the colour note is guaranteed once per house; about half the houses get it once more, a few days after the first (from the 7th, never on the aurora day) */
-function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;if(hash('cs2:'+h.id)%2)return null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=7&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
+function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;if(hash('cs2:'+h.id)%2)return null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=Math.max(7,h.born||1)&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
     const order=[];for(let d=cs+3;d<=23;d++)order.push(d);for(let d=cs-3;d>=7;d--)order.push(d);
     for(const d of order){if(!ok(d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs2=d;break;}}
     if(p._cs2==null){const mid=order.filter(ok);p._cs2=mid.length?mid[Math.min(mid.length-1,2)]:null;}}return p._cs2;}
 /* one more lucky day per house (from the 7th) turns into an aurora night */
-function auroraDay(h){const p=cocoaPlan(h);if(p._au===undefined){p._au=null;const cs=colorSkyDay(h);for(let d=7;d<=23;d++){if(d===cs||teleDay(h,d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._au=d;break;}}}return p._au;}
+function auroraDay(h){const cs=colorSkyDay(h),all=fxDays(h).filter(d=>d!==cs);if(!all.length)return null;const far=all.filter(d=>Math.abs(d-cs)>=2);const pick=far.length?far:all;return pick[hash('auday:'+h.id)%pick.length];}
 function winAurCol(h,fx){return fx==='aurora'?AUR_GREEN:fx==='colorsky'?auroraCol(h):null;}
 function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}
   if(d>=COCOA_SWITCH&&(d===colorSkyDay(h)||d===colorSkyDay2(h)))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
@@ -1903,6 +1904,7 @@ function sentToday(h){return h.sent.filter(m=>m.date&&!(CLOUD&&DEMO_OK)?m.date==
 // ?tester (or ?tester=7) lets Harang walk through December early; ?notester turns it off
 function testerDay(){try{const q=location.search.match(/[?&]tester(?:=(\d+))?/);if(/[?&]notester\b/.test(location.search))localStorage.removeItem('snv-tester');
   else if(q)localStorage.setItem('snv-tester',String(Math.min(25,Math.max(1,Number(q[1])||1))));return Number(localStorage.getItem('snv-tester'))||0;}catch(e){return 0;}}
+const bornDay=t=>{const x=new Date(Date.parse(t)+9*3600e3);return isNaN(x)?1:x.getUTCMonth()===11?x.getUTCDate():1;};
 const dayOfDate=s=>{const [y,m,d]=String(s).split('-').map(Number);return m===12?Math.min(d,25):1;};
 const bdOf=s=>{if(!s)return null;const [,m,d]=String(s).split('-').map(Number);return {m,d};};
 const errKo=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
@@ -1977,7 +1979,7 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
       const name=op?op.name:r.guest_name;
       const wishTheirs=other?ws.data.filter(w=>w.owner===other).map(w=>{const cl=cs.data.find(c=>c.wish_id===w.id);const ow=(o.wishTheirs||[]).find(x=>x.id===w.id)||{};
         return {id:w.id,n:w.title,l:w.link||'',c:!!cl,mineClaim:!!(cl&&cl.santa===ME.id),by:cl?(cl.santa===ME.id?r.id:'_'):null,v:ow.v||false};}):[];
-      return {id:r.id,name,rel,tex:r.texture||'brick',roof:r.roof||'slate',color:r.color||null,crown:r.crown||'wreath',deco:dz?{paper:dz.paper,floor:dz.floor,sofa:dz.sofa}:(o.deco||{}),theme:(dz&&THEMES[dz.theme]?dz.theme:null)||(dz?THEME_OF[rel]:o.theme||THEME_OF[rel]),owner:mine,pending:!other,invite:mine?r.invite_code:null,
+      return {id:r.id,born:bornDay(r.created_at),name,rel,tex:r.texture||'brick',roof:r.roof||'slate',color:r.color||null,crown:r.crown||'wreath',deco:dz?{paper:dz.paper,floor:dz.floor,sofa:dz.sofa}:(o.deco||{}),theme:(dz&&THEMES[dz.theme]?dz.theme:null)||(dz?THEME_OF[rel]:o.theme||THEME_OF[rel]),owner:mine,pending:!other,invite:mine?r.invite_code:null,
         sent,recv,wishTheirs,wishMine:[],letter:myL?myL.body:(o.letter||''),
         theirLetter:thL?thL.body:(unlocked?`${name}의 편지는 비어 있어요.`:`${name}의 편지는 25일에 열려요.`),
         theirBirthday:op?bdOf(op.birthday):null,star:op&&op.star!=null?op.star:null,sock:op&&op.sock&&typeof op.sock==='object'?op.sock:null,acc:op&&op.acc&&typeof op.acc==='object'?op.acc:null,playlist:o.playlist||defaultPlaylist(name),now:o.now||0};});
