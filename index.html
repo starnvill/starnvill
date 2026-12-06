@@ -1462,6 +1462,8 @@ async function qaSend(day){const h=H(),d=day||rDay(),q=qaOf(h);if(q.mine[d]!=nul
   q.mine[d]=v;save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else if(day)openTreeNotes();toast('답을 남겼어요');}
 function cocoaFx(h,d){const pd=d===25?24:d-1;if(!(pd>=1&&pd<=24))return null;const o=cocoaOpened(h,pd);if(!o.me&&!o.them)return null;const y=cocoaNote(h,pd);return y&&y.kind==='l'?y.extra:null;}
 function cocoaOf(h){S.cocoa=S.cocoa||{};const c=S.cocoa[h.id]=S.cocoa[h.id]||{mine:{},theirs:{}};c.mine=c.mine||{};c.theirs=c.theirs||{};return c;}
+function cueSeen(h,d,k){try{return localStorage.getItem('snv-cue-'+h.id+'-'+d+'-'+k)==='1';}catch(e){return false;}}
+function markCue(h,d,k){try{localStorage.setItem('snv-cue-'+h.id+'-'+d+'-'+k,'1');}catch(e){}}
 function cocoaOpened(h,d){const c=cocoaOf(h);return {me:!!c.mine[d],them:!!c.theirs[d]};}
 // demo only: the other person "opens" most days so the tree and telepathy can be seen without a friend
 function cocoaDemoFill(h){if(CLOUD)return;const c=cocoaOf(h),t=teleOf(h);for(let d=1;d<=S.day&&d<=24;d++){const R=rng(hash(h.id+':t:'+d));
@@ -2719,7 +2721,7 @@ function renderVillage(){
     const st=`left:${((p.x-70*p.s)/360*100).toFixed(2)}%;top:${((p.y-108*p.s-120)/420*100).toFixed(2)}%;width:${(140*p.s/360*100).toFixed(2)}%;height:${((108*p.s+40)/420*100).toFixed(2)}%`;
     if(!h) return `<button class="plot" style="${st}" data-act="newhouse" aria-label="빈 집터, 새 집 짓기"><span class="pill lot-pill"><span class="nm">새 집 짓기</span></span></button>`;
     const today=h.recv.some(m=>m.day===d)&&d>0&&d<25;
-    return `<button class="plot" style="${st}" data-act="open" data-id="${h.id}" aria-label="${esc(h.name)}의 집으로 들어가기"><span class="pill">${today?'<i class="dot"></i>':''}${d>=1&&d<=24&&!cocoaOpened(h,d).me?`<span class="pill-mug" title="오늘의 코코아볼이 도착했어요"><svg viewBox="-9 -17 20 24" aria-hidden="true"><path class="vc-steam" d="M-3 -9q-2 -2.5 0 -5t0 -5M2 -9q-2 -2.5 0 -5t0 -5" fill="none" stroke="#f6e3b0" stroke-width="1.1" stroke-linecap="round"/><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="#f3e6cc" stroke="#c8a45c" stroke-width=".9"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="#c8a45c" stroke-width="1.3"/><ellipse cx="-1" cy="-7" rx="6" ry="1.4" fill="#6b4630"/></svg></span>`:''}<span class="tag">${REL[h.rel].en}</span><span class="nm">${withN(h.name)}</span></span></button>`;}).join('');
+    return `<button class="plot" style="${st}" data-act="open" data-id="${h.id}" aria-label="${esc(h.name)}의 집으로 들어가기"><span class="pill">${today&&!cueSeen(h,d,'visit')?'<i class="dot"></i>':''}<span class="tag">${REL[h.rel].en}</span><span class="nm">${withN(h.name)}</span></span></button>`;}).join('');
   const post=`<button class="plot post-hit" style="left:${((238-18)/360*100).toFixed(2)}%;top:${((522-50-120)/420*100).toFixed(2)}%;width:${(36/360*100).toFixed(2)}%;height:${(56/420*100).toFixed(2)}%" data-act="feedback" aria-label="우체통, 개발자에게 편지 쓰기"><span class="post-tag"><span class="pt-en">Feedback Box</span><span class="pt-ko">개발자에게 한 줄</span></span></button>`;
   const rows=S.houses.map((h,i)=>{const today=h.recv.some(m=>m.day===d)&&d>0&&d<25;
     return `<button class="res-row" data-act="open" data-id="${h.id}"><span class="nm"><span class="tag">${REL[h.rel].en}</span>${withN(h.name)}</span><span class="st">보낸 ${h.sent.length} · 받은 ${h.recv.length}</span>${today?`<span class="notice">오늘 ${ga(h.name)} 추억을 넣었어요</span>`:''}</button>`;}).join('');
@@ -2796,7 +2798,7 @@ function renderHouse(){
     <div class="topbar"><button class="link-btn" data-act="home">← Village</button>
       <div class="title"><p class="tag">${REL[h.rel].en}</p><h2>${withN(h.name)}</h2></div>
       <span style="min-width:64px"></span></div>
-    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me?`<button class="cocoa-call" data-act="cocoa"><svg class="mug-ico" viewBox="-9 -16 20 24" aria-hidden="true"><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="currentColor"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-3 -9q-2 -2.5 0 -5M2 -9q-2 -2.5 0 -5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
+    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me&&!cueSeen(h,S.day,'cocoa')?`<button class="cocoa-call" data-act="cocoa"><svg class="mug-ico" viewBox="-9 -16 20 24" aria-hidden="true"><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="currentColor"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-3 -9q-2 -2.5 0 -5M2 -9q-2 -2.5 0 -5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
     ${(()=>{const fx=cocoaFx(h,d);return fx?`<p class="fx-line">✦ ${fxNote(fx)}</p>`:'';})()}
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow');})()}
@@ -2807,8 +2809,8 @@ function renderHouse(){
       <button class="lp-btn" data-act="playlist" aria-label="레코드 플레이어, 함께 듣는 플레이리스트 열기"></button>
       <button class="sound-btn" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>
       <button class="tree-btn" data-act="tree" aria-label="트리, 모은 쪽지 다시 보기"></button>
-      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?'<button class="mug-chip" data-act="cocoa">Today\'s Cocoa Ball</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
-      <button class="arcade-btn" data-act="arcade" aria-label="게임기, 미니게임 하기">${arcadeSVG()}</button>${(()=>{try{return gamesToday().every(id=>gStat(h,id).plays===0)?'<button class="mug-chip game-chip" data-act="arcade">Today\'s Games</button>':'';}catch(e){return '';}})()}
+      ${seatTags(h)}${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me&&!cueSeen(h,rDay(),'cocoa')?'<button class="mug-chip" data-act="cocoa">Today\'s Cocoa Ball</button>':''}<button class="mug-btn${rDay()>=1&&rDay()<=24&&!cocoaOpened(h,rDay()).me?' ready':''}" data-act="cocoa" aria-label="머그잔, 오늘의 코코아볼 열기"></button>
+      <button class="arcade-btn" data-act="arcade" aria-label="게임기, 미니게임 하기">${arcadeSVG()}</button>${(()=>{try{return gamesToday().every(id=>gStat(h,id).plays===0)&&!cueSeen(h,rDay(),'games')?'<button class="mug-chip game-chip" data-act="arcade">Today\'s Games</button>':'';}catch(e){return '';}})()}
       <button class="globe-btn${GLOBE_LOCKED?' locked':''}" data-act="globe" aria-label="스노우볼, ${GLOBE_LOCKED?'잠김':'서로의 위시리스트 열기'}">${globeSVG('rg',bodyOf(h))}</button>
     </div>
     <div class="legend">${unhung?`<span class="lg-new">니트 양말이 부풀었어요 · 눌러서 ${unhung}개를 벽에 걸어요</span>`:''}<span>벨벳 양말 · 내가 ${esc(h.name)}에게<b>${h.sent.length}</b>${unopened?` (${ga(h.name)} 아직 안 연 것 ${unopened})`:''}</span><span>벽 · 서로 걸어 둔 추억<b>${wallOf(h).length}</b></span><span>레코드 · 함께 듣는 플레이리스트</span><span>스노우볼 · 서로 갖고 싶은 선물</span><span>머그잔 · 오늘의 코코아볼</span><span>게임기 · 미니게임과 랭킹</span><span>트리 · 모은 쪽지<b>${Object.keys(cocoaOf(h).mine).length}</b></span>${S.day===25?`<span>선물 · 산타가 두고 간 것<b>${S.wishMine.filter(w=>w.c&&w.by===h.id).length}</b></span>`:''}</div>
@@ -3895,7 +3897,7 @@ document.addEventListener('click',e=>{
 });
 function act(a,t,h,e){
   switch(a){
-    case 'open':enterHouse(t.dataset.id);break;
+    case 'open':markCue({id:t.dataset.id},S.day,'visit');enterHouse(t.dataset.id);break;
     case 'home':S.winTips=3;leaveHouse();break;
     case 'deco-open':openModal(decoSheet(h));break;
     case 'santa-never':try{localStorage.setItem('snv-santa-note','never');}catch(e){}closeModal();toast('산타 공지를 더 보여 주지 않을게요');break;
@@ -3983,7 +3985,7 @@ function act(a,t,h,e){
     case 'theme':if(!REL_THEMES[h.rel].includes(t.dataset.v))break;h.theme=t.dataset.v;save();renderHouseKeepModal();break;
     case 'globe':if(GLOBE_LOCKED){toast('스노우볼은 잠겨 있어요. 곧 열려요');break;}if(S.day===0){toast('스노우볼 위시리스트는 12월 1일에 열려요');break;}if(S.day>=25){openSantaGlobe();break;}openGlobe();break;
     case 'globe-list':openGlobe();break;
-    case 'cocoa':openCocoa();break;
+    case 'cocoa':{const h=H();if(h){markCue(h,S.day,'cocoa');markCue(h,rDay(),'cocoa');}document.querySelectorAll('.mug-chip:not(.game-chip),.cocoa-call').forEach(e=>e.remove());openCocoa();break;}
     case 'cocoa-pour':cocoaPour(t);break;
     case 'cocoa-close':closeCocoa();break;
     case 'tree':if(S.day===0){toast('트리는 12월 1일부터 쪽지로 하나씩 채워져요');break;}openTreeNotes();break;
@@ -4000,7 +4002,7 @@ function act(a,t,h,e){
     case 'sound':audioUnlock();if(S.sound!==false&&!AUD.playing){if(S.screen==='house')houseMusic();else{AUD.kind='';sceneMusic();}t.textContent='♪ On';toast('배경음악을 켰어요');break;}S.sound=S.sound===false;save();if(S.sound===false)musicStop();else if(S.screen==='house')houseMusic();else sceneMusic();t.textContent=S.sound===false?'♪ Off':'♪ On';toast(S.sound===false?'배경음악을 껐어요':'배경음악을 켰어요');break;
     case 'lp-play':case 'lp-toggle':case 'lp-next':case 'lp-up':case 'lp-down':case 'lp-del':case 'lp-add':lpAct(a,t,h);break;
     case 'demo-claim':{const w=h.wishMine[Number(t.dataset.i)];w.c=true;h._newGift=true;save();closeModal();renderHouse();delete h._newGift;save();toast('누군가 산타가 되어 양말 아래 선물을 두고 갔어요');break;}
-    case 'arcade':openArcade();break;
+    case 'arcade':{const h=H();if(h){markCue(h,S.day,'games');markCue(h,rDay(),'games');}const g=$('.game-chip');if(g)g.remove();openArcade();break;}
     case 'wall':{const un=S.day===25;const all=wallOf(h);
       openModal(`${sheetHead('The Gallery Wall','벽에 걸린 추억')}<p class="hint-text" style="margin:0 0 16px">${un?`${wa(h.name)} 주고받은 추억이 모두 열렸어요`:`양말을 열면 서로의 추억이 하나씩 걸려요. 12월 25일에 모두 뒤집혀요`}</p>
         ${all.length?`<div class="grid3">${all.map(({m,w})=>un?matCard(m,w):envelope(m)).join('')}</div>`:'<p class="empty">아직 걸린 추억이 없어요.</p>'}`);break;}
