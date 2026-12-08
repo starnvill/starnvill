@@ -821,7 +821,7 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .story-sheet .story-tip b{color:var(--champagne);font-weight:500}
 .story-sheet .ghost,.story-sheet .primary{width:100%;margin-top:8px}
 .story-btn{margin-top:10px;background:none;border:1px solid rgba(200,176,122,.45);color:var(--champagne);font-family:var(--font-body);font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
-.story-top{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:rgba(214,190,135,.95);border:1px solid rgba(200,176,122,.35);background:linear-gradient(110deg,rgba(8,14,32,.25) 35%,rgba(233,210,154,.22) 50%,rgba(8,14,32,.25) 65%) 0 0/250% 100%;box-shadow:0 0 10px rgba(233,210,154,.12);animation:storyShine 4.5s ease-in-out infinite}@keyframes storyShine{0%,55%{background-position:120% 0}100%{background-position:-30% 0}}.santa-note{margin:16px 0 4px;padding:14px 14px 12px;border:1px dashed rgba(200,176,122,.4);border-radius:12px;background:rgba(255,255,255,.03);text-align:center}.santa-note p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-note .sn-from{font-family:var(--font-serif-ko);font-size:14px;color:var(--champagne);margin-bottom:6px}.santa-note .fb-in{margin-bottom:8px}
+.story-top{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:rgba(214,190,135,.95);border:1px solid rgba(200,176,122,.35);background:linear-gradient(110deg,rgba(8,14,32,.25) 35%,rgba(233,210,154,.22) 50%,rgba(8,14,32,.25) 65%) 0 0/250% 100%;box-shadow:0 0 10px rgba(233,210,154,.12);animation:storyShine 4.5s ease-in-out infinite}@keyframes storyShine{0%,55%{background-position:120% 0}100%{background-position:-30% 0}}.santa-note{margin:16px 0 4px;padding:14px 14px 12px;border:1px dashed rgba(200,176,122,.4);border-radius:12px;background:rgba(255,255,255,.03);text-align:center}.santa-note p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-note .sn-from{font-family:var(--font-serif-ko);font-size:14px;color:var(--champagne);margin-bottom:6px}.santa-note .fb-in{margin-bottom:8px}.sn-lock{margin:4px 0 2px!important;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted)!important;font-size:13px!important}.story-sheet .text-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;margin:2px 0 0;cursor:pointer}
 @keyframes storyPulse{0%,100%{box-shadow:0 6px 18px rgba(200,176,122,.22)}50%{box-shadow:0 6px 26px rgba(233,210,154,.5)}}
 .santa-note h2{font-family:var(--font-serif-ko);font-weight:500;font-size:21px;margin:6px 0 18px}
 .santa-note p{font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 12px}
@@ -2798,18 +2798,25 @@ async function makeStory(){
   txt('starnvill.vercel.app',1855,`400 30px ${SANS}`,'#c8b07a',4);
   const blob=await new Promise(ok=>c.toBlob(ok,'image/png'));
   return {url:URL.createObjectURL(blob),file:new File([blob],'starnvill-story.png',{type:'image/png'})};}
+/* the wish box opens only after the story was shared: tapping share arms it, and coming back to the app (after leaving it) unlocks it */
+let storyArmed=false;
+function storyShared(){try{return localStorage.getItem('snv-story-shared')==='1';}catch(e){return false;}}
+function storyArm(){storyArmed=true;}
+document.addEventListener('visibilitychange',()=>{if(!storyArmed)return;if(document.hidden){storyArmed='left';return;}
+  if(storyArmed==='left'){storyArmed=false;try{localStorage.setItem('snv-story-shared','1');}catch(e){}
+    const lk=$('.sn-lock');if(lk){lk.outerHTML=`<textarea id="santaIn" class="fb-in" maxlength="600" rows="3" placeholder="이런 기능이 있으면 좋겠어요, 이런 쪽지가 나왔으면…"></textarea><button class="primary" data-act="santa-wish">산타에게 보내기</button>`;toast('공유해 줘서 고마워요! 이제 산타에게 소원을 적어 주세요 🎅');}}});
 async function openStory(){openModal(`<div class="story-sheet"><p class="caps">Share</p><h2>카드를 만들고 있어요…</h2><div class="story-prev"></div><button class="ghost" data-act="close">닫기</button></div>`);
   try{if(STORY)URL.revokeObjectURL(STORY.url);STORY=await makeStory();}catch(e){console.warn(e);toast('카드를 만들지 못했어요. 다시 눌러 주세요');closeModal();return;}
   if($('#modal').hidden)return;
   const canShare=!!(navigator.canShare&&navigator.canShare({files:[STORY.file]}));
   openModal(`<div class="story-sheet"><p class="caps">Share</p><h2>별과 마을 알리기</h2>
     <div class="story-prev" style="background-image:url(${STORY.url})"></div>
-    <button class="primary" data-act="story-link">링크 복사하기</button>
-    ${canShare?'<button class="ghost" data-act="story-share">이 카드로 스토리 올리기</button>':'<button class="ghost" data-act="story-save">카드 이미지 저장하기</button>'}
-    <p class="story-tip">스토리에 올릴 땐 <b>링크 스티커</b>에<br>복사한 링크를 붙여 주세요</p>
+    <button class="primary" data-act="story-go">${canShare?'스토리에 올리기':'카드 저장하고 스토리에 올리기'}</button>
+    <p class="story-tip">누르면 <b>링크가 자동으로 복사</b>돼요.<br>스토리에서 <b>링크 스티커</b>에 붙여 넣기만 하면 끝!</p>
+    <button class="text-link" data-act="story-link">링크만 복사하기</button>
     <div class="santa-note"><p class="sn-from">🎅 산타의 쪽지</p><p>스토리로 공유해 주세요!<br>공유하고 돌아와서 아래 칸에 바라는 걸 적어 주면,<br>산타가 최대한 들어줄게요.</p>
-      <textarea id="santaIn" class="fb-in" maxlength="600" rows="3" placeholder="이런 기능이 있으면 좋겠어요, 이런 쪽지가 나왔으면…"></textarea>
-      <button class="primary" data-act="santa-wish">산타에게 보내기</button></div>
+      ${storyShared()?`<textarea id="santaIn" class="fb-in" maxlength="600" rows="3" placeholder="이런 기능이 있으면 좋겠어요, 이런 쪽지가 나왔으면…"></textarea>
+      <button class="primary" data-act="santa-wish">산타에게 보내기</button>`:'<p class="sn-lock">🔒 스토리에 올리고 돌아오면 열려요</p>'}</div>
     <button class="ghost" data-act="close">닫기</button></div>`);}
 /* a note from Santa: shown once per device, in November (new key so people who saw the old one see this once too) */
 /* a thank-you from Santa to people whose Feedback Box note changed the village (once per person) */
@@ -4043,9 +4050,11 @@ function act(a,t,h,e){
       const done=()=>{t.value='';toast('산타가 잘 받았어요. 최대한 들어줄게요 🎅');};
       if(!CLOUD){done();break;}
       t.disabled=true;sb.from('feedback').insert({body:'[산타 소원] '+body,name:S.myName||null,page:'story-santa'}).then(({error})=>{t.disabled=false;if(error){toast('잠시 후 다시 보내 주세요');return;}done();});break;}
-    case 'story-share':if(STORY&&navigator.share){navigator.share({files:[STORY.file]}).catch(()=>{});}break;
-    case 'story-save':if(STORY){const a=document.createElement('a');a.href=STORY.url;a.download='starnvill-story.png';document.body.appendChild(a);a.click();a.remove();toast('이미지를 저장했어요');}break;
-    case 'story-link':(navigator.clipboard?navigator.clipboard.writeText('https://starnvill.vercel.app'):Promise.reject()).then(()=>toast('링크를 복사했어요. 스토리 링크 스티커에 붙여 넣어 주세요'),()=>prompt('이 링크를 복사해 주세요','https://starnvill.vercel.app'));break;
+    case 'story-go':{if(!STORY)break;const L='https://starnvill.vercel.app';try{navigator.clipboard&&navigator.clipboard.writeText(L).catch(()=>{});}catch(e){}
+      storyArm();
+      if(navigator.canShare&&navigator.canShare({files:[STORY.file]})){navigator.share({files:[STORY.file]}).catch(()=>{});}
+      else{const a=document.createElement('a');a.href=STORY.url;a.download='starnvill-story.png';document.body.appendChild(a);a.click();a.remove();toast('카드를 저장하고 링크를 복사했어요. 스토리에 올리고 링크 스티커에 붙여 주세요');}break;}
+    case 'story-link':storyArm();(navigator.clipboard?navigator.clipboard.writeText('https://starnvill.vercel.app'):Promise.reject()).then(()=>toast('링크를 복사했어요'),()=>prompt('이 링크를 복사해 주세요','https://starnvill.vercel.app'));break;
     case 'share-app':{const url='https://starnvill.vercel.app',text='12월 한 달, 둘만의 작은 집에서 매일 코코아볼을 열어요 ☕✨ 별과 마을에 놀러 와!';
       if(navigator.share){navigator.share({title:'별과 마을 · Star n Vill\'',text,url}).catch(()=>{});}
       else{const t=text+'\n'+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요. 친구에게 붙여넣어 보내 주세요'),()=>{prompt('이 링크를 복사해서 보내 주세요',url);});}
