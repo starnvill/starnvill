@@ -821,7 +821,7 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .story-sheet .story-tip b{color:var(--champagne);font-weight:500}
 .story-sheet .ghost,.story-sheet .primary{width:100%;margin-top:8px}
 .story-btn{margin-top:10px;background:none;border:1px solid rgba(200,176,122,.45);color:var(--champagne);font-family:var(--font-body);font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
-.story-top{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:rgba(214,190,135,.95);border:1px solid rgba(200,176,122,.35);background:linear-gradient(110deg,rgba(8,14,32,.25) 35%,rgba(233,210,154,.22) 50%,rgba(8,14,32,.25) 65%) 0 0/250% 100%;box-shadow:0 0 10px rgba(233,210,154,.12);animation:storyShine 4.5s ease-in-out infinite}@keyframes storyShine{0%,55%{background-position:120% 0}100%{background-position:-30% 0}}.santa-note{margin:16px 0 4px;padding:14px 14px 12px;border:1px dashed rgba(200,176,122,.4);border-radius:12px;background:rgba(255,255,255,.03);text-align:center}.santa-note p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-note .sn-from{font-family:var(--font-serif-ko);font-size:14px;color:var(--champagne);margin-bottom:6px}.santa-note .fb-in{margin-bottom:8px}.sn-lock{margin:4px 0 2px!important;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted)!important;font-size:13px!important}.story-sheet .text-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;margin:2px 0 0;cursor:pointer}
+.story-top{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:rgba(214,190,135,.95);border:1px solid rgba(200,176,122,.35);background:linear-gradient(110deg,rgba(8,14,32,.25) 35%,rgba(233,210,154,.22) 50%,rgba(8,14,32,.25) 65%) 0 0/250% 100%;box-shadow:0 0 10px rgba(233,210,154,.12);animation:storyShine 4.5s ease-in-out infinite}@keyframes storyShine{0%,55%{background-position:120% 0}100%{background-position:-30% 0}}.santa-note{margin:16px 0 4px;padding:14px 14px 12px;border:1px dashed rgba(200,176,122,.4);border-radius:12px;background:rgba(255,255,255,.03);text-align:center}.santa-note p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-note .sn-from{font-family:var(--font-serif-ko);font-size:14px;color:var(--champagne);margin-bottom:6px}.santa-note .fb-in{margin-bottom:8px}.santa-pop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;width:min(88vw,340px);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.3,1);padding:16px 16px 14px;text-align:center;background:rgba(12,19,45,.96);border:1px solid rgba(200,176,122,.45);border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.5)}.santa-pop.in{transform:translate(-50%,0)}.santa-pop p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-pop .sn-from{font-family:var(--font-serif-ko);font-size:14.5px;color:var(--champagne);margin-bottom:6px}.sp-btns{display:flex;gap:8px}.sp-btns button{flex:1;margin:0;padding:10px 0;font-size:13.5px}.sn-lock{margin:4px 0 2px!important;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted)!important;font-size:13px!important}.story-sheet .text-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;margin:2px 0 0;cursor:pointer}
 @keyframes storyPulse{0%,100%{box-shadow:0 6px 18px rgba(200,176,122,.22)}50%{box-shadow:0 6px 26px rgba(233,210,154,.5)}}
 .santa-note h2{font-family:var(--font-serif-ko);font-weight:500;font-size:21px;margin:6px 0 18px}
 .santa-note p{font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 12px}
@@ -2763,7 +2763,15 @@ function renderVillage(){
    Beta: only Harang's own accounts see the button until it's tested.
    Art is drawn as one SVG (village scene + my star), then the words are drawn on a canvas so the web fonts are used. */
 const STORY_BETA=['harang14@gmail.com','hxrnag@gmail.com'];
-function storyBeta(){return !CLOUD||!!(ME&&ME.email&&STORY_BETA.includes(ME.email.toLowerCase()));}
+function storyBeta(){return true;}  // open to everyone since 8 Dec
+/* Santa's popup: once per person, from their second visit (a different day), in the village */
+(function(){try{const t=new Date().toDateString(),v=JSON.parse(localStorage.getItem('snv-visits')||'{"n":0,"d":""}');if(v.d!==t){v.n++;v.d=t;localStorage.setItem('snv-visits',JSON.stringify(v));}}catch(e){}})();
+function santaPopMaybe(){try{if(localStorage.getItem('snv-santa-pop'))return;const v=JSON.parse(localStorage.getItem('snv-visits')||'{"n":0}');if(v.n<2)return;}catch(e){return;}
+  if(!S.onboarded||S.screen!=='village'||S.day<1||S.day>24||!$('#modal').hidden||$('.santa-pop'))return;
+  try{localStorage.setItem('snv-santa-pop','1');}catch(e){}
+  const el=document.createElement('div');el.className='santa-pop';el.innerHTML=`<p class="sn-from">🎅 산타의 쪽지</p><p>별과 마을을 스토리로 공유해 주세요!<br>공유하고 돌아오면, 바라는 걸 산타가 최대한 들어줄게요.</p><div class="sp-btns"><button class="primary" data-act="santa-pop-go">공유하러 가기</button><button class="ghost" data-act="santa-pop-x">다음에</button></div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('in'));}
+function santaPopClose(){const el=$('.santa-pop');if(!el)return;el.classList.remove('in');setTimeout(()=>el.remove(),400);}
 let STORY=null;  // {url, file}
 function storySVG(){const W=1080,H=1920;let st='';let r=hash((S.myName||'')+':story');
   const rnd=()=>{r=(r*1103515245+12345)%2147483648;return r/2147483648;};
@@ -2801,9 +2809,12 @@ async function makeStory(){
 /* the wish box opens only after the story was shared: tapping share arms it, and coming back to the app (after leaving it) unlocks it */
 let storyArmed=false;
 function storyShared(){try{return localStorage.getItem('snv-story-shared')==='1';}catch(e){return false;}}
-function storyArm(){storyArmed=true;}
+function storyArm(){storyArmed=true;storyLog('story-tap');}
+/* counts for Harang: one row per person per kind in the feedback table (page = story-tap / story-return) */
+function storyLog(kind){try{if(localStorage.getItem('snv-log-'+kind))return;localStorage.setItem('snv-log-'+kind,'1');}catch(e){}
+  if(CLOUD&&sb)sb.from('feedback').insert({body:'['+kind+']',name:S.myName||null,page:kind}).then(()=>{},()=>{});}
 document.addEventListener('visibilitychange',()=>{if(!storyArmed)return;if(document.hidden){storyArmed='left';return;}
-  if(storyArmed==='left'){storyArmed=false;try{localStorage.setItem('snv-story-shared','1');}catch(e){}
+  if(storyArmed==='left'){storyArmed=false;storyLog('story-return');try{localStorage.setItem('snv-story-shared','1');}catch(e){}
     const lk=$('.sn-lock');if(lk){lk.outerHTML=`<textarea id="santaIn" class="fb-in" maxlength="600" rows="3" placeholder="이런 기능이 있으면 좋겠어요, 이런 쪽지가 나왔으면…"></textarea><button class="primary" data-act="santa-wish">산타에게 보내기</button>`;toast('공유해 줘서 고마워요! 이제 산타에게 소원을 적어 주세요 🎅');}}});
 async function openStory(){openModal(`<div class="story-sheet"><p class="caps">Share</p><h2>카드를 만들고 있어요…</h2><div class="story-prev"></div><button class="ghost" data-act="close">닫기</button></div>`);
   try{if(STORY)URL.revokeObjectURL(STORY.url);STORY=await makeStory();}catch(e){console.warn(e);toast('카드를 만들지 못했어요. 다시 눌러 주세요');closeModal();return;}
@@ -3419,7 +3430,7 @@ function renderLock(){
   skyActive=true;fg.style.display='block';ambient();
   clearInterval(lockTimer);lockTimer=setInterval(()=>{if(!isLocked()){clearInterval(lockTimer);document.body.classList.remove('locked');render();return;}const el=$('#lockCount');if(el)el.innerHTML=lockCount();},30000);
 }
-function render(){const y=window.scrollY,k=S.screen+'|'+S.houseId;render0();if(k===render._k&&Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);render._k=k;if(S.screen==='sky'&&S.day===25&&H())setTimeout(()=>watchMatch(H()),300);}
+function render(){const y=window.scrollY,k=S.screen+'|'+S.houseId;render0();if(S.screen==='village'){clearTimeout(render._sp);render._sp=setTimeout(santaPopMaybe,1800);}else santaPopClose();if(k===render._k&&Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);render._k=k;if(S.screen==='sky'&&S.day===25&&H())setTimeout(()=>watchMatch(H()),300);}
 function render0(){
   if(CLOUD){S.day=realDay();document.body.classList.add('cloud');}
   if(isLocked()){renderLock();return;}
@@ -4046,6 +4057,8 @@ function act(a,t,h,e){
       t.disabled=true;sb.from('feedback').insert({body,name:S.myName||null,page:S.screen}).then(({error})=>{if(error){t.disabled=false;toast('잠시 후 다시 넣어 주세요');return;}closeModal();toast('잘 받았어요. 소중히 읽을게요 ✦');});break;}
     case 'donate':openModal(`${sheetHead("Be the Developer's Santa",'개발자의 산타 되어 주기')}<p class="hint-text" style="margin:0 0 16px;line-height:1.8">별과 마을은 한 사람이 밤마다 조금씩 만든 작은 마을이에요.<br>서버비와 다음 겨울의 새 마을을 위해<br>코코아 한 잔 값을 보태 주시면 큰 힘이 돼요.<br><b>금액은 자유, 마음만으로도 충분해요.</b></p><a class="primary" style="display:block;text-align:center;text-decoration:none" href="${esc(DONATE_URL)}" target="_blank" rel="noopener">산타 되어 주기 →</a>`);break;
     case 'story-card':openStory();break;
+    case 'santa-pop-go':santaPopClose();openStory();break;
+    case 'santa-pop-x':santaPopClose();break;
     case 'santa-wish':{const t=$('#santaIn'),body=(t&&t.value||'').trim();if(!body){toast('한 줄이라도 적어 주세요');break;}
       const done=()=>{t.value='';toast('산타가 잘 받았어요. 최대한 들어줄게요 🎅');};
       if(!CLOUD){done();break;}
