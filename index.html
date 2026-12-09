@@ -913,6 +913,33 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .m-sparkle .ssp .p1{animation:mPop 1.4s ease-out}
 .m-sparkle .ssp .p2{animation:mPop 1.4s ease-out .5s}
 .m-sparkle .ssp .p3{animation:mPop 1.4s ease-out 1s}
+/* lucky-note days where the stars stay on the sofa */
+.sofa-people .shic{transform-box:fill-box;transform-origin:center}
+.fx-stay .sitter:not(.me){animation-delay:-1.3s}
+.s-sparkle .sdots{opacity:0}.s-sparkle .shappy{opacity:1}
+.s-sparkle .sglow{animation:sGlow 2.4s ease-in-out infinite}
+.s-sparkle .ssp .p1{animation:mPop 1.8s ease-out infinite}.s-sparkle .ssp .p2{animation:mPop 1.8s ease-out .6s infinite}.s-sparkle .ssp .p3{animation:mPop 1.8s ease-out 1.2s infinite}
+@keyframes sGlow{0%,100%{opacity:.12}50%{opacity:.42}}
+.s-blush .sdots{opacity:0}.s-blush .shappy{opacity:1}
+.s-blush .sblush circle{animation:sBlush 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.s-blush .sitter{animation:sShy 3.4s ease-in-out infinite}
+@keyframes sBlush{0%,100%{opacity:.55;transform:scale(1.2)}50%{opacity:.9;transform:scale(1.55)}}
+@keyframes sShy{0%,100%{transform:rotate(0)}30%,55%{transform:rotate(calc(var(--dir)*-6deg)) translateY(.3px)}}
+.s-sleepy .sdots{opacity:0}.s-sleepy .ssleep{opacity:1}
+.s-sleepy .sitter{animation:mNod 3.4s ease-in-out infinite}
+.s-sleepy .szz .z1{animation:mZ 2.8s ease-out infinite}.s-sleepy .szz .z2{animation:mZ 2.8s ease-out 1.2s infinite}
+.s-hiccup .sitter{animation:sHic 3.6s ease-out infinite}
+.s-hiccup .shic{animation:sHicW 3.6s ease-out infinite}
+.s-hiccup .sdots{animation:sHicE 3.6s step-end infinite}.s-hiccup .sbig{animation:sHicB 3.6s step-end infinite}
+@keyframes sHic{0%,74%,86%,100%{transform:translateY(0) scale(1)}78%{transform:translateY(-3.2px) scale(1.06,.95)}82%{transform:translateY(0) scale(1)}}
+@keyframes sHicW{0%,74%{opacity:0;transform:translateY(0)}78%{opacity:1;transform:translateY(-1px)}96%{opacity:0;transform:translateY(-4px)}100%{opacity:0}}
+@keyframes sHicE{0%{opacity:1}76%{opacity:0}88%{opacity:1}}
+@keyframes sHicB{0%{opacity:0}76%{opacity:1}88%{opacity:0}}
+.s-dance .sdots{opacity:0}.s-dance .shappy{opacity:1}
+.s-dance .sitter{animation:sDance 1.3s ease-in-out infinite}
+.s-dance .snote{animation:mNote 2.6s ease-out infinite}
+@keyframes sDance{0%,100%{transform:rotate(-6deg) translateY(0)}25%{transform:rotate(0) translateY(-1.6px)}50%{transform:rotate(6deg) translateY(0)}75%{transform:rotate(0) translateY(-1.6px)}}
+@media (prefers-reduced-motion:reduce){.fx-stay .sitter,.fx-stay .sitter *{animation:none!important}}
 @keyframes mPop{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.6)}}
 .m-doze .sitter{animation:mNod 2.6s ease-in-out}
 @keyframes mNod{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(.4px)}45%{transform:rotate(-2deg)}65%{transform:rotate(-7deg) translateY(.5px)}88%{transform:rotate(-1deg)}}
@@ -1391,21 +1418,30 @@ const COCOA_KO={f:'오늘의 운세',m:'오늘의 미션',q:'오늘의 질문',e
 // about 8% of cocoa balls hold a telepathy question instead of a note — the same day for both people in the house
 const TELE_CHANCE=.08;
 function teleDay(h,d){return d>=1&&d<=24&&rng(hash(h.id+':tp:'+d))()<TELE_CHANCE;}
-function cocoaPool(h){return COCOA[h.rel]||COCOA.friend;}
+/* new lucky notes from 10 Dec (kept apart so every note before the 10th stays exactly the same) */
+const COCOA_MORE={
+love:[['l','내일은 별들이 반짝이는 날! 두 별이 하루 종일 반짝반짝해요.','sparkle'],['l','내일은 괜히 볼이 빨개지는 날이래요. 눈 마주치면 더 빨개져요.','blush'],['l','내일은 별들이 유난히 졸린 날. 깨우지 말고 살금살금 들어와요.','sleepy'],['l','내일 별들이 딸꾹질을 할 거래요. 놀래 주면 멈출지도?','hiccup'],['l','내일은 소파에서 들썩들썩 춤추는 날! 노래 한 곡 같이 틀어요.','dance']],
+friend:[['l','내일은 별들이 반짝이는 날! 두 별이 하루 종일 반짝반짝해요.','sparkle'],['l','내일은 괜히 볼이 빨개지는 날. 이유는 아무도 몰라요.','blush'],['l','내일은 별들이 유난히 졸린 날. 깨우지 말고 살금살금 들어와요.','sleepy'],['l','내일 별들이 딸꾹질을 할 거래요. 놀래 주면 멈출지도?','hiccup'],['l','내일은 소파에서 들썩들썩 춤추는 날! 같이 들을 노래 하나 보내기.','dance']],
+family:[['l','내일은 별들이 반짝이는 날! 두 별이 하루 종일 반짝반짝해요.','sparkle'],['l','내일은 괜히 볼이 빨개지는 날. 이유는 아무도 몰라요.','blush'],['l','내일은 별들이 유난히 졸린 날. 깨우지 말고 살금살금 들어와요.','sleepy'],['l','내일 별들이 딸꾹질을 할 거래요. 놀래 주면 멈출지도?','hiccup'],['l','내일은 소파에서 들썩들썩 춤추는 날! 신나는 노래 한 곡 틀어요.','dance']]};
+function cocoaBase(h){return COCOA[h.rel]||COCOA.friend;}
+const POOL_CACHE={};function cocoaPool(h){const k=COCOA[h.rel]?h.rel:'friend';return POOL_CACHE[k]||(POOL_CACHE[k]=COCOA[k].concat(COCOA_MORE[k]||[]));}
 function cocoaOrder(h){
-  if(!h._cocoaOrder){const pool=cocoaPool(h),idx=pool.map((_,i)=>i),R=rng(hash('cocoa:'+h.id));
+  if(!h._cocoaOrder){const pool=cocoaBase(h),idx=pool.map((_,i)=>i),R=rng(hash('cocoa:'+h.id));
     for(let i=idx.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
     Object.defineProperty(h,'_cocoaOrder',{value:idx,enumerable:false,writable:true});}
   return h._cocoaOrder;
 }
 /* from 5 Dec the mix is: lucky 21%, question 33%, fortune 25%, emoji 8%, mission 5% (+ telepathy 8% on top) */
 const COCOA_SWITCH=5,COCOA_W=[['q',33],['f',25],['l',21],['e',8],['m',5]];
-function cocoaPlan(h){if(h._cocoaPlan)return h._cocoaPlan;const pool=cocoaPool(h),old=cocoaOrder(h),used=new Set(old.slice(0,COCOA_SWITCH-1)),R=rng(hash('cocoa2:'+h.id));
+/* from 10 Dec: question 26%, fortune 27%, lucky 32%, emoji 4%, mission 3% (+ telepathy 8%). Days before the 10th keep exactly the notes they had */
+const COCOA_SWITCH2=10,COCOA_W2=[['q',26],['f',27],['l',32],['e',4],['m',3]];
+function cocoaPlan(h,legacy){const key=legacy?'_cocoaPlanOld':'_cocoaPlan';if(h[key])return h[key];const pool=cocoaBase(h),old=cocoaOrder(h),used=new Set(old.slice(0,COCOA_SWITCH-1)),R=rng(hash('cocoa2:'+h.id));
   const lists={};pool.forEach((n,i)=>{if(!used.has(i))(lists[n[0]]=lists[n[0]]||[]).push(i);});
   Object.values(lists).forEach(a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}});
-  const plan={};for(let d=COCOA_SWITCH;d<=24;d++){const tot=COCOA_W.reduce((t,[k,w])=>t+((lists[k]||[]).length?w:0),0);let x=R()*tot,k='q';
-    for(const [kk,w] of COCOA_W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
-  Object.defineProperty(h,'_cocoaPlan',{value:plan,enumerable:false,writable:true});return plan;}
+  const plan={};for(let d=COCOA_SWITCH;d<=24;d++){if(!legacy&&d===COCOA_SWITCH2){const more=cocoaPool(h).length-pool.length,l=lists.l=lists.l||[],R3=rng(hash('cocoa3:'+h.id));for(let k=0;k<more;k++)l.push(pool.length+k);for(let i=l.length-1;i>0;i--){const j=Math.floor(R3()*(i+1));[l[i],l[j]]=[l[j],l[i]];}}
+    const W=!legacy&&d>=COCOA_SWITCH2?COCOA_W2:COCOA_W;const tot=W.reduce((t,[k,w])=>t+((lists[k]||[]).length?w:0),0);let x=R()*tot,k='q';
+    for(const [kk,w] of W){if(!(lists[kk]||[]).length)continue;if((x-=w)<0){k=kk;break;}}plan[d]=(lists[k]||[]).shift();}
+  Object.defineProperty(h,key,{value:plan,enumerable:false,writable:true});return plan;}
 const SKY_COLORS=[['하늘색','#8ec5e8'],['핑크','#f2a7c3'],['보라','#a58fd6'],['노랑','#f2d27a'],['주황','#f3a35f'],['민트','#8fd9c1'],['빨강','#d9555f'],['남색','#2e3f8f']];
 // '분홍' was renamed '핑크' on 6 Dec: answers saved before then still say '분홍'
 const SKY_ALIAS={'분홍':'핑크'},skyName=k=>k==null?k:(SKY_ALIAS[k]||k),skyFind=k=>SKY_COLORS.find(c=>c[0]===skyName(k));
@@ -1413,20 +1449,28 @@ const COLOR_NOTE='오늘 끌리는 색은 뭐예요? 각자 하나씩 골라요.
 /* every house gets the colour note once, on a random day from the 7th to the 22nd (so the sky shows before Christmas).
    houses that already opened it on the 6th (the old rule) keep that day */
 function fxDays(h){const lo=Math.min(22,Math.max(7,h.born||1)),out=[];for(let d=lo;d<=22;d++)if(!teleDay(h,d))out.push(d);return out;}
-function colorSkyDay(h){const p=cocoaPlan(h);
+function colorSkyDay(h){const p=cocoaPlan(h,1);
     const n6=cocoaPool(h)[p[6]],o6=cocoaOpened(h,6);if((h.born||1)<=6&&!teleDay(h,6)&&n6&&n6[0]==='l'&&(o6.me||o6.them))return 6;
     const days=fxDays(h);return days.length?days[hash('csday:'+h.id)%days.length]:null;}
 const AURORA_NOTE='내일 밤엔 오로라가 뜰 것 같은데요?',AUR_GREEN='#5fe0a0';
 /* the colour note is guaranteed once per house; about half the houses get it once more, a few days after the first (from the 7th, never on the aurora day) */
-function colorSkyDay2(h){const p=cocoaPlan(h);if(p._cs2===undefined){p._cs2=null;if(hash('cs2:'+h.id)%2)return null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=Math.max(7,h.born||1)&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
+function colorSkyDay2(h){const p=cocoaPlan(h,1);if(p._cs2===undefined){p._cs2=null;if(hash('cs2:'+h.id)%2)return null;const cs=colorSkyDay(h),au=auroraDay(h),ok=d=>d>=Math.max(7,h.born||1)&&d<=23&&d!==cs&&d!==au&&Math.abs(d-cs)>=3&&(au==null||d!==au+1)&&!teleDay(h,d);
     const order=[];for(let d=cs+3;d<=23;d++)order.push(d);for(let d=cs-3;d>=7;d--)order.push(d);
     for(const d of order){if(!ok(d))continue;const n=cocoaPool(h)[p[d]];if(n&&n[0]==='l'){p._cs2=d;break;}}
     if(p._cs2==null){const mid=order.filter(ok);p._cs2=mid.length?mid[Math.min(mid.length-1,2)]:null;}}return p._cs2;}
 /* one more lucky day per house (from the 7th) turns into an aurora night */
 function auroraDay(h){const cs=colorSkyDay(h),all=fxDays(h).filter(d=>d!==cs);if(!all.length)return null;const far=all.filter(d=>Math.abs(d-cs)>=2);const pick=far.length?far:all;return pick[hash('auday:'+h.id)%pick.length];}
+/* from 10 Dec every house gets the colour note two more times (10th–23rd); one of the two is the telepathy version: guess the other's colour */
+const COLOR_TELE_NOTE='텔레파시 색 맞히기! 상대는 무슨 색을 고를까요? 같은 색을 골라 보세요.';
+function colorSkyMore(h){const p=cocoaPlan(h,1);if(p._csm)return p._csm;const cs=colorSkyDay(h),cs2=colorSkyDay2(h),au=auroraDay(h),taken=[cs,cs2].filter(d=>d!=null);
+  const lo=Math.max(10,h.born||1),cand=[];for(let d=lo;d<=23;d++)if(!teleDay(h,d)&&d!==au&&(au==null||d!==au+1))cand.push(d);
+  const R=rng(hash('csmore:'+h.id));for(let i=cand.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]];}
+  const out=[];for(const gap of [3,2,1,0])for(const d of cand){if(out.length>=2)break;if(out.includes(d)||taken.includes(d))continue;if([...taken,...out].every(x=>Math.abs(x-d)>=gap))out.push(d);}
+  out.sort((x,y)=>x-y);const tele=out.length?out[hash('cstele:'+h.id)%out.length]:null;p._csm={days:out,tele};return p._csm;}
 function winAurCol(h,fx){return fx==='aurora'?AUR_GREEN:fx==='colorsky'?auroraCol(h):null;}
 function cocoaNote(h,d){if(d<1||d>24)return null;if(teleDay(h,d)){const q=teleQ(h,d);return {kind:'t',text:q.text,choices:q.choices};}
   if(d>=COCOA_SWITCH&&(d===colorSkyDay(h)||d===colorSkyDay2(h)))return {kind:'l',text:COLOR_NOTE,extra:'colorsky'};
+  if(d>=10){const m=colorSkyMore(h);if(m.days.includes(d))return {kind:'l',text:d===m.tele?COLOR_TELE_NOTE:COLOR_NOTE,extra:'colorsky',tele:d===m.tele};}
   if(d>=7&&d===auroraDay(h))return {kind:'l',text:AURORA_NOTE,extra:'aurora'};
   const i=d<COCOA_SWITCH?cocoaOrder(h)[d-1]:cocoaPlan(h)[d];const n=cocoaPool(h)[i!=null?i:cocoaOrder(h)[d-1]];return {kind:n[0]==='m'?'q':n[0],text:n[1],extra:n[2]||null};}
 /* both picked the same colour: a soft aurora in its complementary colour */
@@ -1479,7 +1523,7 @@ async function colorPick(d,i){const h=H(),c=SKY_COLORS[i];if(!c)return;const q=q
   save();if(CS){const box=$('#csNote');if(box)box.innerHTML=noteCard(h,d);}else openTreeNotes();}
 function colorPickHTML(h,d){const q=qaOf(h),mine=q.mine[d],them=q.theirs[d],col=k=>(skyFind(k)||['','#ccc'])[1];
   if(mine==null)return `<div class="fort-picks sky-picks">${SKY_COLORS.map((c,i)=>`<button class="fort-pick" data-act="color-pick" data-d="${d}" data-i="${i}" style="--fc:${c[1]}">${c[0]}</button>`).join('')}</div>`;
-  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(skyName(mine))}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(skyName(them))}</span>`:`<span class="wait">${ga(h.name)} 고르면 여기에 보여요</span>`}</div><p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;}
+  return `<div class="sky-chosen"><span><i style="background:${col(mine)}"></i>나 · ${esc(skyName(mine))}</span>${them!=null?`<span><i style="background:${col(them)}"></i>${esc(h.name)} · ${esc(skyName(them))}</span>`:`<span class="wait">${ga(h.name)} 고르면 여기에 보여요</span>`}</div>${them!=null&&(cocoaNote(h,d)||{}).tele?`<p class="cs-sub">${skyName(mine)===skyName(them)?'✦ 텔레파시 성공! 같은 색을 골랐어요':'아쉽게 엇갈렸어요'}</p>`:''}<p class="cs-sub">✦ 내일 이 집에서 확인해 보세요</p>`;}
 /* answers to "today's question": each person writes one; the other's shows once you have answered too */
 function qaOf(h){S.qa=S.qa||{};const q=S.qa[h.id]=S.qa[h.id]||{mine:{},theirs:{}};q.mine=q.mine||{};q.theirs=q.theirs||{};return q;}
 const QA_DEMO=['같이 걷던 겨울 밤길이요','너랑 먹은 붕어빵','올해는 진짜 많이 웃었어','그때 그 노래, 아직 들어','고마웠다고 말하고 싶어','눈 오는 날 다시 가자'];
@@ -1571,7 +1615,7 @@ function fxSVG(fx){
   if(fx==='warm')return `<ellipse cx="180" cy="250" rx="95" ry="55" fill="#f0a650" opacity=".1"/><ellipse cx="180" cy="255" rx="55" ry="30" fill="#ffb75e" opacity=".12"/>`;
   return '';
 }
-function fxNote(fx){return {aurora:'어젯밤 쪽지 말대로, 창밖에 오로라가 떴어요',colorsky:'오늘 하늘은 두 사람이 고른 색으로 물들었어요',meteor:'어젯밤 행운 쪽지대로, 창밖에 별똥별이 지나가요',sunset:'행운 쪽지대로, 오늘 창밖은 노을빛이에요',santa:'쉿, 창밖을 봐요. 산타가 지나가고 있어요',pink:'오늘 밤하늘은 분홍과 보라예요',lights:'누군가 이 집에 작은 불빛들을 걸어 두었어요',snow:'함박눈이 내리는 날이에요',cat:'소파에 작은 손님이 잠들어 있어요',warm:'오늘은 벽난로가 유난히 따뜻해요'}[fx]||'';}
+function fxNote(fx){return {aurora:'어젯밤 쪽지 말대로, 창밖에 오로라가 떴어요',colorsky:'오늘 하늘은 두 사람이 고른 색으로 물들었어요',meteor:'어젯밤 행운 쪽지대로, 창밖에 별똥별이 지나가요',sunset:'행운 쪽지대로, 오늘 창밖은 노을빛이에요',santa:'쉿, 창밖을 봐요. 산타가 지나가고 있어요',pink:'오늘 밤하늘은 분홍과 보라예요',lights:'누군가 이 집에 작은 불빛들을 걸어 두었어요',snow:'함박눈이 내리는 날이에요',cat:'소파에 작은 손님이 잠들어 있어요',warm:'오늘은 벽난로가 유난히 따뜻해요',sparkle:'오늘은 별들이 반짝반짝 빛나는 날이에요',blush:'별들의 볼이 발그레해졌어요',sleepy:'쉿, 별들이 꾸벅꾸벅 졸고 있어요',hiccup:'별들이 딸꾹질을 하고 있어요. 딸꾹!',dance:'별들이 소파에서 들썩들썩 춤추고 있어요'}[fx]||'';}
 
 /* ---------- the cocoa scene (zooms in from the mug) ---------- */
 let CS=null;
@@ -1851,7 +1895,7 @@ function starFig(cx,idx,me,mug=true,cy=271,acc){
       <ellipse class="soh" cx="${cx}" cy="${cy+3.9}" rx=".55" ry=".8" fill="${eye}" opacity="0"/></g>
     <g class="szz" fill="#f4ecd8" font-family="Georgia,serif" font-style="italic" font-weight="700" aria-hidden="true"><text class="z1" x="${cx+8.5}" y="${cy-8.5}" font-size="5.4" opacity="0">z</text><text class="z2" x="${cx+12}" y="${cy-13}" font-size="4.2" opacity="0">z</text></g>
     <g class="sblush"><circle cx="${cx-5.2}" cy="${cy+3}" r="1.5" fill="#ff8f8f" opacity="${dark?.25:.32}"/><circle cx="${cx+5.2}" cy="${cy+3}" r="1.5" fill="#ff8f8f" opacity="${dark?.25:.32}"/></g>
-    <text class="snote" x="${cx+s*9}" y="${cy-10}" font-size="5" fill="#f4ecd8" opacity="0" aria-hidden="true">♪</text>
+    <text class="snote" x="${cx+s*9}" y="${cy-10}" font-size="5" fill="#f4ecd8" opacity="0" aria-hidden="true">♪</text><text class="shic" x="${cx+s*10}" y="${cy-12}" text-anchor="middle" font-size="4.4" font-weight="700" fill="#f4ecd8" opacity="0" aria-hidden="true">딸꾹</text>
     <g class="ssp" fill="#fde3a3" aria-hidden="true"><path class="p1" d="${star4(cx-12,cy-8,2.2)}" opacity="0"/><path class="p2" d="${star4(cx+12,cy-11,1.7)}" opacity="0"/><path class="p3" d="${star4(cx+2,cy-17,1.9)}" opacity="0"/></g>
     ${starAcc(cx,cy,acc)}${mug?`<g class="smug"><g transform="translate(${cx+s*11.5} ${cy+9})"><rect x="-2.8" y="-3.6" width="5.6" height="5.8" rx="1.3" fill="#efe6d4"/><path d="M-2.8 -2H2.8" stroke="#8c2f3a" stroke-width=".9"/><path d="M${s*2.8} -2.4q${s*2.2} .4 ${s*2} 2.2q-.2 1.6 ${-s*2} 1.4" fill="none" stroke="#efe6d4" stroke-width=".8"/></g></g>`:''}
   </g>`;
@@ -1861,7 +1905,7 @@ function starBadge(idx,size=28){return `<svg class="star-badge" viewBox="0 0 40 
 /* sofa stars: a move (~2.6s) then a 3s rest, so one every 5.6 seconds, at random, never the same twice in a row */
 const STAR_MOVES={both:['smile','talk','surprise','lean','wink','sip','sway','sparkle'],alone:['doze','sip','sway','look','yawn','sparkle']};
 let starLast='';
-setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room .sofa-people');if(!g||g.classList.contains('fx-watch'))return;
+setInterval(()=>{if(document.hidden)return;const g=document.querySelector('.room .sofa-people');if(!g||g.classList.contains('fx-watch')||g.classList.contains('fx-stay'))return;
   const pool=STAR_MOVES[g.classList.contains('both')?'both':'alone'].filter(x=>x!==starLast);const m=pool[Math.floor(Math.random()*pool.length)];starLast=m;
   [...g.classList].filter(c=>c.startsWith('m-')).forEach(c=>g.classList.remove(c));void g.getBoundingClientRect();g.classList.add('m-'+m);},5600);
 /* the Today's cocoa ball / games cues go away as soon as they're done */
@@ -1881,7 +1925,7 @@ if(0)setInterval(()=>{if(document.hidden||S.screen!=='house'||$('.star-say')||!$
   if(!lines.length)return;const [t,act]=lines[Math.floor(Math.random()*lines.length)];
   const b=document.createElement('button');b.className='star-say';b.dataset.act=act;b.textContent=t;room.appendChild(b);setTimeout(()=>b.remove(),4900);},16000);
 /* on a lucky day the stars get up and go to see it: windows for skies, the fireplace for warmth, the lights above */
-const FX_WATCH={aurora:['L','wow'],colorsky:['L','wow'],sunset:['L','wow'],pink:['L','wow'],meteor:['L','wow'],snow:['L','wow'],santa:['R','wow'],lights:['U','wow'],warm:['F','cozy'],cat:['C','cozy']};
+const FX_WATCH={aurora:['L','wow'],colorsky:['L','wow'],sunset:['L','wow'],pink:['L','wow'],meteor:['L','wow'],snow:['L','wow'],santa:['R','wow'],lights:['U','wow'],warm:['F','cozy'],cat:['C','cozy'],sparkle:['S'],blush:['S'],sleepy:['S'],hiccup:['S'],dance:['S']};
 function sofaSVG(h){
   const them=hereThem(h),fx=cocoaFx(h,S.day),w=fx&&FX_WATCH[fx];
   if(w&&w[0]!=='C'){const P={L:[[30,224],[56,240],-1.1,-.3],R:[[330,224],[304,240],1.1,-.3],U:[[96,168],[124,186],.5,-1.3],F:[[150,262],[210,262],0,0]}[w[0]];
@@ -1889,7 +1933,7 @@ function sofaSVG(h){
     const fig=(c,idx,me)=>`<g style="--lx:${(lx!=null?lx:(me?1:-1))}px;--ly:${P[3]}px">${starFig(c[0],idx,me,false,c[1],accOf(me,h))}</g>`;
     return `<g class="sofa-people fx-watch ${w[1]}${w[0]==='L'||w[0]==='R'?' back':''}${them?' both':' alone'}"><g>${PILLOW}</g><g transform="translate(46 0)">${PILLOW}</g>${fig(P[0],myStar(),true)}${them?fig(P[1],theirStar(h),false):''}</g>`;}
   if(w&&w[0]==='C')return `<g class="sofa-people fx-watch cozy${them?' both':' alone'}" style="--lx:1px;--ly:.2px">${starFig(45,myStar(),true,true,271,accOf(true))}${them?starFig(89,theirStar(h),false,true,271,accOf(false,h)):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
-  return `<g class="sofa-people${them?' both':' alone'}">${starFig(45,myStar(),true,true,271,accOf(true))}${them?starFig(89,theirStar(h),false,true,271,accOf(false,h)):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
+  return `<g class="sofa-people${w&&w[0]==='S'?' fx-stay s-'+fx:''}${them?' both':' alone'}">${starFig(45,myStar(),true,true,271,accOf(true))}${them?starFig(89,theirStar(h),false,true,271,accOf(false,h)):`<g transform="translate(46 0)">${PILLOW}</g>`}</g>`;
 }
 function starGrid(act){const cur=myStar();return `<div class="ob-stars" role="radiogroup" aria-label="별 색">${STARS.map(([n],i)=>`<button type="button" role="radio" aria-checked="${i===cur}" aria-label="${n} 별" class="${i===cur?'on':''}" data-act="${act}" data-v="${i}">${starBadge(i,30)}</button>`).join('')}</div><p class="ob-starname">${starOf(cur)[0]} 별</p>`;}
 function starPick(t){const v=+t.dataset.v;S.myStar=v;save();
