@@ -836,6 +836,9 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .santa-note .sn-steps li i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,190,135,.65);color:var(--champagne);font-family:var(--font-display);font-style:italic;font-size:13px;background:rgba(214,190,135,.08)}
 .santa-note .sn-tip{margin:0 0 14px;padding:11px 14px;border-radius:12px;border:1px dashed rgba(214,190,135,.35);font-size:12.5px;line-height:1.7;color:var(--muted)}
 .santa-note .sn-tip b{color:var(--champagne);font-weight:500}
+.santa-note .sn-santa{display:block;margin:0 auto 10px;filter:drop-shadow(0 4px 14px rgba(230,196,120,.22))}
+.santa-note .sn-hush{font-family:var(--font-serif-ko);font-size:17px;letter-spacing:.06em;color:#f6ecd2;margin:0 0 6px}
+.santa-note .sn-emo{font-size:58px;line-height:1;letter-spacing:.08em;margin:4px 0 14px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 .santa-note .sig{font-family:var(--font-display);font-style:italic;color:var(--champagne);margin:18px 0 20px;font-size:15px}
 .moon-halo{transform-box:fill-box;transform-origin:center;animation:moonHalo 5.5s ease-in-out infinite}
 @keyframes moonHalo{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
@@ -2865,14 +2868,18 @@ async function openStory(){openModal(`<div class="story-sheet"><p class="caps">S
 /* a note from Santa: shown once per device, in November (new key so people who saw the old one see this once too) */
 /* a thank-you from Santa to people whose Feedback Box note changed the village (once per person) */
 const SANTA_THANKS={'6f609085-64a3-48f2-b574-e9ece065d628':{key:'snv-thanks-reply',what:'이제 모든 코코아볼 쪽지에<br><b>답장 칸</b>이 생겼어요.'},
+  'd31751cd-69f6-49f6-8083-3fb4aa8574e4':{key:'snv-thanks-hush',intro:'“하랑이멋잇다” 쪽지를 받았어요.',
+    what:'<div class="sn-emo">🎅🤫</div><div class="sn-hush">비밀이에요!</div>…하랑이 누구죠?',outro:''},  '2e04c137-7b69-4276-96bf-67e2e6dda53e':{key:'snv-thanks-hush',intro:'“하랑이멋잇다” 쪽지를 받았어요.',
+    what:'<div class="sn-emo">🎅🤫</div><div class="sn-hush">비밀이에요!</div>…하랑이 누구죠?',outro:''},  '0b1462ad-7ed5-4945-b587-7d3c20a6d0d0':{key:'snv-thanks-hush',intro:'“하랑이멋잇다” 쪽지를 받았어요.',
+    what:'<div class="sn-emo">🎅🤫</div><div class="sn-hush">비밀이에요!</div>…하랑이 누구죠?',outro:''},
   '7b278526-9a9e-4219-a728-daaeaacf8d13':{key:'snv-thanks-delete',intro:'“집 삭제할 수 있게 해주세요”<br>쪽지를 받았어요. 어려웠을 수 있겠어요.',
     what:'<span class="sn-orn">✦ ✧ ✦</span><span class="sn-lead">집은 이렇게 지울 수 있어요</span><ul class="sn-steps"><li><i>1</i><span>지우고 싶은 집에 들어가요</span></li><li><i>2</i><span>화면을 아래로 쭉 내려요</span></li><li><i>3</i><span>맨 아래 <b>⚙ 집 설정</b>을 눌러요</span></li><li><i>4</i><span><b>집 삭제</b>를 누르고 확인해요</span></li></ul><div class="sn-tip">내가 지은 집이 아니라면 <b>집에서 나가기</b>가 보여요.<br>지우면 안의 추억도 함께 사라지니 조심해요.</div>',outro:'미리 메리 크리스마스! 호호호~ 🎄'}};
 function santaThanks(){const t=ME&&SANTA_THANKS[ME.id];if(!t)return false;let seen=false;try{seen=!!localStorage.getItem(t.key);}catch(e){}if(seen)return false;
   setTimeout(()=>{if(S.screen!=='village'||!$('#modal').hidden)return;try{localStorage.setItem(t.key,'1');}catch(e){}
     openModal(`<div class="santa-note"><p class="caps">A Note from Santa</p><h2>쪽지 잘 받았어요</h2>
-      <p>${t.intro||'우체통에 넣어 준 소중한 피드백이<br>마을에 반영되었어요.'}</p>
+      <p>${t.intro!=null?t.intro:'우체통에 넣어 준 소중한 피드백이<br>마을에 반영되었어요.'}</p>
       <div class="sn-what">${t.what}</div>
-      <p>${t.outro||'마을을 같이 만들어 줘서 고마워요 ✦'}</p>
+      <p>${t.outro!=null?t.outro:'마을을 같이 만들어 줘서 고마워요 ✦'}</p>
       <p class="sig">— 산타가</p>
       <button class="primary" data-act="close">확인했어요</button></div>`);},900);return true;}
 function santaNote(){if(santaThanks())return;let seen=false;try{seen=!!localStorage.getItem('snv-santa-once');}catch(e){}
