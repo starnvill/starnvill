@@ -3098,8 +3098,11 @@ function msStar(m,r){const t=msT(m),cool=(r*7919%7)===0,col=cool?'#e9eeff':'#fff
   if(t<.55)return (t>.3?`<circle r="${(2.2+t*3).toFixed(1)}" fill="url(#${cool?'msglowc':'msglow'})" opacity="${(.12+t*.2).toFixed(2)}"/>`:'')+core;
   const R=1.9+(t-.55)*6,w=.3;
   const ray=(L,rot,op)=>`<path d="M0 ${(-L).toFixed(2)}Q${w} 0 0 ${L.toFixed(2)}Q${-w} 0 0 ${(-L).toFixed(2)}Z" fill="${col}" opacity="${op}"${rot?` transform="rotate(${rot})"`:''}/>`;
-  return `<circle r="${(R*2.4).toFixed(1)}" fill="url(#${cool?'msglowc':'msglow'})" opacity="${(.22+t*.18).toFixed(2)}"/>`+ray(R*1.9,0,.75)+ray(R*1.3,90,.6)+core;}
-function scatterPosB(k){return {x:18+halton(k+1,2)*324,y:100+halton(k+1,3)*236};}
+  return `<circle r="${(R*2.4).toFixed(1)}" fill="url(#${cool?'msglowc':'msglow'})" opacity="${(.22+t*.18).toFixed(2)}"/>`+ray(R*1.9,0,.75)+ray(R*1.3,90,.6)+(t>.8?ray(R*.7,45,.45)+ray(R*.7,-45,.45):'')+core;}
+function scatterPosB(k){let x=10+halton(k+1,2)*340,y=40+halton(k+1,3)*300;
+  const dx=x-180,dy=y-62,d=Math.hypot(dx,dy);if(d<46){const f=46/(d||1);x=180+dx*f;y=62+dy*f;}  // keep clear of the big star
+  if(x>236&&y>300)y-=70;  // keep clear of the little house
+  return {x,y};}
 function renderSky(){
   const h=H();const d=S.day;const on=d===25;
   const recv=[...h.recv,...h.sent].sort((a,b)=>(a.day||0)-(b.day||0));  // memory stars: sent + received
