@@ -1926,6 +1926,7 @@ const errKo=e=>{const m=(e&&(e.message||e.error_description))||String(e||'');
   if(/house is full/.test(m))return '이 집에는 이미 두 사람이 살고 있어요.';
   if(/own house/.test(m))return '내가 지은 집의 초대 링크예요. 친구에게 보내 주세요.';
   if(/invite not found/.test(m))return '초대 링크가 올바르지 않아요.';
+  if(/only a guest can leave/.test(m))return '이 집은 초대받은 사람만 나갈 수 있어요.';
   if(/birthday is already/.test(m))return '생일은 이미 저장되어 있어요.';
   if(/duplicate key|wish_claims_pkey/.test(m))return '이미 다른 산타가 이 선물을 맡았어요.';
   if(/Anonymous sign-ins are disabled/i.test(m))return '로그인이 아직 열려 있지 않아요. (관리자: Supabase에서 Anonymous sign-ins를 켜 주세요)';
@@ -2089,6 +2090,21 @@ async function cloudAct(a,t,h,e){
         if(error)throw error;
         S.houseId=null;S.screen='village';closeModal();await cloudPull();render();window.scrollTo(0,0);toast('집을 지웠어요');}
       catch(err){t.disabled=false;const el=$('#delErr');if(el)el.textContent=errKo(err);else toast(errKo(err));}return true;}
+    case 'leave-house':{if(!h||h.owner)return true;
+      openModal(`${sheetHead('Leave house','이 집에서 나갈까요?')}<p class="hint-text" style="margin-top:-4px"><b>${esc(h.name)}</b>의 집이 내 마을에서 사라져요. 지은 사람이 다시 초대하지 않으면 돌아올 수 없어요.<br>${esc(h.name)}의 집은 그대로 남아요.</p>
+        <p class="hint-text">내가 넣어 둔 사진과 편지는 어떻게 할까요?</p>
+        <p class="err" id="delErr"></p>
+        <button class="primary" data-act="leave-house-ok" data-wipe="0">남겨 두고 나가기</button>
+        <p class="hint-text" style="margin:-2px 0 10px">${esc(h.name)}의 집에 추억으로 남아요</p>
+        <button class="ghost danger" data-act="leave-house-ok" data-wipe="1">내 것도 지우고 나가기</button>
+        <p class="hint-text" style="margin:-2px 0 10px">내가 넣은 사진과 편지가 지워지고 되돌릴 수 없어요</p>
+        <button class="link-btn ob-skip" data-act="close">취소</button>`);return true;}
+    case 'leave-house-ok':{if(!h||h.owner)return true;const wipe=t.dataset.wipe==='1';document.querySelectorAll('[data-act="leave-house-ok"]').forEach(b=>b.disabled=true);
+      try{if(wipe){const {data:mine}=await sb.from('memories').select('id').eq('house_id',h.id).eq('author',ME.id);
+          if(mine&&mine.length)await sb.storage.from('originals').remove(mine.map(m=>`${h.id}/${m.id}.jpg`));}
+        const {error}=await sb.rpc('leave_house',{hid:h.id,wipe});if(error)throw error;
+        S.houseId=null;S.screen='village';closeModal();await cloudPull();render();window.scrollTo(0,0);toast('집에서 나왔어요');}
+      catch(err){document.querySelectorAll('[data-act="leave-house-ok"]').forEach(b=>b.disabled=false);const el=$('#delErr');if(el)el.textContent=errKo(err);else toast(errKo(err));}return true;}
     case 'ob-mail-edit':OBM={step:'email',email:(OBM&&OBM.email)||'',back:!!(OBM&&OBM.back)};render();setTimeout(()=>{const i=$('#obMail');if(i)i.focus();},60);return true;
     case 'ob-back':{if(OB===2&&ME){try{await sb.auth.signOut();}catch(e){}ME=null;S.myName='';S.onboarded=false;OBM=null;OB=1;render();window.scrollTo(0,0);return true;}return false;}
     case 'ob-mail-send':{const em=(t.dataset.again?OBM.email:($('#obMail')||{}).value||'').trim().toLowerCase();
@@ -4000,7 +4016,7 @@ function audioKick(){audioUnlock();if(S.sound===false)return;
 AUDIO_EVENTS.forEach(ev=>document.addEventListener(ev,audioKick,true));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!AUD.ctx||S.sound===false)return;
   if(AUD.ctx.state!=='running'&&AUD.ctx.resume)AUD.ctx.resume().catch(()=>{});});
-const CLOUD_ACTS=new Set(['hcol','theme','paper','floor','sofa','roof','crown','ob-mail','ob-mail-back','ob-mail-back-in','ob-mail-edit','ob-back','del-house','del-house-ok','ob-mail-send','ob-mail-verify','account','logout','del-acct','del-acct-ok','ob-login','ob-name','ob-done','ob-install','ob-home','build','invite','inv-share','inv-copy','tex','claim','wdel','wadd','save-bday','save-letter','reset','demo-claim','swap-view']);
+const CLOUD_ACTS=new Set(['hcol','theme','paper','floor','sofa','roof','crown','ob-mail','ob-mail-back','ob-mail-back-in','ob-mail-edit','ob-back','del-house','del-house-ok','leave-house','leave-house-ok','ob-mail-send','ob-mail-verify','account','logout','del-acct','del-acct-ok','ob-login','ob-name','ob-done','ob-install','ob-home','build','invite','inv-share','inv-copy','tex','claim','wdel','wadd','save-bday','save-letter','reset','demo-claim','swap-view']);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;const h=H();
   if(CLOUD&&CLOUD_ACTS.has(a)){(a==='ob-home'&&!CFG.kakao?cloudAct('ob-done',t,h,e):cloudAct(a,t,h,e)).then(done=>{if(!done)act(a,t,h,e);}).catch(err=>toast(errKo(err)));return;}
@@ -4023,7 +4039,7 @@ function act(a,t,h,e){
     case 'ob-back':OBM=null;OB=Math.max(0,OB-1);render();window.scrollTo(0,0);break;
     case 'house-set':{if(!h)break;
       openModal(`${sheetHead('House settings',`${esc(h.name)}${batchim(h.name)?'이':''}의 집`)}
-        ${(!CLOUD||h.owner)?`<button class="ghost" data-act="del-house">집 삭제</button><p class="hint-text" style="margin-top:8px">지은 사람만 지울 수 있어요</p>`:`<p class="hint-text">이 집은 상대가 지은 집이라, 지은 사람만 지울 수 있어요.</p>`}
+        ${(!CLOUD||h.owner)?`<button class="ghost" data-act="del-house">집 삭제</button><p class="hint-text" style="margin-top:8px">지은 사람만 지울 수 있어요</p>`:`<button class="ghost" data-act="leave-house">집에서 나가기</button><p class="hint-text" style="margin-top:8px">이 집은 상대가 지은 집이라, 지은 사람만 지울 수 있어요. 나가기는 할 수 있어요.</p>`}
         <button class="link-btn ob-skip" data-act="close">닫기</button>`);break;}
     case 'del-house':{if(!h||(CLOUD&&!h.owner))break;
       openModal(`${sheetHead('Delete house','정말 이 집을 지울까요?')}<p class="hint-text" style="margin-top:-4px"><b>${esc(h.name)}</b>의 집과 그 안의 추억, 사진, 편지가 모두 지워지고 되돌릴 수 없어요.${CLOUD&&!h.pending?`<br>${esc(h.name)}에게서도 이 집이 사라져요.`:''}</p>
