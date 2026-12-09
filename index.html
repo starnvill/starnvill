@@ -3110,7 +3110,7 @@ function renderSky(){
   let body='',note='';
   if(!on){
     const L=skyLayout(h);const SB=skyBeta();
-    body=(SB?SKYB_DEFS:'')+recv.map((m,r)=>{const a=SB?scatterPosB(r):scatterPos(r);const k=L.formed?L.rank.indexOf(r):-1;const p=k>=0?L.stars[k]:a;
+    body=(SB?SKYB_DEFS:'')+recv.map((m,r)=>{const a=SB?scatterPosB(r):scatterPos(r);const k=L.formed?L.rank.indexOf(r):-1;const q=k>=0?L.stars[k]:a;const p=q.g==='bridge'||q.g==='crown'?scatterPosB(r+97):q;  // the extra constellations stay a secret until the 25th
       return `<g class="ms" data-ax="${a.x.toFixed(1)}" data-ay="${a.y.toFixed(1)}" data-tx="${p.x.toFixed(1)}" data-ty="${p.y.toFixed(1)}" style="transform:translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)"><g class="wob"><g class="tw" style="animation-delay:-${(Math.random()*6).toFixed(2)}s">${SB?msStar(m,r):`<circle r="8" fill="#f2cf7a" opacity=".13"/><circle r="4" fill="#f6dc96" opacity=".18"/><path d="${star4(0,0,4.6)}" fill="#f1dca0"/>`}</g></g></g>`;}).join('');
     note=d===24
       ?`<b>크리스마스 이브예요.</b><br>${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 떠 있어요.<br>내일, 마을을 다 둘러본 뒤 마지막에 꼭 이 밤하늘로 돌아와요.<br>가장 큰 별이 열려요.`
@@ -3178,12 +3178,13 @@ function skyLife(h){
   const at=(g,x,y)=>`translate(${x}px,${y}px)`,base=g=>at(g,g.dataset.ax,g.dataset.ay),goal=g=>at(g,g.dataset.tx,g.dataset.ty);
   if(formed&&d>=22){stars.forEach(g=>g.style.transform=goal(g));svg.classList.add(d===24?'tw-fast':'tw-slow');return;}
   if(reduce||d<15)return;
+  svg.classList.add('tw-slow');  // from the 15th the stars start to breathe
   const later=(fn,ms)=>skyT.push(setTimeout(()=>{if(S.screen==='sky'&&document.body.contains(svg))fn();},ms));
-  const wander=()=>{const g=stars[Math.floor(Math.random()*stars.length)].querySelector('.wob');
-    const dx=(Math.random()-.5)*16,dy=(Math.random()-.5)*12;
-    g.animate([{transform:'translate(0,0)'},{transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`,offset:.5},{transform:'translate(0,0)'}],{duration:3800+Math.random()*2000,easing:'ease-in-out'});
-    later(wander,2500+Math.random()*4500);};
-  later(wander,1500);
+  const wander=()=>{for(let i=0;i<Math.min(3,stars.length);i++){const g=stars[Math.floor(Math.random()*stars.length)].querySelector('.wob');
+      const dx=(Math.random()-.5)*36,dy=(Math.random()-.5)*26;
+      g.animate([{transform:'translate(0,0)'},{transform:`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`,offset:.5},{transform:'translate(0,0)'}],{duration:4200+Math.random()*2200,easing:'ease-in-out'});}
+    later(wander,1600+Math.random()*1800);};
+  later(wander,900);
   if(formed&&d>=18){
     later(()=>{svg.classList.add('tw-fast');
       stars.forEach((g,k)=>g.animate([{transform:base(g)},{transform:goal(g),offset:.28},{transform:goal(g),offset:.66},{transform:base(g)}],{duration:6200,delay:k*40,easing:'cubic-bezier(.45,.05,.35,1)'}));
