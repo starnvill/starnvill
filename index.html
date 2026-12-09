@@ -2768,10 +2768,15 @@ function storyBeta(){return true;}  // open to everyone since 8 Dec
 (function(){try{const t=new Date().toDateString();let raw=localStorage.getItem('snv-visits');const v=JSON.parse(raw||'{"n":0,"d":""}');
   if(!raw&&localStorage.getItem('snv-cloud-v1'))v.n=1;  // already used the app before this popup existed: counts as a returning visit
   if(v.d!==t){v.n++;v.d=t;localStorage.setItem('snv-visits',JSON.stringify(v));}}catch(e){}})();
-function santaPopMaybe(){try{if(localStorage.getItem('snv-santa-pop'))return;const v=JSON.parse(localStorage.getItem('snv-visits')||'{"n":0}');if(v.n<2)return;}catch(e){return;}
+function santaPopState(){try{return JSON.parse(localStorage.getItem('snv-santa-pop2')||'{"n":0,"d":"","done":0}');}catch(e){return {n:0,d:'',done:0};}}
+function santaPopSave(o){try{localStorage.setItem('snv-santa-pop2',JSON.stringify(o));}catch(e){}}
+function santaPopMaybe(){try{const v=JSON.parse(localStorage.getItem('snv-visits')||'{"n":0}');if(v.n<2)return;}catch(e){return;}
+  const st=santaPopState(),today=new Date().toDateString();
+  if(st.done||st.n>=3||st.d===today||storyShared())return;  // up to 3 different days, stops once they share
+  if(new Date(Date.now()+9*36e5).getUTCHours()<18)return;  // evenings only (6pm KST on)
   if(!S.onboarded||S.screen!=='village'||S.day<1||S.day>24||$('.santa-pop'))return;
   if(!$('#modal').hidden){santaPopMaybe._t=(santaPopMaybe._t||0)+1;if(santaPopMaybe._t<8)setTimeout(santaPopMaybe,3000);return;}  // another card is open: try again shortly
-  try{localStorage.setItem('snv-santa-pop','1');}catch(e){}
+  st.n++;st.d=today;santaPopSave(st);
   const el=document.createElement('div');el.className='santa-pop';el.innerHTML=`<p class="sn-from">🎅 산타의 쪽지</p><p>별과 마을을 스토리로 공유해 주세요!<br>공유하고 돌아오면, 바라는 걸 산타가 최대한 들어줄게요.</p><div class="sp-btns"><button class="primary" data-act="santa-pop-go">공유하러 가기</button><button class="ghost" data-act="santa-pop-x">다음에</button></div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('in'));}
 function santaPopClose(){const el=$('.santa-pop');if(!el)return;el.classList.remove('in');setTimeout(()=>el.remove(),400);}
@@ -4060,7 +4065,7 @@ function act(a,t,h,e){
       t.disabled=true;sb.from('feedback').insert({body,name:S.myName||null,page:S.screen}).then(({error})=>{if(error){t.disabled=false;toast('잠시 후 다시 넣어 주세요');return;}closeModal();toast('잘 받았어요. 소중히 읽을게요 ✦');});break;}
     case 'donate':openModal(`${sheetHead("Be the Developer's Santa",'개발자의 산타 되어 주기')}<p class="hint-text" style="margin:0 0 16px;line-height:1.8">별과 마을은 한 사람이 밤마다 조금씩 만든 작은 마을이에요.<br>서버비와 다음 겨울의 새 마을을 위해<br>코코아 한 잔 값을 보태 주시면 큰 힘이 돼요.<br><b>금액은 자유, 마음만으로도 충분해요.</b></p><a class="primary" style="display:block;text-align:center;text-decoration:none" href="${esc(DONATE_URL)}" target="_blank" rel="noopener">산타 되어 주기 →</a>`);break;
     case 'story-card':openStory();break;
-    case 'santa-pop-go':santaPopClose();openStory();break;
+    case 'santa-pop-go':{const q=santaPopState();q.done=1;santaPopSave(q);}santaPopClose();openStory();break;
     case 'santa-pop-x':santaPopClose();break;
     case 'santa-wish':{const t=$('#santaIn'),body=(t&&t.value||'').trim();if(!body){toast('한 줄이라도 적어 주세요');break;}
       const done=()=>{t.value='';toast('산타가 잘 받았어요. 최대한 들어줄게요 🎅');};
