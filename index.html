@@ -823,10 +823,19 @@ a.btn.buy{text-decoration:none;display:inline-block}
 .story-btn{margin-top:10px;background:none;border:1px solid rgba(200,176,122,.45);color:var(--champagne);font-family:var(--font-body);font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer}
 .story-top{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:5px 12px;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:rgba(214,190,135,.95);border:1px solid rgba(200,176,122,.35);background:linear-gradient(110deg,rgba(8,14,32,.25) 35%,rgba(233,210,154,.22) 50%,rgba(8,14,32,.25) 65%) 0 0/250% 100%;box-shadow:0 0 10px rgba(233,210,154,.12);animation:storyShine 4.5s ease-in-out infinite}@keyframes storyShine{0%,55%{background-position:120% 0}100%{background-position:-30% 0}}.santa-note{margin:16px 0 4px;padding:14px 14px 12px;border:1px dashed rgba(200,176,122,.4);border-radius:12px;background:rgba(255,255,255,.03);text-align:center}.santa-note p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-note .sn-from{font-family:var(--font-serif-ko);font-size:14px;color:var(--champagne);margin-bottom:6px}.santa-note .fb-in{margin-bottom:8px}.santa-pop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;width:min(88vw,340px);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.3,1);padding:16px 16px 14px;text-align:center;background:rgba(12,19,45,.96);border:1px solid rgba(200,176,122,.45);border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.5)}.santa-pop.in{transform:translate(-50%,0)}.santa-pop p{margin:0 0 10px;font-size:13.5px;line-height:1.75;color:var(--ivory,#efe8da)}.santa-pop .sn-from{font-family:var(--font-serif-ko);font-size:14.5px;color:var(--champagne);margin-bottom:6px}.sp-btns{display:flex;gap:8px}.sp-btns button{flex:1;margin:0;padding:10px 0;font-size:13.5px}.sn-lock{margin:4px 0 2px!important;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--muted)!important;font-size:13px!important}.story-sheet .text-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;margin:2px 0 0;cursor:pointer}
 @keyframes storyPulse{0%,100%{box-shadow:0 6px 18px rgba(200,176,122,.22)}50%{box-shadow:0 6px 26px rgba(233,210,154,.5)}}
-.santa-note h2{font-family:var(--font-serif-ko);font-weight:500;font-size:21px;margin:6px 0 18px}
+.santa-note h2{font-family:var(--font-serif-ko);font-weight:700;font-size:24px;letter-spacing:.04em;color:#f6ecd2;margin:8px 0 18px;text-shadow:0 0 18px rgba(230,196,120,.28)}
 .santa-note p{font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 12px}
 .santa-note p b{color:var(--champagne);font-weight:500}
 .santa-note .santa-never{display:block;margin:14px auto 0;font-size:12.5px;color:var(--muted)}
+.santa-note .sn-what{font-size:14px;line-height:1.75;color:var(--muted);margin:0 0 12px}
+.santa-note .sn-what b{color:var(--champagne);font-weight:500}
+.santa-note .sn-orn{display:block;color:var(--champagne);letter-spacing:.7em;font-size:10px;margin:0 0 4px;opacity:.9;padding-left:.7em}
+.santa-note .sn-lead{display:block;font-family:var(--font-serif-ko);font-size:15.5px;color:rgba(244,236,218,.95);margin:2px 0 12px}
+.santa-note .sn-steps{list-style:none;margin:0 0 14px;padding:0;text-align:left;display:grid;gap:8px}
+.santa-note .sn-steps li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;background:rgba(214,190,135,.07);border:1px solid rgba(214,190,135,.16);font-size:14px;line-height:1.4;color:rgba(228,224,240,.88)}
+.santa-note .sn-steps li i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,190,135,.65);color:var(--champagne);font-family:var(--font-display);font-style:italic;font-size:13px;background:rgba(214,190,135,.08)}
+.santa-note .sn-tip{margin:0 0 14px;padding:11px 14px;border-radius:12px;border:1px dashed rgba(214,190,135,.35);font-size:12.5px;line-height:1.7;color:var(--muted)}
+.santa-note .sn-tip b{color:var(--champagne);font-weight:500}
 .santa-note .sig{font-family:var(--font-display);font-style:italic;color:var(--champagne);margin:18px 0 20px;font-size:15px}
 .moon-halo{transform-box:fill-box;transform-origin:center;animation:moonHalo 5.5s ease-in-out infinite}
 @keyframes moonHalo{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
@@ -2855,13 +2864,15 @@ async function openStory(){openModal(`<div class="story-sheet"><p class="caps">S
     <button class="ghost" data-act="close">닫기</button></div>`);}
 /* a note from Santa: shown once per device, in November (new key so people who saw the old one see this once too) */
 /* a thank-you from Santa to people whose Feedback Box note changed the village (once per person) */
-const SANTA_THANKS={'6f609085-64a3-48f2-b574-e9ece065d628':{key:'snv-thanks-reply',what:'이제 모든 코코아볼 쪽지에<br><b>답장 칸</b>이 생겼어요.'}};
+const SANTA_THANKS={'6f609085-64a3-48f2-b574-e9ece065d628':{key:'snv-thanks-reply',what:'이제 모든 코코아볼 쪽지에<br><b>답장 칸</b>이 생겼어요.'},
+  '7b278526-9a9e-4219-a728-daaeaacf8d13':{key:'snv-thanks-delete',intro:'“집 삭제할 수 있게 해주세요”<br>쪽지를 받았어요. 어려웠을 수 있겠어요.',
+    what:'<span class="sn-orn">✦ ✧ ✦</span><span class="sn-lead">집은 이렇게 지울 수 있어요</span><ul class="sn-steps"><li><i>1</i><span>지우고 싶은 집에 들어가요</span></li><li><i>2</i><span>화면을 아래로 쭉 내려요</span></li><li><i>3</i><span>맨 아래 <b>⚙ 집 설정</b>을 눌러요</span></li><li><i>4</i><span><b>집 삭제</b>를 누르고 확인해요</span></li></ul><div class="sn-tip">내가 지은 집이 아니라면 <b>집에서 나가기</b>가 보여요.<br>지우면 안의 추억도 함께 사라지니 조심해요.</div>',outro:'미리 메리 크리스마스! 호호호~ 🎄'}};
 function santaThanks(){const t=ME&&SANTA_THANKS[ME.id];if(!t)return false;let seen=false;try{seen=!!localStorage.getItem(t.key);}catch(e){}if(seen)return false;
   setTimeout(()=>{if(S.screen!=='village'||!$('#modal').hidden)return;try{localStorage.setItem(t.key,'1');}catch(e){}
     openModal(`<div class="santa-note"><p class="caps">A Note from Santa</p><h2>쪽지 잘 받았어요</h2>
-      <p>우체통에 넣어 준 소중한 피드백이<br>마을에 반영되었어요.</p>
-      <p>${t.what}</p>
-      <p>마을을 같이 만들어 줘서 고마워요 ✦</p>
+      <p>${t.intro||'우체통에 넣어 준 소중한 피드백이<br>마을에 반영되었어요.'}</p>
+      <div class="sn-what">${t.what}</div>
+      <p>${t.outro||'마을을 같이 만들어 줘서 고마워요 ✦'}</p>
       <p class="sig">— 산타가</p>
       <button class="primary" data-act="close">확인했어요</button></div>`);},900);return true;}
 function santaNote(){if(santaThanks())return;let seen=false;try{seen=!!localStorage.getItem('snv-santa-once');}catch(e){}
