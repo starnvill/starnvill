@@ -149,8 +149,8 @@ h2,h3{font-family:var(--font-serif-ko)}
 .room{position:relative;aspect-ratio:360/380;margin:6px -20px 0;overflow:hidden}
 .room>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .room>svg.room-live{pointer-events:none;will-change:transform;inset:auto;left:34.722%;top:18.421%;width:30.556%;height:47.368%}
-.win-snow{position:absolute;top:13.158%;height:48.947%;width:15%;left:2.222%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 8.7%,100% 77.3%,0 100%)}
-.win-snow.r{left:82.778%;clip-path:polygon(0 8.7%,100% 0,100% 100%,0 77.3%)}
+.win-snow{position:absolute;top:12.868%;height:50%;width:15.306%;left:2.069%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 11%,100% 85%,0 100%)}
+.win-snow.r{left:82.625%;clip-path:polygon(0 11%,100% 0,100% 100%,0 85%)}
 .win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow:not(.big) .ws2{display:none}.win-met i{position:absolute;width:46px;height:2.2px;margin-left:-3px;border-radius:2px;transform-origin:3px 50%;opacity:0;background:linear-gradient(90deg,#fffaf0 0,#ffe3b0 8%,rgba(255,190,200,.75) 32%,rgba(190,170,255,.4) 62%,rgba(150,180,255,0) 100%);border-radius:50%;will-change:transform,opacity;animation:wmet 7.2s cubic-bezier(.3,.5,.5,1) infinite}.win-met i::before{content:'';position:absolute;left:-3px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,232,190,.85) 45%,rgba(255,200,215,0) 72%)}@keyframes wmet{0%{transform:translate(0,0) rotate(-40deg);opacity:0}3%{opacity:1}13%{opacity:.9}19%{transform:translate(-70px,59px) rotate(-40deg);opacity:0}100%{transform:translate(-70px,59px) rotate(-40deg);opacity:0}}.win-met{clip-path:none}.win-snow:not(.big) .ws1{background-size:46px 80px;opacity:.7}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
 @keyframes wfall2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(4px,52cqh,0)}100%{transform:translate3d(-2px,106cqh,0)}}
 
@@ -361,6 +361,8 @@ h2,h3{font-family:var(--font-serif-ko)}
 .door-spill{opacity:0;transition:opacity .5s ease}
 .door-open .door-spill{opacity:.6}
 .scene{will-change:transform}
+/* while zooming in or out of a house, everything inside the village picture holds still so the phone only moves one picture */
+.scene.zooming *{animation-play-state:paused!important}.scene.zooming .print-layer{display:none}
 .veil{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at 50% 56%,#e9bd7c 0,#b97a3c 48%,#4a2614 100%)}
 .veil.night{background:radial-gradient(ellipse at 70% 30%,#2b3b72 0,#0d1530 55%,#05080f 100%)}
 .fading{transition:opacity .25s;opacity:0}
@@ -2586,7 +2588,7 @@ function roomSVG(h){
    <linearGradient id="flameg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e58a35"/><stop offset=".6" stop-color="#f4bf6a"/><stop offset="1" stop-color="#ffe6b0"/></linearGradient>
    <radialGradient id="hearth" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#f0a650" stop-opacity=".6"/><stop offset="1" stop-color="#f0a650" stop-opacity="0"/></radialGradient>
    <radialGradient id="warm" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#f0a650" stop-opacity=".2"/><stop offset=".6" stop-color="#f0a650" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
-   <clipPath id="winL"><path d="M8 50L62 66.2V193.8L8 236Z"/></clipPath><clipPath id="winR"><path d="M352 50L298 66.2V193.8L352 236Z"/></clipPath>
+   <clipPath id="winL"><path d="M7.45 48.9L62.55 69.8V210.4L7.45 238.9Z"/></clipPath><clipPath id="winR"><path d="M352.55 48.9L297.45 69.8V210.4L352.55 238.9Z"/></clipPath>
    ${FX_DEFS}<filter id="aurBlur" filterUnits="userSpaceOnUse" x="-60" y="-60" width="480" height="480"><feGaussianBlur stdDeviation="1.8"/></filter>${fx==='colorsky'?`<linearGradient id="fxColor" x1="0" y1="0" x2="0" y2="1">${colorSkyStops(h).map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`:''}
    <clipPath id="floorClip"><path d="M70 240H290L360 330V380H0V330Z"/></clipPath>
   </defs>
@@ -2604,27 +2606,27 @@ function roomSVG(h){
   ${wallSVG(h)}
   ${fx==='lights'?fxSVG(fx):''}
   <path d="M2 40L68 62" stroke="#c8b07a" stroke-width="1.4"/>
-  <path d="M8 50L62 66.2V193.8L8 236Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winL',6,64,winAurCol(h,fx)):''}
+  <path d="M7.45 48.9L62.55 69.8V210.4L7.45 238.9Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winL',6,64,winAurCol(h,fx)):''}
   <g fill="#efe8da" opacity=".8"><circle cx="20" cy="80" r=".7"/><circle cx="50" cy="90" r=".6"/></g>
   <g fill="#efe8da"><circle cx="48" cy="96" r=".8"/><circle cx="16" cy="130" r=".7"/><circle cx="54" cy="150" r=".8"/><circle cx="30" cy="180" r=".6"/><circle cx="44" cy="118" r=".6"/></g>
-  <g clip-path="url(#winL)"><g transform="translate(0 -20)"><path d="M6 196Q22 182 36 188T64 176V260L8 260Z" fill="#1c2b57"/>
+  <g clip-path="url(#winL)"><g transform="translate(0 -3)"><path d="M6 196Q22 182 36 188T64 176V260L8 260Z" fill="#1c2b57"/>
   <path d="M6 214Q24 202 40 206T64 196V260L8 260Z" fill="#c9d2e4" opacity=".85"/>
   <g fill="#141d3a" opacity=".9"><path d="M10 207L14 194L18 207Z"/><path d="M24 201L28 189L32 201Z"/><path d="M49 196L53 182L57 196Z"/><path d="M57 203L60 193L63 203Z"/><path d="M32 206V197.5L39 191.5L46 197.5V206Z"/><path d="M17 214V206.5L23 201.5L29 206.5V214Z"/></g></g></g>
   <g fill="#ffd98f"><rect x="37.6" y="200" width="2" height="2.2" opacity=".85"/><rect x="21.9" y="208.5" width="1.8" height="2" opacity=".75"/></g>
   <circle cx="36" cy="201" r="12" fill="#ffd98f" opacity=".06"/>
-  <path d="M40 59.6V211M8 143L62 130" stroke="#c8b07a" stroke-width=".9"/>
-  <path class="frame-glint" d="M8 50L62 66.2V193.8L8 236Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
-  <path d="M4 242L66 196" stroke="#c8b07a" stroke-width="2.4"/>
+  <path d="M39.12 60.9V222.5M7.45 143.9L62.55 140.1" stroke="#c8b07a" stroke-width=".9"/>
+  <path class="frame-glint" d="M7.45 48.9L62.55 69.8V210.4L7.45 238.9Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
+  <path d="M3.65 244.6L67.3 214.1" stroke="#c8b07a" stroke-width="2.4"/>
   <path d="M358 40L292 62" stroke="#c8b07a" stroke-width="1.4"/>
-  <path d="M352 50L298 66.2V193.8L352 236Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winR',296,354,winAurCol(h,fx)):''}
+  <path d="M352.55 48.9L297.45 69.8V210.4L352.55 238.9Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winR',296,354,winAurCol(h,fx)):''}
   <g fill="#efe8da"><circle cx="312" cy="96" r=".8"/><circle cx="344" cy="124" r=".7"/><circle cx="306" cy="150" r=".8"/><circle cx="330" cy="176" r=".6"/><circle cx="338" cy="82" r=".9"/><circle cx="318" cy="120" r=".6"/></g>
   <g clip-path="url(#winR)" aria-hidden="true"><g class="win-star"><circle cx="339.5" cy="88" r="13" fill="#fde3a3" opacity=".12"/><path d="${star4(339.5,88,12)}" fill="#fde3a3"/><path d="${star4(339.5,88,6.6)}" transform="rotate(45 339.5 88)" fill="#fff3d2" opacity=".9"/></g></g>
   <g fill="#efe8da"><circle cx="304" cy="110" r=".7"/><circle cx="348" cy="160" r=".6"/><circle cx="310" cy="186" r=".7"/><circle cx="326" cy="104" r=".5"/><circle cx="342" cy="190" r=".6"/></g>
-  <g clip-path="url(#winR)"><path transform="translate(0 -22)" d="M352 228Q336 214 320 216T296 204V260L352 260Z" fill="#c9d2e4" opacity=".75"/></g>
+  <g clip-path="url(#winR)"><path transform="translate(0 -3)" d="M352 228Q336 214 320 216T296 204V260L352 260Z" fill="#c9d2e4" opacity=".75"/></g>
   ${fx==='meteor'||fx==='santa'?fxSVG(fx):''}
-  <path d="M320 59.6V211M352 143L298 130" stroke="#c8b07a" stroke-width=".9"/>
-  <path class="frame-glint r" d="M352 50L298 66.2V193.8L352 236Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
-  <path d="M356 242L294 196" stroke="#c8b07a" stroke-width="2.4"/>
+  <path d="M320.88 60.9V222.5M352.55 143.9L297.45 140.1" stroke="#c8b07a" stroke-width=".9"/>
+  <path class="frame-glint r" d="M352.55 48.9L297.45 69.8V210.4L352.55 238.9Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
+  <path d="M356.35 244.6L292.7 214.1" stroke="#c8b07a" stroke-width="2.4"/>
   <path d="M70 240H290L360 330V380H0V330Z" fill="#150e0a"/>
   ${floorSVG(h,boards)}
   <path d="M70 240H290M70 240L0 330M290 240L360 330" stroke="#c8b07a" stroke-opacity=".35"/>
@@ -3604,7 +3606,7 @@ function doorZoom(i,scene){
   const {fx,fy}=doorPoint(i),r=scene.getBoundingClientRect();
   const dx=window.innerWidth/2-(r.left+r.width*fx),dy=window.innerHeight/2-(r.top+r.height*fy);
   scene.style.transformOrigin=`${(fx*100).toFixed(2)}% ${(fy*100).toFixed(2)}%`;
-  const K=20/PLOTS[i].s,N=16,frames=[];
+  const K=Math.min(3.2,20/PLOTS[i].s),N=12,frames=[];  // capped: a smaller zoom is far lighter for the phone, and the veil hides the rest
   for(let n=0;n<=N;n++){const u=n/N,r=1/1.06,g=u<.8?u*r:.8*r+(u-.8)*1.3*r,sc=Math.pow(K,g),m=1-Math.pow(1-u,1.6);
     frames.push({offset:u,transform:`translate(${(dx*m).toFixed(1)}px,${(dy*m).toFixed(1)}px) scale(${sc.toFixed(3)})`});}
   return frames;
@@ -3614,11 +3616,11 @@ function openAndZoom(i,id,scene){
   setTimeout(()=>{if(g)g.classList.add('door-open');},120);
   setTimeout(()=>{
     document.querySelectorAll('.v-head,.residents,.v-foot,.plot').forEach(el=>el.classList.add('fading'));
-    zoomUntil=performance.now()+1500;const z=scene.animate(doorZoom(i,scene),{duration:1250,easing:'linear',fill:'forwards'});
+    zoomUntil=performance.now()+1500;scene.classList.add('zooming');const z=scene.animate(doorZoom(i,scene),{duration:950,easing:'ease-in',fill:'forwards'});
     const veil=document.createElement('div');veil.className='veil';document.body.appendChild(veil);
-    veil.animate([{opacity:0},{opacity:0,offset:.68},{opacity:1}],{duration:1250,easing:'ease-in',fill:'forwards'});
-    z.onfinish=()=>{goHouse(id);
-      veil.animate([{opacity:1},{opacity:1,offset:.2},{opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'}).onfinish=()=>{veil.remove();busy=false;};};
+    veil.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1}],{duration:950,easing:'ease-in',fill:'forwards'});
+    z.onfinish=()=>{goHouse(id);  // the heavy house drawing happens under the veil; the veil lifts only after it has painted
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{veil.animate([{opacity:1},{opacity:0}],{duration:550,easing:'ease-out',fill:'forwards'}).onfinish=()=>{veil.remove();busy=false;};}));};
   },620);
 }
 function goSky(){
@@ -3640,8 +3642,11 @@ function leaveHouse(){
   const g=document.getElementById('hs-'+i);if(g)g.classList.add('door-open');
   const zf=doorZoom(i,scene).reverse().map(f=>({...f,offset:1-f.offset}));
   const veil=document.createElement('div');veil.className='veil';document.body.appendChild(veil);
-  veil.animate([{opacity:1},{opacity:1,offset:.2},{opacity:0}],{duration:800,easing:'ease-out',fill:'forwards'}).onfinish=()=>veil.remove();
-  zoomUntil=performance.now()+1400;scene.animate(zf,{duration:1300,easing:'cubic-bezier(.3,.2,.4,1)'}).onfinish=()=>{zoomUntil=0;blockT=-1e9;};
+  zoomUntil=performance.now()+1300;scene.classList.add('zooming');scene.style.transform=zf[0].transform;
+  /* wait until the village has painted under the veil, then pull back and lift the veil together */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{scene.style.transform='';
+    veil.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-out',fill:'forwards'}).onfinish=()=>veil.remove();
+    scene.animate(zf,{duration:900,easing:'cubic-bezier(.2,.6,.3,1)'}).onfinish=()=>{zoomUntil=0;blockT=-1e9;scene.classList.remove('zooming');};}));
   setTimeout(()=>{if(g)g.classList.remove('door-open');},1100);
 }
 
@@ -4097,7 +4102,7 @@ function snowBlocks(){blocks=[];
 function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}const dt=lastT?Math.min(4,Math.max(.25,(t-lastT)/16.667)):1;lastT=t;if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
   for(const f of flakes){f.y+=f.v*dt;const x=f.x+Math.sin(t/1800+f.w)*6;
     f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
-  if(t>=zoomUntil&&t-skyDrawT>(S.screen==='village'?220:110)){skyDrawT=t;drawSky(t);}drawSnow(t);}requestAnimationFrame(loop);}
+  if(t>=zoomUntil&&t-skyDrawT>(S.screen==='village'?220:110)){skyDrawT=t;drawSky(t);}if(t>=zoomUntil)drawSnow(t);}requestAnimationFrame(loop);}
 
 /* ---------- events ---------- */
 function fillDemo(){$('#demoDay').innerHTML=[0,...Array.from({length:25},(_,i)=>i+1)].map(d=>`<option value="${d}"${d===S.day?' selected':''}>${dayLabel(d)}${SPECIAL.has(d)?' ✦':''}</option>`).join('');}
