@@ -332,7 +332,7 @@ h2,h3{font-family:var(--font-serif-ko)}
 @keyframes winglow{from{opacity:.55}to{opacity:1}}
 
 /* village scene */
-.scene{position:relative;width:calc((100% + 40px) * .91);margin:calc(4px - (100% + 40px) * .91 / 6) 0 0 calc((100% - (100% + 40px) * .91) / 2);aspect-ratio:360/480;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,#000 88%,transparent);mask-composite:intersect}
+.scene{position:relative;margin:calc(4px - (100% + 40px) / 6 - (100% + 40px) * .11) -20px 0;aspect-ratio:360/480}  /* pulled up so the snowmen and mailbox fit on a phone screen */
 .scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .print-layer{pointer-events:none}.print-layer .print{animation:prIn 2.6s ease-out both}@keyframes prIn{0%{opacity:0}8%{opacity:.9}100%{opacity:.6}}
 .plot{position:absolute;background:none;border:0;padding:0;display:flex;align-items:flex-end;justify-content:center}
