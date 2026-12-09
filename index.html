@@ -3093,12 +3093,13 @@ function skyBeta(){try{if(/[?&]noskybeta\b/.test(location.search))localStorage.r
   return !!(typeof ME!=='undefined'&&ME&&STORY_BETA.includes((ME.email||'').toLowerCase()));}
 const SKYB_DEFS=`<defs><radialGradient id="msglow"><stop offset="0" stop-color="#fff4d8" stop-opacity=".95"/><stop offset=".22" stop-color="#ffe2a0" stop-opacity=".42"/><stop offset=".6" stop-color="#e9c17a" stop-opacity=".1"/><stop offset="1" stop-color="#e9c17a" stop-opacity="0"/></radialGradient><radialGradient id="msglowc"><stop offset="0" stop-color="#f4f6ff" stop-opacity=".95"/><stop offset=".22" stop-color="#d9e2ff" stop-opacity=".38"/><stop offset=".6" stop-color="#b9c6f0" stop-opacity=".08"/><stop offset="1" stop-color="#b9c6f0" stop-opacity="0"/></radialGradient></defs>`;
 function msT(m){const n=[...String((m&&m.msg)||'')].length;return n?Math.min(1,Math.sqrt(n/70)):.3;}
-function msStar(m,r){const t=msT(m),R=1.9+t*6.2,cool=(r*7919%5)===0;
-  const ray=(L,w,rot,op)=>`<path d="M0 ${(-L).toFixed(2)}Q${w.toFixed(2)} 0 0 ${L.toFixed(2)}Q${(-w).toFixed(2)} 0 0 ${(-L).toFixed(2)}Z" fill="${cool?'#eef1ff':'#fff1cf'}" opacity="${op}"${rot?` transform="rotate(${rot})"`:''}/>`;
-  const w=Math.max(.32,R*.1);
-  return `<circle r="${(R*2.8).toFixed(1)}" fill="url(#${cool?'msglowc':'msglow'})" opacity="${(.45+t*.45).toFixed(2)}"/>`
-    +ray(R*2.1,w,0,1)+ray(R*1.55,w,90,.9)+(t>.42?ray(R*.75,w*.8,45,.55)+ray(R*.75,w*.8,-45,.55):'')
-    +`<circle r="${(R*.26+.35).toFixed(2)}" fill="#fffdf6"/>`;}
+function msStar(m,r){const t=msT(m),cool=(r*7919%7)===0,col=cool?'#e9eeff':'#fff1d2';
+  const core=`<circle r="${(.75+t*1.15).toFixed(2)}" fill="${cool?'#f3f5ff':'#fff8e8'}" opacity="${(.5+t*.45).toFixed(2)}"/>`;
+  if(t<.55)return (t>.3?`<circle r="${(2.2+t*3).toFixed(1)}" fill="url(#${cool?'msglowc':'msglow'})" opacity="${(.12+t*.2).toFixed(2)}"/>`:'')+core;
+  const R=1.9+(t-.55)*6,w=.3;
+  const ray=(L,rot,op)=>`<path d="M0 ${(-L).toFixed(2)}Q${w} 0 0 ${L.toFixed(2)}Q${-w} 0 0 ${(-L).toFixed(2)}Z" fill="${col}" opacity="${op}"${rot?` transform="rotate(${rot})"`:''}/>`;
+  return `<circle r="${(R*2.4).toFixed(1)}" fill="url(#${cool?'msglowc':'msglow'})" opacity="${(.22+t*.18).toFixed(2)}"/>`+ray(R*1.9,0,.75)+ray(R*1.3,90,.6)+core;}
+function scatterPosB(k){return {x:18+halton(k+1,2)*324,y:100+halton(k+1,3)*236};}
 function renderSky(){
   const h=H();const d=S.day;const on=d===25;
   const recv=[...h.recv,...h.sent].sort((a,b)=>(a.day||0)-(b.day||0));  // memory stars: sent + received
@@ -3106,7 +3107,7 @@ function renderSky(){
   let body='',note='';
   if(!on){
     const L=skyLayout(h);const SB=skyBeta();
-    body=(SB?SKYB_DEFS:'')+recv.map((m,r)=>{const a=scatterPos(r);const k=L.formed?L.rank.indexOf(r):-1;const p=k>=0?L.stars[k]:a;
+    body=(SB?SKYB_DEFS:'')+recv.map((m,r)=>{const a=SB?scatterPosB(r):scatterPos(r);const k=L.formed?L.rank.indexOf(r):-1;const p=k>=0?L.stars[k]:a;
       return `<g class="ms" data-ax="${a.x.toFixed(1)}" data-ay="${a.y.toFixed(1)}" data-tx="${p.x.toFixed(1)}" data-ty="${p.y.toFixed(1)}" style="transform:translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)"><g class="wob"><g class="tw" style="animation-delay:-${(Math.random()*6).toFixed(2)}s">${SB?msStar(m,r):`<circle r="8" fill="#f2cf7a" opacity=".13"/><circle r="4" fill="#f6dc96" opacity=".18"/><path d="${star4(0,0,4.6)}" fill="#f1dca0"/>`}</g></g></g>`;}).join('');
     note=d===24
       ?`<b>크리스마스 이브예요.</b><br>${wa(h.name)} 주고받은 추억 <b>${recv.length}개</b>가 별이 되어 떠 있어요.<br>내일, 마을을 다 둘러본 뒤 마지막에 꼭 이 밤하늘로 돌아와요.<br>가장 큰 별이 열려요.`
