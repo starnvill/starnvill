@@ -1597,7 +1597,7 @@ function treeSVG(h){
     orn+=`<g class="orn${h._newOrn===k?' orn-new':''}">${ornSVG(x,y,kind,g)}</g>`;}
   const lit=d===25;
   /* a velvet-dark fir with gold swags, tiny warm lights and the app's four-point star on top */
-  const star=`${lit?'<circle cx="262" cy="146" r="14" fill="#ffd98f" opacity=".2"/>':''}<path d="${star4(262,146,8.6)}" fill="url(#ornGold)" opacity="${lit?1:.9}"/><path d="${star4(262,146,4.2)}" transform="rotate(45 262 146)" fill="#fff4cf" opacity="${lit?.95:.55}"/>`;
+  const star=`${lit?'<circle cx="262" cy="146" r="14" fill="#ffd98f" opacity=".2"/>':''}<path d="${star4(262,146.5,5.2)}" fill="${lit?'#ffe3a3':'#d9bd7c'}" opacity="${lit?1:.75}"/>`;
   const swag=(x1,y1,x2,y2,dip)=>`M${x1} ${y1}Q${(x1+x2)/2} ${Math.max(y1,y2)+dip} ${x2} ${y2}`;
   const SW=[[249,176,276,174,6],[243,197,282,195,8],[238,219,286,217,9]];
   let lights='';const LR=rng(hash(h.id+':lights'));for(const [x1,y1,x2,y2,dp] of SW){for(let k=1;k<6;k++){const t=k/6,x=(1-t)*(1-t)*x1+2*t*(1-t)*((x1+x2)/2)+t*t*x2,y=(1-t)*(1-t)*y1+2*t*(1-t)*(Math.max(y1,y2)+dp)+t*t*y2;lights+=`<circle class="tl" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".75" fill="#ffe7a8" style="animation-delay:-${(LR()*3).toFixed(2)}s"/>`;}}
@@ -1607,7 +1607,7 @@ function treeSVG(h){
       <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5a2a"/><stop offset=".45" stop-color="#d9b86a"/><stop offset="1" stop-color="#6e4f22"/></linearGradient></defs>
     <ellipse cx="262" cy="247" rx="28" ry="3" fill="#000" opacity=".3"/>
     <ellipse cx="262" cy="200" rx="40" ry="52" fill="url(#firGlow)"/>
-    <path d="M254.5 234H269.5L267.4 246.4H256.6Z" fill="url(#potG)"/><path d="M253.4 234H270.6" stroke="#f0d79a" stroke-width="1.2" stroke-linecap="round"/><path d="M255.6 240H268.4" stroke="#6b1f2a" stroke-width="1.6"/>
+    <path d="M253 233H271L268 246H256Z" fill="#6b4b2a" stroke="#4e3520" stroke-width=".6"/><path d="M252.5 233H271.5" stroke="#856543" stroke-width="1"/>
     <path d="M262 150C258 160 250 168 244 172C250 173 253 172 256 171C251 181 243 188 237 192C245 193 250 192 254 190C248 202 239 210 233 214C242 215 249 214 254 212C249 222 240 230 232 234H292C284 230 275 222 270 212C275 214 282 215 291 214C285 210 276 202 270 190C274 192 279 193 287 192C281 188 273 181 268 171C271 172 274 173 280 172C274 168 266 160 262 150Z" fill="url(#firG)"/>
     <path d="M262 150C259 160 254 167 249 171M262 150C265 160 270 167 275 171M256 171C252 181 246 187 241 191M268 171C272 181 278 187 283 191M254 190C249 202 242 209 237 213M270 190C275 202 282 209 287 213M254 212C249 222 242 229 236 233M270 212C275 222 282 229 288 233" fill="none" stroke="#4d7258" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>
     <path d="M244 172Q250 173.6 256 171M237 192Q245 194 254 190M233 214Q242 216 254 212M232 234H292M280 172Q274 173.6 268 171M287 192Q279 194 270 190M291 214Q282 216 270 212" fill="none" stroke="#e9eef5" stroke-opacity=".28" stroke-width=".9" stroke-linecap="round"/>
