@@ -361,6 +361,7 @@ h2,h3{font-family:var(--font-serif-ko)}
 .door-spill{opacity:0;transition:opacity .5s ease}
 .door-open .door-spill{opacity:.6}
 .scene{will-change:transform}
+.room-tree .tl{animation:tlTw 3s ease-in-out infinite}@keyframes tlTw{0%,100%{opacity:.45}50%{opacity:1}}@media (prefers-reduced-motion:reduce){.room-tree .tl{animation:none}}
 /* while zooming in or out of a house, everything inside the village picture holds still so the phone only moves one picture */
 .scene.zooming *{animation-play-state:paused!important}.scene.zooming .print-layer{display:none}
 .veil{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at 50% 56%,#e9bd7c 0,#b97a3c 48%,#4a2614 100%)}
@@ -1583,14 +1584,23 @@ function treeSVG(h){
   for(let k=1;k<=24;k++){const me=!!c.mine[k],th=!!c.theirs[k];if(!me&&!th)continue;const [x,y]=TREE_SLOTS[k-1],both=me&&th,[kind,g]=ornKind(h,k);
     orn+=`<g class="orn${h._newOrn===k?' orn-new':''}">${ornSVG(x,y,kind,g)}</g>`;}
   const lit=d===25;
-  const star=`<path d="M262 139L263.6 145.4L270 147L263.6 148.6L262 155L260.4 148.6L254 147L260.4 145.4Z" fill="${lit?'#ffe3a3':'none'}" stroke="#c8b07a" stroke-width="${lit?.6:.8}" stroke-opacity="${lit?1:.55}"/>${lit?'<circle cx="262" cy="147" r="13" fill="#ffd98f" opacity=".18"/>':''}`;
+  /* a velvet-dark fir with gold swags, tiny warm lights and the app's four-point star on top */
+  const star=`${lit?'<circle cx="262" cy="146" r="14" fill="#ffd98f" opacity=".2"/>':''}<path d="${star4(262,146,8.6)}" fill="url(#ornGold)" opacity="${lit?1:.9}"/><path d="${star4(262,146,4.2)}" transform="rotate(45 262 146)" fill="#fff4cf" opacity="${lit?.95:.55}"/>`;
+  const swag=(x1,y1,x2,y2,dip)=>`M${x1} ${y1}Q${(x1+x2)/2} ${Math.max(y1,y2)+dip} ${x2} ${y2}`;
+  const SW=[[249,176,276,174,6],[243,197,282,195,8],[238,219,286,217,9]];
+  let lights='';const LR=rng(hash(h.id+':lights'));for(const [x1,y1,x2,y2,dp] of SW){for(let k=1;k<6;k++){const t=k/6,x=(1-t)*(1-t)*x1+2*t*(1-t)*((x1+x2)/2)+t*t*x2,y=(1-t)*(1-t)*y1+2*t*(1-t)*(Math.max(y1,y2)+dp)+t*t*y2;lights+=`<circle class="tl" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r=".75" fill="#ffe7a8" style="animation-delay:-${(LR()*3).toFixed(2)}s"/>`;}}
   return `<g class="room-tree">${ORN_DEFS}
-    <ellipse cx="262" cy="246" rx="30" ry="3.2" fill="#000" opacity=".28"/>
-    <path d="M253 233H271L268 246H256Z" fill="#6b4b2a" stroke="#4e3520" stroke-width=".6"/><path d="M252.5 233H271.5" stroke="#856543" stroke-width="1"/>
-    <path d="M262 150C258 160 250 168 244 172C250 173 253 172 256 171C251 181 243 188 237 192C245 193 250 192 254 190C248 202 239 210 233 214C242 215 249 214 254 212C249 222 240 230 232 234H292C284 230 275 222 270 212C275 214 282 215 291 214C285 210 276 202 270 190C274 192 279 193 287 192C281 188 273 181 268 171C271 172 274 173 280 172C274 168 266 160 262 150Z" fill="#203a2c"/>
-    <path d="M262 150C259 160 254 167 249 171M262 150C265 160 270 167 275 171M256 171C252 181 246 187 241 191M268 171C272 181 278 187 283 191M254 190C249 202 242 209 237 213M270 190C275 202 282 209 287 213M254 212C249 222 242 229 236 233M270 212C275 222 282 229 288 233" fill="none" stroke="#3b5a45" stroke-width="1.1" stroke-linecap="round"/>
-    <path d="M249 178Q262 184 276 176M244 199Q262 207 281 197M240 221Q262 230 285 219" fill="none" stroke="#c8b07a" stroke-opacity=".55" stroke-width=".7"/>
-    ${orn}${star}</g>`;
+    <defs><linearGradient id="firG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16291f"/><stop offset=".45" stop-color="#24402f"/><stop offset=".7" stop-color="#1d3527"/><stop offset="1" stop-color="#10201a"/></linearGradient>
+      <radialGradient id="firGlow" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ffd98f" stop-opacity=".16"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient>
+      <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5a2a"/><stop offset=".45" stop-color="#d9b86a"/><stop offset="1" stop-color="#6e4f22"/></linearGradient></defs>
+    <ellipse cx="262" cy="247" rx="28" ry="3" fill="#000" opacity=".3"/>
+    <ellipse cx="262" cy="200" rx="40" ry="52" fill="url(#firGlow)"/>
+    <path d="M254.5 234H269.5L267.4 246.4H256.6Z" fill="url(#potG)"/><path d="M253.4 234H270.6" stroke="#f0d79a" stroke-width="1.2" stroke-linecap="round"/><path d="M255.6 240H268.4" stroke="#6b1f2a" stroke-width="1.6"/>
+    <path d="M262 150C258 160 250 168 244 172C250 173 253 172 256 171C251 181 243 188 237 192C245 193 250 192 254 190C248 202 239 210 233 214C242 215 249 214 254 212C249 222 240 230 232 234H292C284 230 275 222 270 212C275 214 282 215 291 214C285 210 276 202 270 190C274 192 279 193 287 192C281 188 273 181 268 171C271 172 274 173 280 172C274 168 266 160 262 150Z" fill="url(#firG)"/>
+    <path d="M262 150C259 160 254 167 249 171M262 150C265 160 270 167 275 171M256 171C252 181 246 187 241 191M268 171C272 181 278 187 283 191M254 190C249 202 242 209 237 213M270 190C275 202 282 209 287 213M254 212C249 222 242 229 236 233M270 212C275 222 282 229 288 233" fill="none" stroke="#4d7258" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>
+    <path d="M244 172Q250 173.6 256 171M237 192Q245 194 254 190M233 214Q242 216 254 212M232 234H292M280 172Q274 173.6 268 171M287 192Q279 194 270 190M291 214Q282 216 270 212" fill="none" stroke="#e9eef5" stroke-opacity=".28" stroke-width=".9" stroke-linecap="round"/>
+    <path d="${SW.map(a=>swag(...a)).join('')}" fill="none" stroke="#d9bd7c" stroke-width=".8" stroke-opacity=".85"/>
+    ${lights}${orn}${star}</g>`;
 }
 function sideTableSVG(){
   return `<g class="side-table"><ellipse cx="145" cy="312" rx="12" ry="2.6" fill="#000" opacity=".3"/>
@@ -2616,7 +2626,7 @@ function roomSVG(h){
   <circle cx="36" cy="201" r="12" fill="#ffd98f" opacity=".06"/>
   <path d="M39.3 56.6V226.8M6 144L64 140" stroke="#c8b07a" stroke-width=".9"/>
   <path class="frame-glint" d="M6 44L64 66V214L6 244Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
-  <path d="M2 252.1L68 217.9" stroke="#c8b07a" stroke-width="2.4"/>
+  <path d="M2 252.1L68 217.9" stroke="#c8b07a" stroke-width="1.4"/>
   <path d="M358 38L292 63" stroke="#c8b07a" stroke-width="1.4"/>
   <path d="M354 44L296 66V214L354 244Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winR',296,354,winAurCol(h,fx)):''}
   <g fill="#efe8da"><circle cx="312" cy="96" r=".8"/><circle cx="344" cy="124" r=".7"/><circle cx="306" cy="150" r=".8"/><circle cx="330" cy="176" r=".6"/><circle cx="338" cy="82" r=".9"/><circle cx="318" cy="120" r=".6"/></g>
@@ -2626,7 +2636,7 @@ function roomSVG(h){
   ${fx==='meteor'||fx==='santa'?fxSVG(fx):''}
   <path d="M320.7 56.6V226.8M354 144L296 140" stroke="#c8b07a" stroke-width=".9"/>
   <path class="frame-glint r" d="M354 44L296 66V214L354 244Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
-  <path d="M358 252.1L292 217.9" stroke="#c8b07a" stroke-width="2.4"/>
+  <path d="M358 252.1L292 217.9" stroke="#c8b07a" stroke-width="1.4"/>
   <path d="M70 240H290L360 330V380H0V330Z" fill="#150e0a"/>
   ${floorSVG(h,boards)}
   <path d="M70 240H290M70 240L0 330M290 240L360 330" stroke="#c8b07a" stroke-opacity=".35"/>
