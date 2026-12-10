@@ -3179,7 +3179,7 @@ function skyBeta(){return true;}  // new stars are live for everyone since 9 Dec
 const SKYB_DEFS=`<defs><radialGradient id="msglow"><stop offset="0" stop-color="#fff4d8" stop-opacity=".95"/><stop offset=".22" stop-color="#ffe2a0" stop-opacity=".42"/><stop offset=".6" stop-color="#e9c17a" stop-opacity=".1"/><stop offset="1" stop-color="#e9c17a" stop-opacity="0"/></radialGradient><radialGradient id="msglowc"><stop offset="0" stop-color="#f4f6ff" stop-opacity=".95"/><stop offset=".22" stop-color="#d9e2ff" stop-opacity=".38"/><stop offset=".6" stop-color="#b9c6f0" stop-opacity=".08"/><stop offset="1" stop-color="#b9c6f0" stop-opacity="0"/></radialGradient><radialGradient id="msglowr"><stop offset="0" stop-color="#fff2f4" stop-opacity=".95"/><stop offset=".22" stop-color="#ffd2dc" stop-opacity=".38"/><stop offset=".6" stop-color="#f0b0c0" stop-opacity=".08"/><stop offset="1" stop-color="#f0b0c0" stop-opacity="0"/></radialGradient></defs>`;
 function msT(m){const n=[...String((m&&m.msg)||'')].length;return n?Math.min(1,Math.sqrt(n/70)):.3;}
 function msRnd(m,r,salt){let h=2166136261;const k=String((m&&m.id)||r)+salt;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)/4294967296;}
-function msStar(m,r){const SZ=1.4;const t=Math.min(1,msT(m)*.55+msRnd(m,r,'s')*.45),tc=msRnd(m,r,'c'),tone=tc<.2?'c':tc<.34?'r':tc<.5?'g':'w',cool=tone==='c',col={c:'#d4e0ff',r:'#ffd0da',g:'#ffd88c',w:'#fff1d2'}[tone],glow=tone==='c'?'msglowc':tone==='r'?'msglowr':'msglow',hero=msRnd(m,r,'h')<.35;
+function msStar(m,r){const SZ=1.4*(.6+msRnd(m,r,'z')*1.0);  /* sizes vary more (×0.6–1.6) */const t=Math.min(1,msT(m)*.55+msRnd(m,r,'s')*.45),tc=msRnd(m,r,'c'),tone=tc<.2?'c':tc<.34?'r':tc<.5?'g':'w',cool=tone==='c',col={c:'#d4e0ff',r:'#ffd0da',g:'#ffd88c',w:'#fff1d2'}[tone],glow=tone==='c'?'msglowc':tone==='r'?'msglowr':'msglow',hero=msRnd(m,r,'h')<.35;
   const core=`<circle r="${((.75+t*1.15+(hero?.35:0))*SZ).toFixed(2)}" fill="${{c:'#eef2ff',r:'#ffeaee',g:'#fff0cc',w:'#fff8e8'}[tone]}" opacity="${(.5+t*.45+(hero?.1:0)).toFixed(2)}"/>`;
   /* every star gets rays (10 Dec: plain dots looked like specks); short messages just get shorter, fainter rays */
   const R=(hero?2.7+t*2.4:2.1+t*2.4)*SZ,w=hero?.34:.46;
@@ -4099,8 +4099,8 @@ const cv=$('#sky-bg');const cx=cv.getContext('2d');const fg=$('#snow-fg');const 
    change keeps every star and flake where it is; only a real width change (rotation) re-rolls them. */
 function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5),nw=window.innerWidth,nh=window.innerHeight,reroll=!flakes.length||Math.abs(nw-W)>2;W=nw;Ht=nh;
   for(const [c,x,k] of [[cv,cx,dpr],[fg,fx,1]]){c.width=W*k;c.height=Ht*k;x.setTransform(k,0,0,k,0,0);}
-  if(reroll){stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:Math.random()*.9+.2,p:Math.random()*6}));
-    flakes=Array.from({length:Math.min(90,Math.round(W/5))},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.5+.5,v:Math.random()*.75+.4,w:Math.random()*6}));}
+  if(reroll){stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:.2+Math.pow(Math.random(),3)*2,p:Math.random()*6}));
+    flakes=Array.from({length:Math.min(90,Math.round(W/5))},()=>newFlake(Math.random()*Ht));}
   drawSky(performance.now());drawSnow(performance.now());}
 /* on a bright sky (light colours, sunset) the writing on the night-sky page turns navy */
 let inkT=-1e9;
@@ -4128,15 +4128,19 @@ function drawSky(t){
     cx.globalAlpha=a;cx.fillStyle='#f6ecd4';cx.beginPath();cx.arc(s.x,sy,s.r,0,7);cx.fill();}cx.restore();
   cx.globalAlpha=1;
 }
-function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='rgba(255,255,255,.82)';fx.beginPath();const ts=t/1800;const few=S.screen==='house'||S.screen==='sky';let fi=0;for(const f of flakes){if(f.hid||(few&&(fi++)%3))continue;const x=f.x+Math.sin(ts+f.w)*6;fx.moveTo(x+f.r,f.y);fx.arc(x,f.y,f.r,0,6.2832);}fx.fill();}
+/* snow (10 Dec rework): sizes from fine dust to a few big flakes; big ones fall faster and sway wider, each at its own pace,
+   so it reads as depth instead of a grid of identical dots. Flakes fall in front of everything (no more vanishing in mid-air). */
+function newFlake(y){const k=Math.pow(Math.random(),2.3),r=.45+k*2.9;
+  return {x:Math.random()*W,y,r,v:.28+k*.95+Math.random()*.14,a:3+k*12+Math.random()*5,s:.35+Math.random()*.8,w:Math.random()*6.28,o:.38+k*.5+Math.random()*.1,dx:(Math.random()-.5)*.12};}
+function drawSnow(t){fx.clearRect(0,0,W,Ht);fx.fillStyle='#fff';const ts=t/1000;const few=S.screen==='house'||S.screen==='sky';let fi=0;
+  for(const f of flakes){if(few&&(fi++)%3)continue;const x=f.x+Math.sin(ts*f.s+f.w)*f.a;fx.globalAlpha=f.o;fx.beginPath();fx.arc(x,f.y,f.r,0,6.2832);fx.fill();}fx.globalAlpha=1;}
 let blocks=[],blockT=0,skyDrawT=0,lastT=0;var zoomUntil=0;
 function snowBlocks(){blocks=[];
   document.querySelectorAll('.scene [id^="hs-"], .plot .pill:not(.lot-pill), .sky-house').forEach(el=>{
     if(el.id&&el.id.startsWith('hs-')&&!S.houses[Number(el.id.slice(3))])return;
     const r=el.getBoundingClientRect();if(r.bottom<0||r.top>Ht)return;blocks.push([r.left+2,r.top+3,r.right-2,r.bottom]);});}
 function loop(t){const bc=document.body.classList;if(bc.contains('arc-open')||bc.contains('booking')){requestAnimationFrame(loop);return;}const dt=lastT?Math.min(4,Math.max(.25,(t-lastT)/16.667)):1;lastT=t;if(skyActive){if(t<zoomUntil){blocks=[];blockT=-1e9;}else if(t-blockT>700){blockT=t;snowBlocks();}
-  for(const f of flakes){f.y+=f.v*dt;const x=f.x+Math.sin(t/1800+f.w)*6;
-    f.hid=blocks.some(b=>x>b[0]&&x<b[2]&&f.y>b[1]&&f.y<b[3]);if(f.y>Ht+4){f.y=-4;f.x=Math.random()*W;}}
+  for(const f of flakes){f.y+=f.v*dt;f.x+=f.dx*dt;if(f.y>Ht+6){Object.assign(f,newFlake(-6));}else if(f.x<-20)f.x+=W+40;else if(f.x>W+20)f.x-=W+40;}
   if(t>=zoomUntil&&t-skyDrawT>(S.screen==='village'?220:110)){skyDrawT=t;drawSky(t);}if(t>=zoomUntil)drawSnow(t);}requestAnimationFrame(loop);}
 
 /* ---------- events ---------- */
@@ -4328,7 +4332,6 @@ function act(a,t,h,e){
   }
 }
 window.addEventListener('resize',resize);
-window.addEventListener('scroll',()=>{blockT=-1e9;},{passive:true});  // the houses moved on screen: re-measure where snow hides behind them
 /* one shared clock for the tree lights: a single cheap repaint every half second instead of 124 animations */
 /* lights: every 0.9s a different sixth of the bulbs rests; set on #app only and only while a screen with lights is showing */
 if(!reduce){let ph=0;const app=document.getElementById('app');setInterval(()=>{if(document.hidden||performance.now()<zoomUntil||document.body.classList.contains('arc-open')||document.body.classList.contains('booking'))return;ph=(ph+1)%6;app.dataset.ph=ph;},900);}
