@@ -3181,11 +3181,11 @@ function msT(m){const n=[...String((m&&m.msg)||'')].length;return n?Math.min(1,M
 function msRnd(m,r,salt){let h=2166136261;const k=String((m&&m.id)||r)+salt;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)/4294967296;}
 function msStar(m,r){const t=Math.min(1,msT(m)*.55+msRnd(m,r,'s')*.45),tc=msRnd(m,r,'c'),glow=tc<.2?'msglowc':tc<.34?'msglowr':'msglow',hero=msRnd(m,r,'h')<.3,SZ=.85+msRnd(m,r,'z')*.35;
   /* misty starlight: a feathered dot with eight rays of different lengths, each a soft wide haze under a fine line, fading at both ends */
-  const R=(hero?1.5+t*1.1:1.05+t*.9)*SZ,tilt=Math.round(msRnd(m,r,'t')*30-15),Ls=hero?[16,6,11,5,14,6,10,5]:[11,4,7,3.5,9,4,6.5,3.5];
+  const R=(hero?1.2+t*.8:.9+t*.6)*SZ,tilt=0,Ls=hero?[11,0,7.5,0]:[7.5,0,5,0];  /* just a soft cross, smaller */
   const ray=(L,rot,op)=>{const tr=` transform="rotate(${rot})"`,sh=w=>`M0 ${(-L).toFixed(1)}Q${w} 0 0 ${L.toFixed(1)}Q${-w} 0 0 ${(-L).toFixed(1)}Z`;
     return `<ellipse rx="${(1.6+L*.06).toFixed(2)}" ry="${(L*.95).toFixed(1)}" fill="url(#mshaze)" opacity="${(op*.55).toFixed(2)}"${tr}/><path d="${sh(.26)}" fill="url(#msray)" opacity="${(op*.7).toFixed(2)}"${tr}/>`;};
-  let rays='';Ls.forEach((L,k)=>{rays+=ray(R*L,k*45+tilt,k%2?.55:.95);});
-  return `<circle r="${(R*8).toFixed(1)}" fill="url(#${glow})" opacity="${(.28+t*.18).toFixed(2)}"/>`+rays+`<circle r="${(R*2).toFixed(2)}" fill="url(#msdot)"/>`;}
+  let rays='';Ls.forEach((L,k)=>{if(L)rays+=ray(R*L,k*45+tilt,k?.75:.95);});
+  return `<circle r="${(R*7).toFixed(1)}" fill="url(#${glow})" opacity="${(.26+t*.16).toFixed(2)}"/>`+rays+`<circle r="${(R*2).toFixed(2)}" fill="url(#msdot)"/>`;}
 function scatterPosB(k){let x=10+halton(k+1,2)*340,y=40+halton(k+1,3)*300;
   const dx=x-180,dy=y-62,d=Math.hypot(dx,dy);if(d<46){const f=46/(d||1);x=180+dx*f;y=62+dy*f;}  // keep clear of the big star
   if(x>236&&y>300)y-=70;  // keep clear of the little house
