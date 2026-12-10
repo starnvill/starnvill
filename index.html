@@ -4094,10 +4094,14 @@ function shootingStar(){
 
 /* ---------- sky + snow ---------- */
 const cv=$('#sky-bg');const cx=cv.getContext('2d');const fg=$('#snow-fg');const fx=fg.getContext('2d');let W=0,Ht=0,stars=[],flakes=[],skyActive=true;
-function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;Ht=window.innerHeight;
+/* On phones the address bar shows/hides while scrolling, which fires 'resize' with a new height.
+   Re-rolling the stars and flakes then made the snow jump to new places (10 Dec), so a height-only
+   change keeps every star and flake where it is; only a real width change (rotation) re-rolls them. */
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.5),nw=window.innerWidth,nh=window.innerHeight,reroll=!flakes.length||Math.abs(nw-W)>2;W=nw;Ht=nh;
   for(const [c,x,k] of [[cv,cx,dpr],[fg,fx,1]]){c.width=W*k;c.height=Ht*k;x.setTransform(k,0,0,k,0,0);}
-  stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:Math.random()*.9+.2,p:Math.random()*6}));
-  flakes=Array.from({length:Math.min(90,Math.round(W/5))},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.5+.5,v:Math.random()*.75+.4,w:Math.random()*6}));drawSky(0);drawSnow(0);}
+  if(reroll){stars=Array.from({length:Math.round(W*Ht/4200)},()=>({x:Math.random()*W,y:Math.random()*Ht*.6,r:Math.random()*.9+.2,p:Math.random()*6}));
+    flakes=Array.from({length:Math.min(90,Math.round(W/5))},()=>({x:Math.random()*W,y:Math.random()*Ht,r:Math.random()*1.5+.5,v:Math.random()*.75+.4,w:Math.random()*6}));}
+  drawSky(performance.now());drawSnow(performance.now());}
 /* on a bright sky (light colours, sunset) the writing on the night-sky page turns navy */
 let inkT=-1e9;
 function skyInk(t){if(S.screen!=='sky'&&S.screen!=='house'){document.body.classList.remove('ink-top','ink-bot','mid-top','mid-bot');return;}if(t-inkT<700&&t)return;inkT=t||0;
@@ -4324,6 +4328,7 @@ function act(a,t,h,e){
   }
 }
 window.addEventListener('resize',resize);
+window.addEventListener('scroll',()=>{blockT=-1e9;},{passive:true});  // the houses moved on screen: re-measure where snow hides behind them
 /* one shared clock for the tree lights: a single cheap repaint every half second instead of 124 animations */
 /* lights: every 0.9s a different sixth of the bulbs rests; set on #app only and only while a screen with lights is showing */
 if(!reduce){let ph=0;const app=document.getElementById('app');setInterval(()=>{if(document.hidden||performance.now()<zoomUntil||document.body.classList.contains('arc-open')||document.body.classList.contains('booking'))return;ph=(ph+1)%6;app.dataset.ph=ph;},900);}
