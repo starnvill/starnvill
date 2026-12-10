@@ -149,8 +149,8 @@ h2,h3{font-family:var(--font-serif-ko)}
 .room{position:relative;aspect-ratio:360/380;margin:6px -20px 0;overflow:hidden}
 .room>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .room>svg.room-live{pointer-events:none;will-change:transform;inset:auto;left:34.722%;top:18.421%;width:30.556%;height:47.368%}
-.win-snow{position:absolute;top:12.868%;height:50%;width:15.306%;left:2.069%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 11%,100% 85%,0 100%)}
-.win-snow.r{left:82.625%;clip-path:polygon(0 11%,100% 0,100% 100%,0 85%)}
+.win-snow{position:absolute;top:11.579%;height:52.632%;width:16.111%;left:1.667%;pointer-events:none;container-type:size;overflow:hidden;clip-path:polygon(0 0,100% 11%,100% 74%,0 100%)}
+.win-snow.r{left:82.222%;clip-path:polygon(0 11%,100% 0,100% 100%,0 74%)}
 .win-snow b{position:absolute;left:0;right:0;top:-240px;height:calc(100% + 240px);will-change:transform;opacity:.85}.win-snow .ws1{background:radial-gradient(circle at 18% 12%,#fff 0 1.2px,transparent 1.9px),radial-gradient(circle at 68% 38%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 42% 71%,#fff 0 1.4px,transparent 2.1px),radial-gradient(circle at 88% 88%,#fff 0 .8px,transparent 1.4px);background-size:38px 60px;animation:wsf 10s linear infinite}.win-snow .ws2{background:radial-gradient(circle at 30% 25%,#fff 0 .7px,transparent 1.2px),radial-gradient(circle at 78% 64%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 8% 84%,#fff 0 .6px,transparent 1.1px);background-size:30px 48px;opacity:.7;animation:wsf2 15s linear infinite}.win-snow:not(.big) .ws2{display:none}.win-met i{position:absolute;width:46px;height:2.2px;margin-left:-3px;border-radius:2px;transform-origin:3px 50%;opacity:0;background:linear-gradient(90deg,#fffaf0 0,#ffe3b0 8%,rgba(255,190,200,.75) 32%,rgba(190,170,255,.4) 62%,rgba(150,180,255,0) 100%);border-radius:50%;will-change:transform,opacity;animation:wmet 7.2s cubic-bezier(.3,.5,.5,1) infinite}.win-met i::before{content:'';position:absolute;left:-3px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,rgba(255,232,190,.85) 45%,rgba(255,200,215,0) 72%)}@keyframes wmet{0%{transform:translate(0,0) rotate(-40deg);opacity:0}3%{opacity:1}13%{opacity:.9}19%{transform:translate(-70px,59px) rotate(-40deg);opacity:0}100%{transform:translate(-70px,59px) rotate(-40deg);opacity:0}}.win-met{clip-path:none}.win-snow:not(.big) .ws1{background-size:46px 80px;opacity:.7}.win-snow.big .ws2{opacity:1}@keyframes wsf{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}@keyframes wsf2{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,240px,0)}}
 @keyframes wfall2{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(4px,52cqh,0)}100%{transform:translate3d(-2px,106cqh,0)}}
 
@@ -2588,7 +2588,7 @@ function roomSVG(h){
    <linearGradient id="flameg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e58a35"/><stop offset=".6" stop-color="#f4bf6a"/><stop offset="1" stop-color="#ffe6b0"/></linearGradient>
    <radialGradient id="hearth" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#f0a650" stop-opacity=".6"/><stop offset="1" stop-color="#f0a650" stop-opacity="0"/></radialGradient>
    <radialGradient id="warm" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#f0a650" stop-opacity=".2"/><stop offset=".6" stop-color="#f0a650" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
-   <clipPath id="winL"><path d="M7.45 48.9L62.55 69.8V210.4L7.45 238.9Z"/></clipPath><clipPath id="winR"><path d="M352.55 48.9L297.45 69.8V210.4L352.55 238.9Z"/></clipPath>
+   <clipPath id="winL"><path d="M6 44L64 66V214L6 244Z"/></clipPath><clipPath id="winR"><path d="M354 44L296 66V214L354 244Z"/></clipPath>
    ${FX_DEFS}<filter id="aurBlur" filterUnits="userSpaceOnUse" x="-60" y="-60" width="480" height="480"><feGaussianBlur stdDeviation="1.8"/></filter>${fx==='colorsky'?`<linearGradient id="fxColor" x1="0" y1="0" x2="0" y2="1">${colorSkyStops(h).map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`:''}
    <clipPath id="floorClip"><path d="M70 240H290L360 330V380H0V330Z"/></clipPath>
   </defs>
@@ -2606,26 +2606,26 @@ function roomSVG(h){
   ${wallSVG(h)}
   ${fx==='lights'?fxSVG(fx):''}
   <path d="M2 40L68 62" stroke="#c8b07a" stroke-width="1.4"/>
-  <path d="M7.45 48.9L62.55 69.8V210.4L7.45 238.9Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winL',6,64,winAurCol(h,fx)):''}
+  <path d="M6 44L64 66V214L6 244Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winL',6,64,winAurCol(h,fx)):''}
   <g fill="#efe8da" opacity=".8"><circle cx="20" cy="80" r=".7"/><circle cx="50" cy="90" r=".6"/></g>
   <g fill="#efe8da"><circle cx="48" cy="96" r=".8"/><circle cx="16" cy="130" r=".7"/><circle cx="54" cy="150" r=".8"/><circle cx="30" cy="180" r=".6"/><circle cx="44" cy="118" r=".6"/></g>
-  <g clip-path="url(#winL)"><g transform="translate(0 -3)"><path d="M6 196Q22 182 36 188T64 176V260L8 260Z" fill="#1c2b57"/>
-  <path d="M6 214Q24 202 40 206T64 196V260L8 260Z" fill="#c9d2e4" opacity=".85"/>
-  <g fill="#141d3a" opacity=".9"><path d="M10 207L14 194L18 207Z"/><path d="M24 201L28 189L32 201Z"/><path d="M49 196L53 182L57 196Z"/><path d="M57 203L60 193L63 203Z"/><path d="M32 206V197.5L39 191.5L46 197.5V206Z"/><path d="M17 214V206.5L23 201.5L29 206.5V214Z"/></g></g></g>
+  <path d="M6 196Q22 182 36 188T64 176V214L6 244Z" fill="#1c2b57"/>
+  <path d="M6 214Q24 202 40 206T64 196V214L6 244Z" fill="#c9d2e4" opacity=".85"/>
+  <g fill="#141d3a" opacity=".9"><path d="M10 207L14 194L18 207Z"/><path d="M24 201L28 189L32 201Z"/><path d="M49 196L53 182L57 196Z"/><path d="M57 203L60 193L63 203Z"/><path d="M32 206V197.5L39 191.5L46 197.5V206Z"/><path d="M17 214V206.5L23 201.5L29 206.5V214Z"/></g>
   <g fill="#ffd98f"><rect x="37.6" y="200" width="2" height="2.2" opacity=".85"/><rect x="21.9" y="208.5" width="1.8" height="2" opacity=".75"/></g>
   <circle cx="36" cy="201" r="12" fill="#ffd98f" opacity=".06"/>
-  <path d="M39.12 60.9V222.5M7.45 143.9L62.55 140.1" stroke="#c8b07a" stroke-width=".9"/>
-  <path class="frame-glint" d="M7.45 48.9L62.55 69.8V210.4L7.45 238.9Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
-  <path d="M3.65 244.6L67.3 214.1" stroke="#c8b07a" stroke-width="2.4"/>
+  <path d="M35 55V229M6 146L64 138" stroke="#c8b07a" stroke-width=".9"/>
+  <path class="frame-glint" d="M6 44L64 66V214L6 244Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
+  <path d="M2 250L68 218" stroke="#c8b07a" stroke-width="2.4"/>
   <path d="M358 40L292 62" stroke="#c8b07a" stroke-width="1.4"/>
-  <path d="M352.55 48.9L297.45 69.8V210.4L352.55 238.9Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winR',296,354,winAurCol(h,fx)):''}
+  <path d="M354 44L296 66V214L354 244Z" fill="${fxWindowFill(fx)}"/>${winAurCol(h,fx)?auroraSVG('winR',296,354,winAurCol(h,fx)):''}
   <g fill="#efe8da"><circle cx="312" cy="96" r=".8"/><circle cx="344" cy="124" r=".7"/><circle cx="306" cy="150" r=".8"/><circle cx="330" cy="176" r=".6"/><circle cx="338" cy="82" r=".9"/><circle cx="318" cy="120" r=".6"/></g>
   <g clip-path="url(#winR)" aria-hidden="true"><g class="win-star"><circle cx="339.5" cy="88" r="13" fill="#fde3a3" opacity=".12"/><path d="${star4(339.5,88,12)}" fill="#fde3a3"/><path d="${star4(339.5,88,6.6)}" transform="rotate(45 339.5 88)" fill="#fff3d2" opacity=".9"/></g></g>
   <g fill="#efe8da"><circle cx="304" cy="110" r=".7"/><circle cx="348" cy="160" r=".6"/><circle cx="310" cy="186" r=".7"/><circle cx="326" cy="104" r=".5"/><circle cx="342" cy="190" r=".6"/></g>
-  <g clip-path="url(#winR)"><path transform="translate(0 -3)" d="M352 228Q336 214 320 216T296 204V260L352 260Z" fill="#c9d2e4" opacity=".75"/></g>
+  <path d="M352 228Q336 214 320 216T296 204V214L354 244Z" fill="#c9d2e4" opacity=".75"/>
   ${fx==='meteor'||fx==='santa'?fxSVG(fx):''}
-  <path d="M320.88 60.9V222.5M352.55 143.9L297.45 140.1" stroke="#c8b07a" stroke-width=".9"/>
-  <path class="frame-glint r" d="M352.55 48.9L297.45 69.8V210.4L352.55 238.9Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
+  <path d="M325 55V229M354 146L296 138" stroke="#c8b07a" stroke-width=".9"/>
+  <path class="frame-glint r" d="M354 44L296 66V214L354 244Z" fill="none" stroke="#c8b07a" stroke-width="1.8"/>
   <path d="M356.35 244.6L292.7 214.1" stroke="#c8b07a" stroke-width="2.4"/>
   <path d="M70 240H290L360 330V380H0V330Z" fill="#150e0a"/>
   ${floorSVG(h,boards)}
