@@ -3556,8 +3556,11 @@ function devLetterHTML(){const idx=[myStar(),...S.houses.map(h=>theirStar(h))],p
   const per=Array.from({length:gaps},()=>[]);idx.forEach((v,i)=>per[i%Math.max(1,gaps)].push([v,i]));
   const X=[[8,72],[58,20],[34,86],[80,46],[14,62]],SZ=[30,22,26,18,28,24,20,32];
   return paras.map(esc).join('').length&&paras.map((t,g)=>esc(t)+(g<gaps?`<span class="dev-gap">${per[g].map(([v,i],q)=>`<span class="dev-star" style="left:${X[g%X.length][q%2]}%;--r:${((i*37)%24)-12}deg;animation-delay:${(5.6+i*.3).toFixed(2)}s,-${(i*.7).toFixed(1)}s">${starBadge(v,SZ[i%SZ.length])}</span>`).join('')}</span>`:'')).join('');}
+/* every scene starts from its top; the letter glides up into view (the page itself scrolls inside body) */
+function endToTop(glide){[document.body,document.scrollingElement].forEach(el=>{if(el)el.scrollTo({top:0,behavior:glide&&!reduce?'smooth':'auto'});});}
 function renderEnding(){
-  const P=endPanels(),p=P[EN],houses=Math.min(5,S.houses.length);
+  const P=endPanels(),p=P[EN],houses=Math.min(5,S.houses.length),shown=$('.ending'),same=!!shown&&shown.dataset.en===String(EN);
+  if(p.last&&same)return;  // a background refresh must not restart the letter while someone is reading it
   const lit=EN<2?houses:EN===2?Math.ceil(houses/2):0;
   let body;
   if(p.last)body=`<div class="end-text end-last"><p class="caps">A Letter from the Developer</p><h2>개발자의 편지</h2>
@@ -3566,7 +3569,8 @@ function renderEnding(){
   <p class="dc-ko">메리 크리스마스,<br>그리고 다음 12월에 또 만나요</p></div></div><div class="roller r-bot" aria-hidden="true"></div></div>
      <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">닫은 상자는 언제든 다시 열 수 있어요</p></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
-  $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
+  $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" data-en="${EN}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
+  if(!same)endToTop(p.last);
   clearTimeout(enTimer);if(!p.last)enTimer=setTimeout(()=>{if(S.screen==='ending'&&EN<P.length-1){EN++;renderEnding();}},7000);
 }
 /* ---------- launch lock (teaser before opening day) ---------- */
