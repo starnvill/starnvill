@@ -1053,7 +1053,7 @@ body.booking{overflow:hidden}
 .bk-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,16,36,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(200,176,122,.2)}
 .bk-bar .primary{width:auto;padding:9px 16px;font-size:13px}.bk-bar .caps{font-size:10px}
 .bk-pages{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px 14px 70px}
-.bk-page{position:relative;width:min(92vw,420px);aspect-ratio:1/1.414;color:#2c271f;background:#f8f4ec;border-radius:2px 5px 5px 2px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 10px 0 16px -12px rgba(80,60,30,.28);padding:10% 9% 10%;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:var(--font-serif-ko)}
+.bk-page{position:relative;flex:none;width:420px;height:594px;zoom:var(--bz,1);color:#2c271f;background:#f8f4ec;border-radius:2px 5px 5px 2px;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 10px 0 16px -12px rgba(80,60,30,.28);padding:40px 37px;display:flex;flex-direction:column;align-items:center;overflow:hidden;font-family:var(--font-serif-ko)}
 .bk-page .caps{color:#a8844a;font-size:8.5px;letter-spacing:.32em;margin:0 0 8px;font-family:var(--font-display);text-align:center}
 .bk-page h2{font-size:18px;font-weight:400;margin:0 0 16px;color:#3a2f24;letter-spacing:.04em;text-align:center}
 .bk-num{position:absolute;bottom:4.2%;left:0;right:0;text-align:center;font-family:var(--font-display);font-size:10px;color:#b09a74;letter-spacing:.2em}
@@ -1111,11 +1111,36 @@ body.booking{overflow:hidden}
 .bk-ltxt{white-space:pre-wrap;font-family:'Nanum Pen Script',var(--font-serif-ko);font-size:18px;line-height:26px;color:#2f2a24}
 .bk-seal{position:absolute;top:-16px;right:18px;width:46px;height:46px}.bk-seal svg,.bk-seal>*{width:100%!important;height:100%!important;position:static!important;margin:0!important}
 .bk-end{justify-content:center;text-align:center;gap:6px}.bk-colo{position:absolute;bottom:10%;left:0;right:0;font-family:var(--font-display);font-size:9.5px;letter-spacing:.2em;color:rgba(200,176,122,.75);line-height:1.9}
+/* keepsake book: polaroid grids, sky pages, cocoa ball pages */
+.bk-grid{padding:26px 24px 36px;justify-content:center}.bk-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;width:100%}
+.g3 .pl-msg.lg,.g4 .pl-msg.lg{font-size:13.5px!important}
+.g3 .bk-g{gap:16px 14px}.g3 .pl{width:47%}.g3 .pl:nth-child(2){margin-top:26px}.g3 .pl-msg{font-size:15px}
+.g4 .bk-g{gap:14px}.g4 .pl{width:47%}.g4 .pl:nth-child(even){top:10px}.g4 .pl-msg{font-size:15px;-webkit-line-clamp:4}.g4 .pl-ph{aspect-ratio:1.12}.pl.one .pl-msg,.pl.sm .pl-msg{-webkit-line-clamp:5}.bk-page .pl:not(.dark) .pl-meta{color:rgba(44,39,31,.55)}
+.g6 .bk-g{gap:11px 14px}.g6 .pl{width:46%;padding:4% 4% 0}.g6 .pl-ph{aspect-ratio:1.62}.g6 .pl-msg.lg{font-size:12px!important;-webkit-line-clamp:4!important}.g3 .pl-msg{-webkit-line-clamp:4}.g6 .pl figcaption{padding:5% 2% 4%}.g6 .pl-msg{font-size:14px;line-height:1.12;-webkit-line-clamp:3}.g6 .pl-meta{margin-top:3px;font-size:8.5px}
+.g9 .bk-g{gap:10px 9px}.g9 .pl{width:31%;padding:3% 3% 0}.g9 .pl figcaption{padding:5% 1% 4%}.g9 .pl-msg{font-size:11.5px;line-height:1.12;-webkit-line-clamp:4}.g9 .pl-meta{margin-top:3px;font-size:7px;letter-spacing:0}
+.bk-skyday{padding:0;color:#fff;background:#0b1030}.bk-skyday>svg{position:absolute;inset:0;width:100%;height:100%}
+.sd-top{position:absolute;top:44px;left:0;right:0;text-align:center;text-shadow:0 1px 12px rgba(8,12,34,.6)}.bk-page .sd-top .caps{color:#fff;opacity:.88}.bk-page .sd-top h2{color:#fff;font-size:25px;line-height:1.5;margin:4px 24px 0}
+.sd-top p.sd-n{margin:8px 34px 0;font-size:11.5px;line-height:1.8;color:rgba(255,255,255,.9)}
+.sd-bot{position:absolute;left:0;right:0;bottom:46px;display:flex;justify-content:center;gap:30px}.sd-p{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px}.sd-p i{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(0,0,0,.3)}.sd-p small{font-size:10px;color:rgba(255,255,255,.75)}.sd-p b{font-weight:400;font-size:13.5px}
+.bk-win{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;width:100%;margin:auto 0;padding:0 8px}.bk-win>div{text-align:center}.bk-win .bk-arch{width:74%}.bk-win p{margin:4px 0 0;font-size:11px;line-height:1.55;color:#6b5d4d}.bk-win p b{display:block;font-weight:400;font-size:12.5px;color:#3a2f24}
+.bk-win.one{grid-template-columns:1fr}.bk-win.one .bk-arch{width:52%}
+.bk-orns{display:grid;grid-template-columns:repeat(6,1fr);gap:9px 4px;width:100%;margin:auto 0}.bk-orns div{text-align:center;font-family:var(--font-display);font-size:9.5px;color:#c8b07a}.bk-orns svg{display:block;width:100%;height:58px}.bk-orns small{display:block;font-family:var(--font-body);font-size:8px;color:rgba(239,232,218,.62)}.bk-orns .off{opacity:.3}
+.bk-flow{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;gap:11px;padding-bottom:12px}.bk-measure{position:fixed;left:-9999px;top:0;width:344px;visibility:hidden;font-family:var(--font-serif-ko);line-height:1.6}.bk-measure .bk-flow{display:flex;padding:0}
+.bk-card{width:100%;text-align:left;background:#fffdf8;border:1px solid rgba(168,132,74,.28);border-radius:4px;padding:11px 14px 12px;box-shadow:0 3px 9px rgba(60,40,20,.07)}
+.bk-card>small{display:block;font-family:var(--font-display);font-size:9.5px;letter-spacing:.2em;color:#a8844a;margin-bottom:3px}.bk-card .bq{margin:0 0 7px;font-size:12.5px;line-height:1.6;color:#3a2f24;overflow-wrap:anywhere}
+.bk-card .ba{margin:5px 0 0;font-size:11.5px;line-height:1.6;color:#4a4036;display:flex;gap:8px;overflow-wrap:anywhere}.bk-card .ba>span{flex:none;max-width:76px;color:#a8844a;font-size:10.5px;line-height:1.75}.bk-card .ba b{font-weight:700;color:#5e1f29}.bk-card .ba i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bk-card .pen{font-family:'Nanum Pen Script',var(--font-serif-ko);font-size:16.5px;line-height:1.3}
+.tp{display:flex;flex-wrap:wrap;gap:5px}.tp span{font-size:10.5px;padding:3px 9px;border-radius:20px;border:1px solid rgba(168,132,74,.28);color:#a89a86}.tp .me{border-color:#c9a45c;color:#6d5020;background:#f6ecd0}.tp .th{border-color:#8c2f3a;color:#8c2f3a;background:#f9e9e8}.tp .bo{border-color:#5e1f29;color:#f6e3a8;background:#5e1f29}
+.tpr{margin:7px 0 0;font-size:10.5px;color:#8a7a66}.tpr b{font-weight:400;color:#5e1f29}
+.bk-lk{margin:0;padding:8px 4px;border-bottom:1px dashed rgba(168,132,74,.4);font-size:12px;line-height:1.65;color:#4a4036;display:flex;gap:12px;text-align:left}.bk-lk small{flex:none;font-family:var(--font-display);font-size:10px;color:#a8844a;letter-spacing:.1em;line-height:1.95}
+.mt-row{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 10px}.mt-row div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:100px}.mt-row b{font-size:17px;font-weight:500;color:#f3e6c8}.mt-row small{font-size:10.5px;color:#c8b07a}.mt-pct{font-family:var(--font-display);font-size:58px;line-height:1.1;margin:4px 0 12px;color:#f3dc9c}
+.bk-mt{text-align:center;justify-content:center}.bk-mt p.t{margin:0 0 14px;font-size:12.5px;line-height:1.95;color:rgba(239,232,218,.88)}
 @media print{@page{size:A5;margin:0}
+  :root{color-scheme:light}
   html,body,body.booking{height:auto!important;min-height:0!important;overflow:visible!important;background:none}
   body.booking>*:not(.book){display:none!important}
   .book{position:static;overflow:visible;background:none}.bk-bar{display:none}.bk-pages{display:block;padding:0}
-  .bk-page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .bk-page{zoom:1.331;width:420.2px;height:596.1px;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
   .bk-page:last-child{page-break-after:auto;break-after:auto}}
 
 
@@ -3456,13 +3481,56 @@ function bkArch(c1,c2,aur){const id='a'+Math.random().toString(36).slice(2,7);
   return `<svg viewBox="0 0 100 140" class="bk-arch"><defs><clipPath id="${id}"><path d="M8 140V50a42 42 0 0 1 84 0v90z"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixHex(shade(c1,-.62),'#141a40',.45)}"/><stop offset=".42" stop-color="${c1}"/><stop offset=".76" stop-color="${c2}"/><stop offset="1" stop-color="${mixHex(shade(c2,.6),'#ffe2b8',.45)}"/></linearGradient>${aur?`<linearGradient id="${id}r" x1="0" y1="1" x2="1" y2="0"><stop offset=".2" stop-color="${compHex(c1)}" stop-opacity="0"/><stop offset=".45" stop-color="${compHex(c1)}" stop-opacity=".55"/><stop offset=".7" stop-color="${compHex(c1)}" stop-opacity="0"/></linearGradient>`:''}</defs>
     <g clip-path="url(#${id})"><rect width="100" height="140" fill="url(#${id}g)"/>${aur?`<rect width="100" height="140" fill="url(#${id}r)"/>`:''}${[[24,30],[70,22],[54,46],[34,60],[80,54]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${.6+i%2*.4}" fill="#fff" opacity=".7"/>`).join('')}<path d="M0 128q25-10 50-2t50-4v18H0z" fill="#0d1430" opacity=".85"/></g>
     <path d="M8 140V50a42 42 0 0 1 84 0v90" fill="none" stroke="url(#bkfoil)" stroke-width="1.6"/><path d="M50 8v132M8 92h84" stroke="url(#bkfoil)" stroke-width=".8" opacity=".7"/></svg>`;}
-function bookColours(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||n.extra!=='colorsky')continue;const a=skyName(q.mine[d]),b=skyName(q.theirs[d]);if(!a&&!b)continue;
-    const col=x=>(skyFind(x)||[x,'#8ec5e8'])[1],cs=[a,b].filter(Boolean).map(col).sort((x,y)=>lumOf(x)-lumOf(y));
-    out.push(`<div class="bk-sw">${bkArch(cs[0],cs[1]||shade(cs[0],.2),a&&a===b)}<p class="bk-swt"><small>${short(d+1)}</small><b>${dayLabel(d+1)}의 하늘</b><span>나 · ${esc(a||'—')}<br>${esc(h.name)} · ${esc(b||'—')}</span>${a&&a===b?'<em>✦ 같은 색, 오로라가 뜬 밤</em>':''}</p></div>`);}
+/* a painted evening sky in the two colours they chose; the same colour twice brings out the aurora */
+function bkSkyArt(c1,c2,aur,fx){const id='s'+Math.random().toString(36).slice(2,8),R=rng(hash(c1+c2+(aur||''))),n1=x=>x.toFixed(1);let st='',cu='',defs='';
+  for(let i=0;i<120;i++){const x=R()*420,y=Math.pow(R(),1.3)*350,q=R();st+=`<circle cx="${n1(x)}" cy="${n1(y)}" r="${(.35+q*q*1.1).toFixed(2)}" fill="#fff" opacity="${((.3+R()*.65)*(1-y/470)).toFixed(2)}"/>`;}
+  for(let i=0;i<7;i++)st+=`<path d="${star4(30+R()*360,150+R()*170,3+R()*4)}" fill="#fff" opacity="${(.55+R()*.4).toFixed(2)}"/>`;
+  if(aur){[[aur,.34,330,150],[hueShift(aur,28),.22,270,120],[hueShift(aur,-24),.2,372,100]].forEach(([c,o,y0,hh],k)=>{defs+=`<linearGradient id="${id}u${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".72" stop-color="${c}" stop-opacity="${o}"/><stop offset=".93" stop-color="${mixHex(c,'#ffffff',.35)}" stop-opacity="${(o*1.3).toFixed(2)}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`;
+      for(let x=-14;x<434;x+=6){const y=y0+Math.sin(x/64+k*1.7)*24+Math.sin(x/27+k)*7-x*.14,h=hh*(.75+.35*Math.sin(x/39+k*2)+.2*Math.sin(x/13));cu+=`<rect x="${x}" y="${n1(y-h)}" width="13" height="${n1(h)}" fill="url(#${id}u${k})"/>`;}});}
+  if(fx==='meteor')[[300,196,120],[150,262,84],[372,300,64]].forEach(([x,y,l],k)=>{defs+=`<linearGradient id="${id}m${k}" gradientUnits="userSpaceOnUse" x1="${x}" y1="${y}" x2="${x+l}" y2="${y-l*.6}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient>`;cu+=`<path d="M${x} ${y}L${x+l} ${y-l*.6}" stroke="url(#${id}m${k})" stroke-width="2.2" stroke-linecap="round"/><path d="${star4(x,y,7)}" fill="#fff"/>`;});
+  let sn='';if(fx==='snow')for(let i=0;i<150;i++){const q=R();sn+=`<circle cx="${n1(R()*420)}" cy="${n1(R()*594)}" r="${(.8+q*q*3.4).toFixed(1)}" fill="#fff" opacity="${(.35+R()*.6).toFixed(2)}"/>`;}
+  const hut=(x,y,z)=>`<path d="M${x-13*z} ${y}v${-13*z}l${13*z} ${-11*z}l${13*z} ${11*z}v${13*z}z" fill="#080d22"/><rect x="${x-3.4*z}" y="${y-11*z}" width="${6.8*z}" height="${7*z}" fill="#ffd98f"/><circle cx="${x}" cy="${y-8*z}" r="${20*z}" fill="url(#${id}w)"/>`,tree=(x,y,z)=>`<path d="M${x} ${y-34*z}L${x+10*z} ${y}H${x-10*z}Z" fill="#080d22"/>`;
+  return `<svg viewBox="0 0 420 594" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixHex(shade(c1,-.68),'#0e1438',.5)}"/><stop offset=".26" stop-color="${shade(c1,-.32)}"/><stop offset=".48" stop-color="${c1}"/><stop offset=".68" stop-color="${c2}"/><stop offset=".8" stop-color="${mixHex(shade(c2,.6),'#ffe2b8',.45)}"/></linearGradient><radialGradient id="${id}o"><stop offset="0" stop-color="#fff3d2" stop-opacity=".85"/><stop offset=".4" stop-color="#ffe2b0" stop-opacity=".3"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></radialGradient><radialGradient id="${id}w"><stop offset="0" stop-color="#ffd98f" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141c42"/><stop offset="1" stop-color="#070b1e"/></linearGradient></defs>
+    <rect width="420" height="594" fill="url(#${id}g)"/><ellipse cx="210" cy="421" rx="270" ry="95" fill="url(#${id}o)"/>${st}${cu}
+    <g transform="translate(0 -34)"><path d="M0 446Q70 408 140 434T290 420T420 440V640H0Z" fill="${mixHex(shade(c2,-.45),'#141c42',.6)}" opacity=".75"/><path d="M0 474Q100 446 210 466T420 458V640H0Z" fill="url(#${id}b)"/>${[[38,474,1],[66,470,.7],[104,466,1.15],[318,468,1.2],[352,466,.8],[388,466,1.05]].map(a=>tree(...a)).join('')}${hut(176,468,1)}${hut(248,470,1.12)}</g>${sn}</svg>`;}
+/* every night they coloured the sky: [day the ball was opened, my colour, theirs] */
+function bookSkyDays(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!n||n.extra!=='colorsky')continue;const a=skyName(q.mine[d]),b=skyName(q.theirs[d]);if(!skyFind(a)&&!skyFind(b))continue;out.push({d,a:skyFind(a)?a:null,b:skyFind(b)?b:null,tele:n.tele});}return out;}
+const skyHex=k=>(skyFind(k)||[0,'#8ec5e8'])[1];
+function skyPair(x){const cs=[x.a,x.b].filter(Boolean).map(skyHex).sort((p,q)=>lumOf(p)-lumOf(q));return [cs[0],cs[1]&&cs[1]!==cs[0]?cs[1]:shade(cs[0],.25)];}
+function bookSkyPages(h,me){const L=bookSkyDays(h),out=[],who=(n,k)=>k?`<div class="sd-p"><i style="background:${skyHex(k)}"></i><small>${esc(n)}</small><b>${esc(k)}</b></div>`:'';
+  L.forEach(x=>{const [c1,c2]=skyPair(x),same=x.a&&x.a===x.b,t=same?`${esc(x.a)}, 그리고 오로라`:x.a&&x.b?`${wa(x.a)} ${esc(x.b)} 사이`:`${esc(x.a||x.b)}빛 하늘`.replace('색빛','빛');
+    out.push(['bk-skyday',`${bkSkyArt(c1,c2,same?compHex(c1):null)}<div class="sd-top"><p class="caps">${short(x.d+1)} · The Sky We Painted</p><h2>${t}</h2><p class="sd-n">${same?(x.tele?'텔레파시 성공! 서로 같은 색을 맞혀서<br>오로라가 뜬 밤이에요':'말하지 않았는데 같은 색을 골라서<br>오로라가 뜬 밤이에요'):x.a&&x.b?`${dayLabel(x.d)}에 고른 두 색이 만나<br>다음 날 우리 집 하늘이 되었어요`:`${dayLabel(x.d)}에 고른 색으로<br>다음 날 하늘이 물들었어요`}</p></div><div class="sd-bot">${who(me,x.a)}${who(h.name,x.b)}</div>`,x.d]);});
+  /* the other special skies the cocoa balls brought: aurora, sunset, pink night, shooting stars, big snow */
+  const FX={aurora:['#1c3a63','#2f6b78',AUR_GREEN,'Aurora Night','오로라가 찾아온 밤','초록빛 커튼이 창밖에 내려온 밤이에요'],sunset:['#7a4a86','#f3955f',null,'A Long Sunset','노을이 오래 머문 날','창밖이 오래도록 노을빛이었어요'],pink:['#8a6fd0','#f2a7c3',null,'Pink &amp; Violet Night','분홍과 보라의 밤','하늘이 분홍과 보라로 물들었어요'],meteor:['#1b2a66','#40548f',null,'Shooting Stars','별똥별이 지나간 밤','창밖으로 별똥별이 떨어졌어요'],snow:['#33467c','#a9bbdc',null,'Heavy Snow','함박눈이 내린 날','창밖이 온통 하얗게 변했어요']};
+  for(let d=1;d<=24;d++){const n=cocoaNote(h,d),f=n&&n.kind==='l'&&FX[n.extra],o=cocoaOpened(h,d);if(!f||!(o.me||o.them))continue;
+    out.push(['bk-skyday',`${bkSkyArt(f[0],f[1],f[2],n.extra)}<div class="sd-top"><p class="caps">${short(d+1)} · ${f[3]}</p><h2>${f[4]}</h2><p class="sd-n">코코아볼이 살짝 알려 준 대로,<br>${f[5]}</p></div>`,d]);}
+  out.sort((x,y)=>x[2]-y[2]);
+  if(L.length>1)for(let i=0;i<L.length;i+=4){const g=L.slice(i,i+4);out.push(['bk-cols',`<p class="caps">The Colours We Chose</p><h2>우리가 고른 하늘들</h2><div class="bk-win${g.length===1?' one':''}">${g.map(x=>{const [a,b]=skyPair(x);return `<div>${bkArch(a,b,x.a&&x.a===x.b)}<p><b>${dayLabel(x.d+1)}</b>${[x.a&&`${esc(me)} ${x.a}`,x.b&&`${esc(h.name)} ${x.b}`].filter(Boolean).join('<br>')}</p></div>`;}).join('')}</div>`]);}
   return out;}
-function bookAnswers(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!qaNote(n))continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
-    out.push(`<div class="bk-qa"><p class="bk-q"><small>${short(d)} · Cocoa Ball</small>${esc(n.text)}</p><div class="bk-as">${a?`<p class="bk-a"><span>나</span>${esc(a)}</p>`:''}${b?`<p class="bk-a"><span>${esc(h.name)}</span>${esc(b)}</p>`:''}</div></div>`);}
+/* put as many cards on a page as really fit */
+function bkFlow(cls,cap,title,items,max){if(!items.length)return [];const m=document.createElement('div');m.className='bk-measure';m.innerHTML='<div class="bk-flow" style="flex:none"></div>';document.body.appendChild(m);const f=m.firstChild,groups=[];
+  items.forEach(x=>{const g=groups.find(g=>{f.innerHTML=[...g,x].join('');return f.offsetHeight<=(max||428);});if(g)g.push(x);else groups.push([x]);});m.remove();
+  return groups.map(g=>[cls,`<p class="caps">${cap}</p><h2>${title}</h2><div class="bk-flow">${g.join('')}</div>`]);}
+function bookCocoaPages(h,me){const out=[],q=qaOf(h),t=teleOf(h),them=h.name,F=[],T=[],Q=[],L=[];let both=0,any=0,cells='',hit=0,tn=0;
+  for(let d=1;d<=24;d++){const n=cocoaNote(h,d),o=cocoaOpened(h,d),on=o.me||o.them;if(o.me&&o.them)both++;if(on)any++;const [k,g]=ornKind(h,d);
+    cells+=`<div class="${on?'':'off'}">${on?`<svg viewBox="-7 -11 14 18">${ORN_DEFS}<path d="M0 -11V-5" stroke="#c8b07a" stroke-width=".4"/>${ornSVG(0,0,k,g)}</svg>`:`<svg viewBox="-7 -11 14 18"><path d="${star4(0,0,3)}" fill="#c8b07a"/></svg>`}${d}<small>${on?COCOA_KO[n.kind].replace('오늘의 ','')+(o.me&&o.them?' ✦':''):'&nbsp;'}</small></div>`;
+    if(!n)continue;const a=q.mine[d],b=q.theirs[d],cap=`${short(d)} · `;
+    if(n.kind==='f'){const set=fortSet(h,d),row=(w,v)=>{const x=v!=null&&fortOf(set,v);return x?`<p class="ba"><span>${esc(w)}</span><em style="font-style:normal">${x[1]&&x[1][0]==='#'?`<i style="background:${x[1]}"></i>`:''}<b>${esc(set.cards?x[1]:x[0])}</b><br>${esc(x[2])}</em></p>`:'';},rs=row(me,a)+row(them,b);
+      if(rs)F.push(`<div class="bk-card"><small>${cap}Fortune</small><p class="bq">${esc(set.q)}</p>${rs}</div>`);}
+    else if(n.kind==='t'){const x=t.mine[d],y=t.theirs[d]>=0?t.theirs[d]:null;if(x!=null||y!=null){const ok=x!=null&&x===y;if(x!=null&&y!=null){tn++;if(ok)hit++;}
+      T.push(`<div class="bk-card"><small>${cap}Telepathy</small><p class="bq">${esc(n.text)}</p><div class="tp">${n.choices.map((c,i)=>`<span class="${i===x&&i===y?'bo':i===x?'me':i===y?'th':''}">${esc(c)}</span>`).join('')}</div><p class="tpr">${ok?'<b>✦ 통했어요! 둘 다 같은 걸 골랐어요</b>':[x!=null&&`${esc(me)} · ${esc(n.choices[x])}`,y!=null&&`${esc(them)} · ${esc(n.choices[y])}`].filter(Boolean).join(' &nbsp;/&nbsp; ')}</p></div>`);}}
+    else if(qaNote(n)){if(a!=null||b!=null)Q.push(`<div class="bk-card"><small>${cap}Cocoa Ball</small><p class="bq">${esc(n.text)}</p>${a!=null?`<p class="ba"><span>${esc(me)}</span><em class="pen" style="font-style:normal">${esc(a)}</em></p>`:''}${b!=null?`<p class="ba"><span>${esc(them)}</span><em class="pen" style="font-style:normal">${esc(b)}</em></p>`:''}</div>`);}
+    else if(n.kind==='l'&&on&&n.extra!=='colorsky')L.push(`<p class="bk-lk"><small>${short(d)}</small><span>${esc(n.text)}</span></p>`);}
+  if(any)out.push(['bk-orn dark',`<div class="bk-frame"></div><p class="caps">Twenty-four Cocoa Balls</p><h2>트리에 걸린 스물네 밤</h2><div class="bk-orns">${cells}</div><p class="bk-prose light" style="text-align:center;font-size:11.5px;margin:0">${both?`둘이 함께 연 코코아볼 ${both}개 ✦`:`함께 모은 오너먼트 ${any}개 ✦`}</p>`]);
+  out.push(...bkFlow('bk-qas','Questions &amp; Answers','코코아볼에 적은 대답',Q),...bkFlow('bk-qas','Telepathy',tn?`텔레파시, ${tn}번 중 ${hit}번 통했어요`:'우리의 텔레파시',T),...bkFlow('bk-qas','What We Picked','운세가 물었을 때, 우리의 선택',F),...bkFlow('bk-qas','Lucky Notes','우리 집에 찾아온 행운 쪽지',L));
   return out;}
+function bookMatch(h,me){const A=signOf(S.myBirthday),B=signOf(h.theirBirthday);if(!A||!B)return null;const ea=ELEM[A.ko],eb=ELEM[B.ko],key=[ea,eb].sort().join(''),pct=90+hash(A.ko+B.ko+h.rel)%11,nm=esc(h.name);
+  return ['bk-mt dark',`<div class="bk-frame"></div><p class="caps">Christmas Match</p><h2>두 사람의 크리스마스 궁합</h2><div class="mt-row"><div>${starBadge(myStar(),46)}<b>${A.ko}</b><small>${TRAIT[A.ko]}</small></div><div>${starBadge(theirStar(h),46)}<b>${B.ko}</b><small>${TRAIT[B.ko]}</small></div></div><p class="mt-pct">${pct}%</p><p class="t">${esc(me)}${batchim(me)?'은':'는'} ${nm}에게<br>${GIFT[A.ko].replace(/줘요$/,'주고')},<br>${nm}${batchim(h.name)?'은':'는'} ${esc(me)}에게<br>${GIFT[B.ko]}.</p><p class="t">${MATCH[key][h.rel]||MATCH[key].friend}</p><p class="t" style="color:#f3dc9c">${WISH[h.rel]||WISH.friend}</p>`];}
+/* long letters run on to another sheet instead of being cut off */
+function bkLetter(from,to,text){const m=document.createElement('div');m.className='bk-measure bk-ltxt';m.style.width='290px';document.body.appendChild(m);const out=[];let rest=String(text).trim();
+  while(rest){m.textContent=rest;let n=rest.length;if(m.offsetHeight>390){let lo=1,hi=n;while(lo<hi){const c=(lo+hi+1)>>1;m.textContent=rest.slice(0,c);if(m.offsetHeight<=390)lo=c;else hi=c-1;}n=lo;const b=Math.max(rest.lastIndexOf(' ',n),rest.lastIndexOf('\n',n));if(b>n*.6)n=b;}
+    const part=rest.slice(0,n);rest=rest.slice(n).replace(/^\s/,'');out.push(['bk-letterp',`<p class="caps">The Most Special Letter</p><div class="bk-paper">${out.length?'':`<span class="bk-seal">${waxSeal()}</span>`}<small>${out.length?'이어서':`${ga(from)} ${esc(to)}에게`}</small><div class="bk-ltxt">${esc(part)}</div></div>`]);}
+  m.remove();return out;}
 function exportBook(){const hs=S.houses;if(!hs.length){toast('추억을 불러오고 있어요. 잠시 후 다시 눌러 주세요');return;}
   if(hs.length===1){openBook(hs[0]);return;}
   openModal(`${sheetHead('Keepsake Book','누구와의 12월을 꺼내 볼까요?')}${hs.map(h=>`<button class="ghost" data-act="book-of" data-v="${esc(h.id)}" style="width:100%;margin-top:10px">${esc(h.name)}</button>`).join('')}`);}
@@ -3472,12 +3540,12 @@ function openBook(h){if(!h)return;closeModal();
   const opened=Array.from({length:24},(_,i)=>i+1).filter(d=>cocoaOpened(h,d).me).length,WD='일월화수목금토';
   const wd=d=>WD[new Date(2026,11,d).getDay()];
   const stamp=m=>`${String(m.day).padStart(2,'0')}.12 ${wd(m.day)}${bookTime(m)?' · '+bookTime(m):''}`;
-  const pol=(m,w,k,cls)=>{const dark=matDark(m.mat),rot=((k*37)%7-3)*.7;return `<figure class="pl ${cls||''} ${dark?'dark':''}" style="--mat:${MATS[m.mat]||'#f7f4ee'};--r:${rot.toFixed(1)}deg"><div class="pl-ph">${m.img?`<img src="${m.img}" alt="">`:''}</div><figcaption><p class="pl-msg">${esc(m.msg||'')}</p><p class="pl-meta"><span>${stamp(m)}</span><span>${esc(w)}</span></p></figcaption></figure>`;};
+  const pol=(m,w,k,cls)=>{const dark=matDark(m.mat),rot=((k*37)%7-3)*.7;return `<figure class="pl ${cls||''} ${dark?'dark':''}" style="--mat:${MATS[m.mat]||'#f7f4ee'};--r:${rot.toFixed(1)}deg"><div class="pl-ph">${m.img?`<img src="${m.img}" alt="">`:''}</div><figcaption><p class="pl-msg${(m.msg||'').length>34?' lg':''}">${esc(m.msg||'')}</p><p class="pl-meta"><span>${stamp(m)}</span><span>${esc(w)}</span></p></figcaption></figure>`;};
   const pages=[],P=(cls,html)=>pages.push([cls,html]);
   /* cover, endpaper, title */
   P('bk-cover dark',`<div class="bk-frame"></div><p class="caps">Star n Vill' · Keepsake Edition</p><h1><span>${esc(me)}</span><i>&amp;</i><span>${esc(them)}</span></h1><p class="bk-sub">우 리 의 &nbsp;1 2 월</p>${bookSky(h)}<div class="bk-plate">DECEMBER 2026 · No. ${String((hash(h.id)%900)+100)}</div>`);
   P('bk-endpaper','');
-  P('bk-title',`<p class="caps">December 1 — December 25, 2026</p><h2 class="bk-big">Our December</h2><div class="bk-rule"></div><p class="bk-prose">${esc(me)}와 ${esc(them)},<br>스물다섯 밤 동안 매일 코코아볼을 열고<br>사진 한 장과 마음 한 줄을 주고받았어요.<br>이 책은 그 밤들을 한 장씩 꿰어 엮은 기록이에요.</p>
+  P('bk-title',`<p class="caps">December 1 — December 25, 2026</p><h2 class="bk-big">Our December</h2><div class="bk-rule"></div><p class="bk-prose">${wa(me)} ${esc(them)},<br>스물다섯 밤 동안 매일 코코아볼을 열고<br>사진 한 장과 마음 한 줄을 주고받았어요.<br>이 책은 그 밤들을 한 장씩 꿰어 엮은 기록이에요.</p>
     <div class="bk-nums"><div><b>${all.length}</b><span>주고받은 추억</span></div><div><b>${opened}</b><span>함께 연 코코아볼</span></div><div><b>25</b><span>함께한 밤</span></div></div>`);
   /* calendar */
   const byDay={};all.forEach(([m])=>{if(!byDay[m.day])byDay[m.day]=m;});
@@ -3485,26 +3553,30 @@ function openBook(h){if(!h)return;closeModal();
   for(let d=1;d<=25;d++){const m=byDay[d];cells+=`<div class="cal-d${m?' has':''}${d===25?' xmas':''}">${m&&m.img?`<img src="${m.img}" alt="">`:''}<span>${d}</span>${!m?`<svg viewBox="0 0 20 20"><path d="${star4(10,11,d===25?6:3.2)}" fill="${d===25?'#c9a45c':'#d9ccb4'}"/></svg>`:''}</div>`;}
   P('bk-cal',`<p class="caps">December at a Glance</p><h2>한눈에 보는 우리의 12월</h2><div class="cal-h">${[...WD].map(x=>`<b>${x}</b>`).join('')}</div><div class="cal">${cells}</div><p class="bk-note">사진이 있는 날은 그날 주고받은 추억이에요</p>`);
   /* memories: full-bleed, pair, single with note */
-  let k=0,lay=0;while(k<all.length){const L=lay%3;
-    if(L===0){const [m,w]=all[k];P('bk-full',`<div class="full-ph">${m.img?`<img src="${m.img}" alt="">`:''}</div><div class="full-tx"><p class="full-date"><b>${String(m.day).padStart(2,'0')}</b><span>December · ${wd(m.day)}요일${bookTime(m)?'<br>'+bookTime(m):''}</span></p><p class="full-msg">${esc(m.msg||'')}</p><p class="full-who">from ${esc(w)}</p></div>`);k++;}
-    else if(L===1){const two=all.slice(k,k+2);P('bk-pair',two.map(([m,w],i)=>pol(m,w,k+i,i?'b':'a')).join(''));k+=two.length;}
-    else{const [m,w]=all[k];P('bk-one',`${pol(m,w,k,'one')}<p class="one-note">${dayLabel(m.day)}, ${esc(w)}${batchim(w)?'이':'가'} 고른 한 장</p>`);k++;}
-    lay++;}
+  /* more polaroids to a page the more there are; a full-page photo now and then */
+  const N=all.length,per=N<=12?3:N<=30?4:N<=60?6:9,every=N<=30?2:4;
+  const full=([m,w])=>P('bk-full',`<div class="full-ph">${m.img?`<img src="${m.img}" alt="">`:''}</div><div class="full-tx"><p class="full-date"><b>${String(m.day).padStart(2,'0')}</b><span>December · ${wd(m.day)}요일${bookTime(m)?'<br>'+bookTime(m):''}</span></p><p class="full-msg">${esc(m.msg||'')}</p><p class="full-who">from ${esc(w)}</p></div>`);
+  let k=0,lay=0;while(k<N){if(lay%(every+1)===0){full(all[k++]);lay++;continue;}
+    const g=all.slice(k,k+per);if(g.length===1){const [m,w]=g[0];P('bk-one',`${pol(m,w,k,'one')}<p class="one-note">${dayLabel(m.day)}, ${ga(w)} 고른 한 장</p>`);}
+    else P(`bk-grid g${per}`,`<div class="bk-g">${g.map(([m,w],i)=>pol(m,w,k+i)).join('')}</div>`);
+    k+=g.length;lay++;}
   if(all.length>=2){const [f,fw]=all[0],[l,lw]=all[all.length-1];P('bk-fl',`<p class="caps">The First &amp; The Last</p><h2>처음과 마지막</h2><div class="fl-row"><div>${pol(f,fw,1,'sm')}<p class="fl-l">첫 번째 추억</p></div><div>${pol(l,lw,4,'sm')}<p class="fl-l">마지막 추억</p></div></div><p class="bk-note">처음 보낸 한 장에서 마지막 한 장까지,<br>${all.length}개의 장면이 있었어요.</p>`);}
-  const sw=bookColours(h);for(let i=0;i<sw.length;i+=2)P('bk-cols',`<p class="caps">The Colours We Chose</p><h2>우리가 고른 하늘</h2><div class="bk-sws">${sw.slice(i,i+2).join('')}</div>`);
-  const qa=bookAnswers(h);for(let i=0;i<qa.length;i+=3)P('bk-qas',`<p class="caps">Questions &amp; Answers</p><h2>코코아볼에 적은 대답</h2>${qa.slice(i,i+3).join('')}`);
+  bookSkyPages(h,me).forEach(x=>P(...x));bookCocoaPages(h,me).forEach(x=>P(...x));
   P('bk-skyp dark',`<div class="bk-frame"></div><p class="caps">December 25 · Our Night Sky</p><h2>12월 25일, 우리의 밤하늘</h2>${bookSky(h,1)}<p class="bk-prose light">주고받은 추억 ${h.sent.length+h.recv.length}개가 별이 되어<br>두 사람의 별자리로 이어졌어요.</p>`);
+  {const x=bookMatch(h,me);if(x)P(...x);}
   /* 2027 reading */
   const F=bookFortune(h,me,them);
   P('bk-fort dark',`<div class="bk-frame"></div><p class="caps">A Reading for 2027</p><h2>두 사람의 2027 운세</h2>${fortMoon()}<p class="ft-key">올해의 단어 · <b>${F.key}</b></p><p class="ft-pair">${F.pair}</p><div class="ft-body"><p><small>총운</small>${F.all}</p><p><small>${F.relName}</small>${F.rel}</p></div>`);
   P('bk-fort2 dark',`<div class="bk-frame"></div><p class="caps">Lucky Charms of 2027</p><h2>2027, 두 사람의 행운</h2><div class="ft-grid">${F.lucky.map(([a,b,c])=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div><div class="ft-charm"><small>✦ 한 해를 지켜 줄 부적 문장 ✦</small><p>${F.charm}</p></div>`);
   P('bk-fort3 dark',`<div class="bk-frame"></div><p class="caps">Each of Us</p><h2>각자의 2027</h2>${F.cards.map(c=>`<div class="ft-card"><div class="ft-ch">${starBadge(c.star,40)}<div><b>${esc(c.name)}</b><span>${c.sign}</span></div><em>No. ${c.num}</em></div><p>${c.line}</p></div>`).join('')}`);
-  if(h.theirLetter)P('bk-letterp',`<p class="caps">The Most Special Letter</p><div class="bk-paper"><span class="bk-seal">${waxSeal()}</span><small>${esc(them)}${batchim(them)?'이':'가'} ${esc(me)}에게</small><div class="bk-ltxt">${esc(h.theirLetter)}</div></div>`);
-  if(h.letter)P('bk-letterp',`<p class="caps">The Most Special Letter</p><div class="bk-paper"><span class="bk-seal">${waxSeal()}</span><small>${esc(me)}${batchim(me)?'이':'가'} ${esc(them)}에게</small><div class="bk-ltxt">${esc(h.letter)}</div></div>`);
+  if(h.theirLetter&&!/편지는 (비어 있어요|25일에 열려요)\.$/.test(h.theirLetter))bkLetter(them,me,h.theirLetter).forEach(x=>P(...x));
+  if(h.letter)bkLetter(me,them,h.letter).forEach(x=>P(...x));
   P('bk-end dark',`<div class="bk-frame"></div><svg viewBox="0 0 60 60" width="54" height="54">${BK_GOLD}<circle cx="30" cy="30" r="26" fill="url(#bkglow)"/><path d="${logoStar(30,30,18)}" fill="url(#bkfoil)"/></svg><p class="caps">See you next December</p><p class="bk-prose light">상자 속에 고이 간직한,<br>${wa(them)} ${esc(me)}의 12월.</p><p class="bk-colo">Sealed on December 25, 2026<br>Star n Vill' · starnvill.vercel.app</p>`);
   let num=0;const html=pages.map(([c,b])=>{const n=/bk-cover|bk-endpaper/.test(c)?'':`<span class="bk-num">${++num}</span>`;return `<section class="bk-page ${c}">${b}${n}</section>`;}).join('');
   const el=document.createElement('div');el.className='book';el.innerHTML=`<div class="bk-bar"><button class="link-btn" data-bk="close">← 닫기</button><span class="caps">Keepsake Book</span><button class="primary" data-bk="pdf">PDF로 저장</button></div><div class="bk-pages">${html}</div>`;
-  el.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='close'){el.remove();document.body.classList.remove('booking');}else window.print();});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='close'){el.remove();document.body.classList.remove('booking');}else{const wait=[...el.querySelectorAll('img')].filter(i=>!i.complete);if(!wait.length){window.print();return;}
+    b.disabled=true;toast('사진을 불러오고 있어요. 곧 저장 창이 열려요');Promise.race([Promise.all(wait.map(i=>new Promise(r=>{i.onload=i.onerror=r;}))),new Promise(r=>setTimeout(r,12000))]).then(()=>{b.disabled=false;if(el.isConnected)window.print();});}});
+  el.style.setProperty('--bz',Math.min(1,innerWidth*.92/420).toFixed(4));
   document.body.appendChild(el);document.body.classList.add('booking');window.scrollTo(0,0);}
 function fortMoon(){let st='';for(let i=0;i<14;i++){const x=20+(i*53)%160,y=10+(i*37)%90;st+=`<circle cx="${x}" cy="${y}" r="${(.5+(i%3)*.4).toFixed(1)}" fill="#f3e6c8" opacity="${(.35+(i%4)*.15).toFixed(2)}"/>`;}
   return `<svg class="ft-moon" viewBox="0 0 200 110">${BK_GOLD}${st}<circle cx="100" cy="55" r="34" fill="url(#bkglow)"/><path d="M112 26a30 30 0 1 0 0 58a24 24 0 1 1 0-58z" fill="url(#bkfoil)"/><path d="${star4(140,34,6)}" fill="url(#bkfoil)"/><path d="${star4(62,78,4)}" fill="url(#bkfoil)" opacity=".8"/><path d="M20 98H180" stroke="#c9a45c" stroke-width=".6" stroke-dasharray="1 3" opacity=".6"/></svg>`;}
