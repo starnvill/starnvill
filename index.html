@@ -1112,9 +1112,11 @@ body.booking{overflow:hidden}
 .bk-seal{position:absolute;top:-16px;right:18px;width:46px;height:46px}.bk-seal svg,.bk-seal>*{width:100%!important;height:100%!important;position:static!important;margin:0!important}
 .bk-end{justify-content:center;text-align:center;gap:6px}.bk-colo{position:absolute;bottom:10%;left:0;right:0;font-family:var(--font-display);font-size:9.5px;letter-spacing:.2em;color:rgba(200,176,122,.75);line-height:1.9}
 @media print{@page{size:A5;margin:0}
+  html,body,body.booking{height:auto!important;min-height:0!important;overflow:visible!important;background:none}
   body.booking>*:not(.book){display:none!important}
-  .book{position:static;overflow:visible;background:none}.bk-bar{display:none}.bk-pages{padding:0;gap:0}
-  .bk-page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  .book{position:static;overflow:visible;background:none}.bk-bar{display:none}.bk-pages{display:block;padding:0}
+  .bk-page{width:148mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+  .bk-page:last-child{page-break-after:auto;break-after:auto}}
 
 
 .mug-chip{font-family:var(--font-display)!important;font-style:italic;letter-spacing:.02em;position:absolute;left:40.8%;top:63.2%;transform:translate(-50%,-100%);z-index:3;white-space:nowrap;font:inherit;font-size:10.5px;color:#2a1a12;background:#f3dfae;border:0;border-radius:999px;padding:4px 9px 5px;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:chipBob 1.8s ease-in-out infinite;cursor:pointer}
@@ -3426,18 +3428,13 @@ function giftBox(){
       <g class="gbox-bow"><path d="M100 66C86 46 64 46 70 60C74 68 90 68 100 66Z" fill="url(#ribbon)"/><path d="M100 66C114 46 136 46 130 60C126 68 110 68 100 66Z" fill="url(#ribbon)"/><path d="M98 66L88 84M102 66L113 83" stroke="#b39a68" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="65" r="6" fill="#d9c08a"/></g></g>
     <g class="gbox-tag"><path d="M150 104L170 98L176 118L156 124Z" fill="#efe8da" stroke="#c8b07a" stroke-width=".6"/><text x="163" y="114" text-anchor="middle" font-size="5.6" fill="#5e1f29" font-family="Cormorant Garamond,serif" font-style="italic" transform="rotate(-16 163 112)">2026</text></g></svg>`;
 }
-const BOX_PRICE='';  // e.g. '₩3,900' once payments are ready
-function boxAfterHTML(){const kept=!!S.boxKept,lk=kept?'':'<span class="lk" aria-hidden="true">🔒</span>';
+function boxAfterHTML(){
   return `<p class="caps">Your Christmas, 2026</p><p class="box-msg">추억 상자를 닫았어요.<br>당신의 12월이 이 안에 고이 잠들었어요.</p>
-  ${kept?'':`<p class="box-keep-lead">이 상자를 영원히 간직하고 싶다면</p>`}
-  <button class="primary" data-act="${kept?'box-export':'box-keep'}">${lk}추억 내보내기</button><button class="link-btn box-reopen" data-act="${kept?'box-reopen':'box-keep'}">${lk}상자 다시 열기</button>
+  <button class="primary" data-act="box-export">추억 내보내기</button><button class="link-btn box-reopen" data-act="box-reopen">상자 다시 열기</button>
 `;}
 function showClosedBox(){const st0=$('.boxstage');if(st0)st0.remove();const stage=document.createElement('div');stage.className='boxstage done';
   stage.innerHTML=`<div class="box-wrap closed">${giftBox()}</div><div class="box-after">${boxAfterHTML()}</div>`;document.body.appendChild(stage);}
-function keepSheet(){openModal(`${sheetHead('Keep Forever','상자 영원히 보관하기')}<p class="hint-text" style="margin-top:-4px">두 사람의 12월을 언제든 다시 꺼내 볼 수 있게, 상자를 오래오래 간직해요.</p>
-  <ul class="keep-list"><li><b>상자 다시 열기</b><span>언제든 마을과 밤하늘, 편지를 다시 봐요</span></li><li><b>사진첩 PDF</b><span>25일 동안의 사진과 메시지를 한 권으로</span></li><li><b>사진 원본 묶음</b><span>주고받은 사진을 고화질 그대로</span></li><li><b>별자리 카드 · 편지 모음</b><span>두 사람의 밤하늘과 가장 특별한 편지</span></li></ul>
-  ${BOX_PRICE?`<p class="keep-price">${esc(BOX_PRICE)}</p>`:''}<button class="primary" data-act="box-buy" style="width:100%">상자 보관하기</button>`);}
-/* ── the keepsake book: everything two people made in December, bound together (unlocked by keeping the box) ── */
+/* ── the keepsake book: everything two people made in December, bound together (free for everyone) ── */
 function bookTime(m){if(!m.at)return '';const t=new Date(m.at);if(isNaN(t))return '';const k=new Date(t.getTime()+9*3600e3);return String(k.getUTCHours()).padStart(2,'0')+':'+String(k.getUTCMinutes()).padStart(2,'0');}
 const BK_GOLD='<defs><linearGradient id="bkfoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a8"/><stop offset=".45" stop-color="#c9a45c"/><stop offset=".7" stop-color="#f3dc9c"/><stop offset="1" stop-color="#a8823f"/></linearGradient><radialGradient id="bkglow"><stop offset="0" stop-color="#fff0c4" stop-opacity=".85"/><stop offset=".35" stop-color="#ffd77a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd77a" stop-opacity="0"/></radialGradient></defs>';
 function bkDeco(k){const st=(x,y,r,o)=>`<path d="${star4(x,y,r)}" fill="url(#bkfoil)" opacity="${o}"/>`;const sets=[[[14,18,5,.9],[86,10,3,.6],[92,88,4,.7]],[[10,86,4,.7],[88,16,5,.85],[20,8,2.6,.5]],[[90,90,5,.8],[8,12,3,.6],[50,4,2.4,.45]]];
@@ -3466,7 +3463,10 @@ function bookColours(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=co
 function bookAnswers(h){const q=qaOf(h),out=[];for(let d=1;d<=24;d++){const n=cocoaNote(h,d);if(!qaNote(n))continue;const a=q.mine[d],b=q.theirs[d];if(!a&&!b)continue;
     out.push(`<div class="bk-qa"><p class="bk-q"><small>${short(d)} · Cocoa Ball</small>${esc(n.text)}</p><div class="bk-as">${a?`<p class="bk-a"><span>나</span>${esc(a)}</p>`:''}${b?`<p class="bk-a"><span>${esc(h.name)}</span>${esc(b)}</p>`:''}</div></div>`);}
   return out;}
-function openBook(){const h=H()||S.houses[0];if(!h)return;closeModal();
+function exportBook(){const hs=S.houses;if(!hs.length){toast('추억을 불러오고 있어요. 잠시 후 다시 눌러 주세요');return;}
+  if(hs.length===1){openBook(hs[0]);return;}
+  openModal(`${sheetHead('Keepsake Book','누구와의 12월을 꺼내 볼까요?')}${hs.map(h=>`<button class="ghost" data-act="book-of" data-v="${esc(h.id)}" style="width:100%;margin-top:10px">${esc(h.name)}</button>`).join('')}`);}
+function openBook(h){if(!h)return;closeModal();
   if(!document.getElementById('bk-font')){const l=document.createElement('link');l.id='bk-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap';document.head.appendChild(l);}
   const me=S.myName||'나',them=h.name,all=[...h.sent.map(m=>[m,me]),...h.recv.map(m=>[m,them])].sort((x,y)=>(x[0].day-y[0].day)||String(x[0].at||'').localeCompare(String(y[0].at||'')));
   const opened=Array.from({length:24},(_,i)=>i+1).filter(d=>cocoaOpened(h,d).me).length,WD='일월화수목금토';
@@ -3548,7 +3548,7 @@ function closeBox(){
   const closeAt=(reduceM?0:last+1050);
   setTimeout(()=>{stage.querySelector('.box-wrap').classList.remove('opening');stage.querySelector('.box-wrap').classList.add('closed');sfxJingle&&sfxJingle();},closeAt);
   setTimeout(()=>{end.style.visibility='hidden';window.scrollTo(0,0);
-    S.boxClosed=true;save();if(!S.boxKept)document.body.classList.add('box-sealed');stage.querySelector('.box-after').innerHTML=boxAfterHTML();
+    S.boxClosed=true;save();document.body.classList.add('box-sealed');stage.querySelector('.box-after').innerHTML=boxAfterHTML();
     stage.classList.add('done');},closeAt+900);
 }
 /* every star of this village, one each (mine + each house's partner), peeking from the letter's margins */
@@ -3564,7 +3564,7 @@ function renderEnding(){
      <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><div class="dev-close"><svg class="dc-orn" viewBox="0 0 220 20" aria-hidden="true"><path d="M8 10H92M128 10H212" stroke="#b08a45" stroke-width=".7" stroke-dasharray="1 3" stroke-linecap="round"/><path d="${star4(110,10,7)}" fill="#c9a45c"/><path d="${star4(96,10,2.6)}" fill="#c9a45c" opacity=".6"/><path d="${star4(124,10,2.6)}" fill="#c9a45c" opacity=".6"/></svg>
   <p class="dc-wish">Wish you a <em>Merry Christmas</em></p><p class="dc-amp">&amp;</p><p class="dc-see">see you next December</p>
   <p class="dc-ko">메리 크리스마스,<br>그리고 다음 12월에 또 만나요</p></div></div><div class="roller r-bot" aria-hidden="true"></div></div>
-     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">상자를 닫으면 마을은 내년 겨울까지 깊은 잠에 들어요</p></div></div>`;
+     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">닫은 상자는 언제든 다시 열 수 있어요</p></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
   $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
   clearTimeout(enTimer);if(!p.last)enTimer=setTimeout(()=>{if(S.screen==='ending'&&EN<P.length-1){EN++;renderEnding();}},7000);
@@ -3585,8 +3585,8 @@ function render(){const y=window.scrollY,k=S.screen+'|'+S.houseId;render0();if(S
 function render0(){
   if(CLOUD){S.day=realDay();document.body.classList.add('cloud');}
   if(isLocked()){renderLock();return;}
-  document.body.classList.toggle('box-sealed',!!(S.onboarded&&S.boxClosed&&!S.boxKept));
-  if(S.onboarded&&S.boxClosed&&!S.boxKept){if(!$('.boxstage'))showClosedBox();}
+  document.body.classList.toggle('box-sealed',!!(S.onboarded&&S.boxClosed));
+  if(S.onboarded&&S.boxClosed){if(!$('.boxstage'))showClosedBox();}
   document.body.classList.remove('locked');
   if(!S.onboarded){document.body.classList.add('on-ob');renderOnboard();skyActive=true;fg.style.display='block';ambient();return;}
   document.body.classList.remove('on-ob');
@@ -4242,17 +4242,16 @@ function act(a,t,h,e){
       if(navigator.share){navigator.share({title:'별과 마을 · Star n Vill\'',text,url}).catch(()=>{});}
       else{const t=text+'\n'+url;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('링크를 복사했어요. 친구에게 붙여넣어 보내 주세요'),()=>{prompt('이 링크를 복사해서 보내 주세요',url);});}
       break;}
-    case 'ending':closeModal();if(S.boxClosed&&!S.boxKept){showClosedBox();break;}if(S.screen==='sky'&&H()&&!endReady(H())){toast('밤하늘을 다 읽으면 열려요');break;}EN=0;S.screen='ending';save();render();window.scrollTo(0,0);break;
+    case 'ending':closeModal();if(S.boxClosed){showClosedBox();break;}if(S.screen==='sky'&&H()&&!endReady(H())){toast('밤하늘을 다 읽으면 열려요');break;}EN=0;S.screen='ending';save();render();window.scrollTo(0,0);break;
     case 'end-next':{const n=endPanels().length;if(EN<n-1){EN++;renderEnding();}break;}
     case 'end-skip':EN=endPanels().length-1;renderEnding();break;
     case 'end-replay':EN=0;renderEnding();break;
     case 'box-close':closeBox();break;
-    case 'box-keep':keepSheet();break;
-    case 'box-buy':toast('결제는 곧 열려요. 조금만 기다려 주세요 ✦');break;
-    case 'box-reopen':{const st=$('.boxstage');if(st)st.remove();EN=endPanels().length-1;renderEnding();break;}
-    case 'box-export':openBook();break;
+    case 'box-reopen':{const st=$('.boxstage');if(st)st.remove();clearTimeout(enTimer);S.boxClosed=false;S.screen='village';save();render();window.scrollTo(0,0);break;}
+    case 'box-export':exportBook();break;
+    case 'book-of':openBook(S.houses.find(x=>x.id===t.dataset.v));break;
     case 'exp':toast('프로토타입에서는 파일을 만들 수 없어요. 실제 서비스에서 열려요');break;
-    case 'end-close':if(S.boxClosed&&!S.boxKept){showClosedBox();break;}{const st=$('.boxstage');if(st)st.remove();}clearTimeout(enTimer);S.screen='village';save();render();window.scrollTo(0,0);break;
+    case 'end-close':if(S.boxClosed){showClosedBox();break;}{const st=$('.boxstage');if(st)st.remove();}clearTimeout(enTimer);S.screen='village';save();render();window.scrollTo(0,0);break;
     case 'swap-view':{const hh=H();if(!hh)break;closeModal();swapSides(hh);save();render();window.scrollTo(0,0);toast(S.as==='them'?`지금은 ${S.myName}${batchim(S.myName)?'이에요':'예요'}. ${hh.name}에게 추억을 보내고, 소원을 들어줘 봐요`:'다시 내 시점이에요');break;}
     case 'go-sky':if(t.classList.contains('win-btn'))S.winTips=3;musicStop();if(!S.seenSky){S.seenSky=true;if(t.classList.contains('act-sky')){S.winHint=true;setTimeout(()=>toast('다음부터는 오른쪽 창문을 누르면 밤하늘로 나올 수 있어요'),400);}}goSky();break;
     case 'back-house':{S.screen='house';save();render();window.scrollTo(0,0);audioUnlock();if(S.sound!==false)houseMusic();
