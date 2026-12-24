@@ -2109,13 +2109,13 @@ function cloudPull(){if(!sb||!ME)return Promise.resolve(false);if(pulling)return
       const wishTheirs=other?ws.data.filter(w=>w.owner===other).map(w=>{const cl=cs.data.find(c=>c.wish_id===w.id);const ow=(o.wishTheirs||[]).find(x=>x.id===w.id)||{};
         return {id:w.id,n:w.title,l:w.link||'',c:!!cl,mineClaim:!!(cl&&cl.santa===ME.id),by:cl?(cl.santa===ME.id?r.id:'_'):null,v:ow.v||false};}):[];
       return {id:r.id,born:bornDay(r.created_at),name,rel,tex:r.texture||'brick',roof:r.roof||'slate',color:r.color||null,crown:r.crown||'wreath',deco:dz?{paper:dz.paper,floor:dz.floor,sofa:dz.sofa}:(o.deco||{}),theme:(dz&&THEMES[dz.theme]?dz.theme:null)||(dz?THEME_OF[rel]:o.theme||THEME_OF[rel]),owner:mine,pending:!other,invite:mine?r.invite_code:null,
-        sent,recv,wishTheirs,wishMine:[],letter:myL?myL.body:(o.letter||''),
+        sent,recv,wishTheirs,wishMine:[],letter:myL?myL.body:(o.letter||''),letterSent:!!myL,
         theirLetter:thL?thL.body:(unlocked?`${name}의 편지는 비어 있어요.`:`${name}의 편지는 25일에 열려요.`),
         theirBirthday:op?bdOf(op.birthday):null,star:op&&op.star!=null?op.star:null,sock:op&&op.sock&&typeof op.sock==='object'?op.sock:null,acc:op&&op.acc&&typeof op.acc==='object'?op.acc:null,playlist:o.playlist||defaultPlaylist(name),now:o.now||0};});
     const oldW=Object.fromEntries((S.wishMine||[]).map(w=>[w.id,w]));
     S.wishMine=ws.data.filter(w=>w.owner===ME.id).map(w=>{const s=santas.find(x=>x.wish_id===w.id);const cl=cs.data.find(c=>c.wish_id===w.id);
       const by=cl&&houseOfPerson[cl.santa]||null;return {id:w.id,n:w.title,l:w.link||'',c:!!s,by,santa:s?s.santa_name:'',v:(oldW[w.id]||{}).v||false};});
-    if(prof[ME.id]){S.myName=prof[ME.id].name;S.myBirthday=bdOf(prof[ME.id].birthday);if(prof[ME.id].star!=null)S.myStar=prof[ME.id].star;if(prof[ME.id].sock&&typeof prof[ME.id].sock==='object')S.mySock=prof[ME.id].sock;if(prof[ME.id].acc&&typeof prof[ME.id].acc==='object')S.myAcc=prof[ME.id].acc;}
+    if(prof[ME.id]){S.myName=prof[ME.id].name;S.myBirthday=bdOf(prof[ME.id].birthday);S._pStar=prof[ME.id].star!=null?prof[ME.id].star:null;if(prof[ME.id].star!=null)S.myStar=prof[ME.id].star;if(prof[ME.id].sock&&typeof prof[ME.id].sock==='object')S.mySock=prof[ME.id].sock;if(prof[ME.id].acc&&typeof prof[ME.id].acc==='object')S.myAcc=prof[ME.id].acc;}
     const sig=JSON.stringify(houses.map(h=>[h.id,h.name,h.pending,h.sent.map(m=>[m.id,m.opened,!!m.img]),h.recv.map(m=>[m.id,m.hung,!!m.img]),h.wishTheirs.map(w=>[w.id,w.c]),h.theirLetter,h.theirBirthday]))+JSON.stringify(S.wishMine.map(w=>[w.id,w.c]));
     {const r=await sb.rpc('daily_state');if(!r.error){const C={},T={};houses.forEach(h=>{C[h.id]={mine:{},theirs:{}};const ot=(S.tele||{})[h.id]||{};T[h.id]={mine:{},theirs:{},seen:ot.seen||0};});
       (r.data||[]).forEach(x=>{const me=x.author===ME.id;if(x.kind==='cocoa'&&C[x.house_id])C[x.house_id][me?'mine':'theirs'][x.day]={};
@@ -3474,7 +3474,7 @@ function bookSky(h,big){const L=skyLayout(h),lit=k=>L.rank[k]<L.n;let g='';
   L.stars.forEach((p,k)=>{if(!lit(k))return;if(p.g==='free'){g+=`<circle cx="${p.x}" cy="${p.y}" r="1.4" fill="#e8ecff" opacity=".45"/>`;return;}
     if(p.g==='bridge'||p.g==='crown'){g+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="url(#bkglow)" opacity=".7"/><circle cx="${p.x}" cy="${p.y}" r="1.9" fill="#fbf0d6" opacity=".85"/>`;return;}
     g+=`<circle cx="${p.x}" cy="${p.y}" r="8" fill="url(#bkglow)"/><path d="${star4(p.x,p.y,4.4)}" fill="url(#bkfoil)"/>`;});
-  L.labels.forEach(l=>{g+=`<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-size="${l.small?8.5:10.5}" fill="${l.small?'#c8b07a':'#efe8da'}" letter-spacing=".5">${esc(l.t)}</text>`;});
+  L.labels.forEach(l=>{g+=`<text x="${l.x}" y="${l.y}" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-size="${l.small?8.5:10.5}" fill="${l.small?'#c8b07a':'#efe8da'}" letter-spacing=".5">${esc(l.t.replace(/^나의 /,`${S.myName}의 `))}</text>`;});
   let bg='';for(let k=0;k<90;k++){const x=(k*97.3)%360,y=(k*53.7)%360,r=.25+((k*13)%10)/16;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.15+((k*7)%10)/22).toFixed(2)}"/>`;}
   return `<svg viewBox="0 0 360 360" class="bk-sky ${big?'big':''}">${BK_GOLD}${bg}<circle cx="180" cy="62" r="26" fill="url(#bkglow)"/><path d="${logoStar(180,62,20)}" fill="url(#bkfoil)"/>${g}</svg>`;}
 function bkArch(c1,c2,aur){const id='a'+Math.random().toString(36).slice(2,7);
@@ -3551,13 +3551,29 @@ function bkLetter(from,to,text){const m=document.createElement('div');m.classNam
   while(rest){m.textContent=rest;let n=rest.length;if(m.offsetHeight>390){let lo=1,hi=n;while(lo<hi){const c=(lo+hi+1)>>1;m.textContent=rest.slice(0,c);if(m.offsetHeight<=390)lo=c;else hi=c-1;}n=lo;const b=Math.max(rest.lastIndexOf(' ',n),rest.lastIndexOf('\n',n));if(b>n*.6)n=b;}
     const part=rest.slice(0,n);rest=rest.slice(n).replace(/^\s/,'');out.push(['bk-letterp',`<p class="caps">The Most Special Letter</p><div class="bk-paper">${out.length?'':`<span class="bk-seal">${waxSeal()}</span>`}<small>${out.length?'이어서':`${ga(from)} ${esc(to)}에게`}</small><div class="bk-ltxt">${esc(part)}</div></div>`]);}
   m.remove();return out;}
-function exportBook(){const hs=S.houses;if(!hs.length){toast('추억을 불러오고 있어요. 잠시 후 다시 눌러 주세요');return;}
+/* always gather the latest from both people first, so two books made from one house match */
+let exporting=false;
+async function exportBook(){if(exporting)return;exporting=true;
+  try{if(CLOUD&&ME){toast('두 사람의 추억을 모으고 있어요');await Promise.race([cloudPull(),new Promise(r=>setTimeout(r,9000))]);}}catch(e){}finally{exporting=false;}
+  const hs=S.houses;if(!hs.length){toast('추억을 불러오고 있어요. 잠시 후 다시 눌러 주세요');return;}
   if(hs.length===1){openBook(hs[0]);return;}
   openModal(`${sheetHead('Keepsake Book','누구와의 12월을 꺼내 볼까요?')}${hs.map(h=>`<button class="ghost" data-act="book-of" data-v="${esc(h.id)}" style="width:100%;margin-top:10px">${esc(h.name)}</button>`).join('')}`);}
-function openBook(h){if(!h)return;closeModal();
-  if(!document.getElementById('bk-font')){const l=document.createElement('link');l.id='bk-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap';document.head.appendChild(l);}
-  const me=S.myName||'나',them=h.name,all=[...h.sent.map(m=>[m,me]),...h.recv.map(m=>[m,them])].sort((x,y)=>(x[0].day-y[0].day)||String(x[0].at||'').localeCompare(String(y[0].at||'')));
-  const opened=Array.from({length:24},(_,i)=>i+1).filter(d=>cocoaOpened(h,d).me).length,WD='일월화수목금토';
+/* one house, one book: it is always told from the side of the person who built the house, whoever opens it.
+   Picks and answers go in only when both people made one, because the other phone may not be allowed to see a lone one. */
+async function openBook(h){if(!h)return;
+  /* page breaks depend on the handwriting font, so have it ready before measuring */
+  if(!document.getElementById('bk-font')){const l=document.createElement('link');l.id='bk-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap';document.head.appendChild(l);await new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,3000);});}
+  try{const q=qaOf(h),tx=[h.letter,h.theirLetter,...Object.values(q.mine),...Object.values(q.theirs),...h.sent.map(m=>m.msg),...h.recv.map(m=>m.msg)].join('')||'별';await Promise.race([Promise.all(['16px "Nanum Pen Script"','16px "Nanum Myeongjo"'].map(f=>document.fonts.load(f,tx))),new Promise(r=>setTimeout(r,4000))]);}catch(e){}
+  const guest=h.owner===false,id=h.id,keep={myName:S.myName,myBirthday:S.myBirthday,myStar:S.myStar,qa:S.qa,cocoa:S.cocoa,tele:S.tele},star=(v,n)=>v!=null?v:hash(n||'me')%30;
+  const q=qaOf(h),c=cocoaOf(h),t=teleOf(h),both=(a,b,ok)=>{const m={},n={};Object.keys(a).forEach(d=>{if(ok(a[d])&&ok(b[d])){m[d]=a[d];n[d]=b[d];}});return guest?{mine:n,theirs:m}:{mine:m,theirs:n};};
+  const me={name:S.myName||'나',b:S.myBirthday,s:star(CLOUD?S._pStar:S.myStar,S.myName),letter:CLOUD&&!h.letterSent?'':h.letter,out:h.sent},you={name:h.name,b:h.theirBirthday,s:star(h.star,h.name),letter:h.theirLetter,out:h.recv};
+  const [A,B]=guest?[you,me]:[me,you];
+  const view={...h,name:B.name,theirBirthday:B.b,star:B.s,letter:/편지는 (비어 있어요|25일에 열려요)\.$/.test(A.letter||'')?'':A.letter,theirLetter:B.letter,sent:A.out,recv:B.out};
+  try{Object.assign(S,{myName:A.name,myBirthday:A.b,myStar:A.s,qa:{...S.qa,[id]:both(q.mine,q.theirs,v=>v!=null)},tele:{...S.tele,[id]:{...both(t.mine,t.theirs,v=>v!=null&&v>=0),seen:0}},cocoa:{...S.cocoa,[id]:guest?{mine:c.theirs,theirs:c.mine}:c}});
+    buildBook(view);}finally{Object.assign(S,keep);}}
+function buildBook(h){closeModal();
+  const me=S.myName||'나',them=h.name,all=[...h.sent.map(m=>[m,me]),...h.recv.map(m=>[m,them])].sort((x,y)=>(x[0].day-y[0].day)||(Date.parse(x[0].at)||0)-(Date.parse(y[0].at)||0)||(String(x[0].id)<String(y[0].id)?-1:1));
+  const opened=Array.from({length:24},(_,i)=>i+1).filter(d=>{const o=cocoaOpened(h,d);return o.me&&o.them;}).length,WD='일월화수목금토';
   const wd=d=>WD[new Date(2026,11,d).getDay()];
   const stamp=m=>`${String(m.day).padStart(2,'0')}.12 ${wd(m.day)}${bookTime(m)?' · '+bookTime(m):''}`;
   const pol=(m,w,k,cls)=>{const dark=matDark(m.mat),rot=((k*37)%7-3)*.7;return `<figure class="pl ${cls||''} ${dark?'dark':''}" style="--mat:${MATS[m.mat]||'#f7f4ee'};--r:${rot.toFixed(1)}deg"><div class="pl-ph">${m.img?`<img src="${m.img}" alt="">`:''}</div><figcaption><p class="pl-msg${(m.msg||'').length>34?' lg':''}">${esc(m.msg||'')}</p><p class="pl-meta"><span>${stamp(m)}</span><span>${esc(w)}</span></p></figcaption></figure>`;};
