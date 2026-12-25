@@ -125,6 +125,8 @@ h2,h3{font-family:var(--font-serif-ko)}
 .v-santa{text-align:center;margin:14px auto 0;padding:16px 14px 18px;max-width:320px;border:1px solid rgba(200,48,58,.35);border-radius:14px;background:linear-gradient(160deg,rgba(200,48,58,.12),rgba(200,176,122,.05))}
 .v-santa .caps{font-size:9.5px;margin:0 0 6px}.v-santa p{margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--cream,#efe8da)}
 .santa-btn{font:inherit;font-size:13.5px;color:#fff;background:#a8242f;border:0;border-radius:24px;padding:10px 18px;box-shadow:0 4px 14px rgba(168,36,47,.35)}
+.v-book{display:block;width:100%;max-width:340px;margin:16px auto 6px;padding:16px 18px 18px;text-align:center;border:1px solid rgba(233,210,154,.75);border-radius:14px;background:linear-gradient(160deg,#6a2430,#451520);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 26px rgba(233,210,154,.2);color:var(--ivory)}
+.v-book .caps{display:block;margin:0 0 4px;color:#f0d9a0}.v-book b{display:block;font-family:var(--font-serif-ko);font-weight:500;font-size:20px;line-height:1.5}.v-book small{display:block;margin:4px 0 13px;font-size:12.5px;line-height:1.7;color:rgba(239,232,218,.86)}.v-book span.go{display:block;padding:13px 10px;border-radius:6px;background:linear-gradient(100deg,#d3b775,#f0dca4 50%,#cdb06c);color:#2a1a12;font-size:15px;font-weight:500}
 .v-share{text-align:center;margin:26px auto 0;padding:16px 14px 18px;max-width:320px;border:1px solid rgba(200,176,122,.3);border-radius:14px;background:rgba(200,176,122,.06)}
 .v-share p{margin:0 0 10px;font-family:var(--font-serif-ko);font-size:14px;color:var(--cream,#efe8da)}
 .share-btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;color:#1a1410;background:var(--champagne);border:0;border-radius:24px;padding:10px 20px;cursor:pointer;box-shadow:0 4px 14px rgba(200,176,122,.3)}
@@ -2863,7 +2865,7 @@ function dayLine(){
 /* counts from today (KST) to 25 Dec, so it starts now, not on 1 Dec */
 /* from the 23rd: on Christmas, look around everything first, then come back to the night sky for the last page */
 function xmasHint(where){const d=S.day;if(d<23||d>25||(where==='sky'&&d===24))return '';
-  const t=d===25?(where==='sky'?'':where==='house'?'모두 둘러봤다면, 오른쪽 창문으로 나가 밤하늘을 올려다봐요. 마지막 페이지가 그곳에 있어요':'마을을 천천히 다 둘러본 뒤, 마지막엔 꼭 밤하늘로 돌아와요. 마지막 페이지가 그곳에 있어요')
+  const t=d===25?(where==='sky'?'우리의 사진첩은 이 하늘 바로 아래에 있어요 ↓':where==='house'?'모두 둘러봤다면, 오른쪽 창문으로 나가 밤하늘을 올려다봐요. 마지막 페이지가 그곳에 있어요':'마을을 천천히 다 둘러본 뒤, 마지막엔 꼭 밤하늘로 돌아와요. 마지막 페이지가 그곳에 있어요')
     :(d===24?'내일, 크리스마스엔':'모레, 크리스마스엔')+' 마을을 천천히 다 둘러본 뒤 마지막에 꼭 밤하늘로 돌아와요';
   return t?`<p class="xmas-hint">✦ ${t}</p>`:'';}
 function daysToXmas(){const k=new Date(Date.now()+9*3600e3);const y=k.getUTCFullYear();
@@ -2883,7 +2885,7 @@ function renderVillage(){
   $('#app').innerHTML=`${S.screen==='house'?'':`<button class="amb-sound" data-act="sound" aria-label="배경음악 ${S.sound===false?'켜기':'끄기'}">${S.sound===false?'♪ Off':'♪ On'}</button>`}
     <header class="v-head"><p class="caps">The Winter Village · MMXXVI</p>
       <h1>Star n Vill<em>'</em></h1><p class="ko-name">별과 마을</p>
-      <p class="v-date">${dayLine()}</p>${count}${S.houses.length?'':firstGuide()}${S.houses.length&&storyBeta()?'<button class="story-btn story-top" data-act="story-card"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>스토리로 공유</button>':''}${xmasHint('village')}${S.sound===false?'':'<p class="tap-hint">♪ 화면을 한 번 누르면 음악이 시작돼요</p>'}</header>
+      <p class="v-date">${dayLine()}</p>${count}${S.houses.length?'':firstGuide()}${S.houses.length&&storyBeta()?'<button class="story-btn story-top" data-act="story-card"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>스토리로 공유</button>':''}${bookCard('village')}${xmasHint('village')}${S.sound===false?'':'<p class="tap-hint">♪ 화면을 한 번 누르면 음악이 시작돼요</p>'}</header>
     <div class="scene${S.houses.length?'':' v-empty'}">${sceneSVG()}${sceneFx(d)}${pills}${post}</div>
     <section class="residents" aria-label="마을 주민"><div class="sect-head"><p class="caps">Residents</p><h3>내 마을의 집들</h3><p>집 한 채에 한 사람, 최대 다섯 채</p></div>${rows}</section>
     <div class="v-share"><p>다른 친구한테도 별과 마을을 알려주세요!</p><button class="share-btn" data-act="share-app"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M6 1V9M3 4L6 1L9 4M2.5 6.5H1.5V13H10.5V6.5H9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>별과 마을 공유하기</button></div>
@@ -3055,7 +3057,7 @@ function renderHouse(){
     <div class="topbar"><button class="link-btn" data-act="home">← Village</button>
       <div class="title"><p class="tag">${REL[h.rel].en}</p><h2>${withN(h.name)}</h2></div>
       <span style="min-width:64px"></span></div>
-    <p class="sub-date">${dayLine()}</p>${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me&&!cueSeen(h,S.day,'cocoa')?`<button class="cocoa-call" data-act="cocoa"><svg class="mug-ico" viewBox="-9 -16 20 24" aria-hidden="true"><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="currentColor"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-3 -9q-2 -2.5 0 -5M2 -9q-2 -2.5 0 -5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
+    <p class="sub-date">${dayLine()}</p>${bookCard('house',h)}${xmasHint('house')}${S.day>=1&&S.day<=24&&!cocoaOpened(h,S.day).me&&!cueSeen(h,S.day,'cocoa')?`<button class="cocoa-call" data-act="cocoa"><svg class="mug-ico" viewBox="-9 -16 20 24" aria-hidden="true"><path d="M-7 -7h12v7a6 6 0 0 1 -6 6a6 6 0 0 1 -6 -6z" fill="currentColor"/><path d="M5 -4.5a3 3 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M-3 -9q-2 -2.5 0 -5M2 -9q-2 -2.5 0 -5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>오늘의 코코아볼이 도착했어요<b>열어 보기 →</b></button>`:''}
     ${(()=>{const fx=cocoaFx(h,d);return fx?`<p class="fx-line">✦ ${fxNote(fx)}</p>`:'';})()}
     ${CLOUD&&h.pending?`<div class="pending-note"><span>${esc(h.name)}${batchim(h.name)?'이':''}는 아직 마을에 오지 않았어요</span><button class="btn gold" data-act="invite">초대장 보내기</button></div>`:''}
     <div class="room">${roomSVG(h)}${(()=>{const fx=cocoaFx(h,d);return winSnowHTML('l',fx==='snow')+winSnowHTML('r',fx==='snow')+(fx==='meteor'?winMetHTML('l')+winMetHTML('r'):'');})()}
@@ -3174,7 +3176,7 @@ const WISH={love:'내년 크리스마스에도, 지금처럼 서로의 계절이
 function read25(h){S.read25=S.read25||{};return S.read25[h.id]||(S.read25[h.id]={});}
 function endReady(h){const r=read25(h),hasMatch=!!(signOf(S.myBirthday)&&signOf(h.theirBirthday));return !!r.letter&&(!hasMatch||!!r.match);}
 function endCta(h){const r=read25(h),hasMatch=!!(signOf(S.myBirthday)&&signOf(h.theirBirthday)),ok=endReady(h);
-  return `<section class="sect end-cta"><p class="caps">The Last Page</p>${ok?`<p class="ob-p">모두 읽으셨네요. 이제 마지막 페이지로 가요</p><button class="primary" data-act="ending">마을의 마지막 페이지 열기</button>`:
+  return `<section class="sect end-cta">${bookCard('sky',h)}<p class="caps">The Last Page</p>${ok?`<p class="ob-p">모두 읽으셨네요. 이제 마지막 페이지로 가요</p><button class="primary" data-act="ending">마을의 마지막 페이지 열기</button>`:
     `<p class="ob-p">마지막 페이지는 이 밤하늘을 다 읽은 뒤에 열려요</p><ul class="end-check"><li class="${r.letter?'ok':''}">${r.letter?'✓':'✦'} 가장 큰 별을 눌러 편지 읽기</li>${hasMatch?`<li class="${r.match?'ok':''}">${r.match?'✓':'✦'} 두 사람의 별자리 이야기 끝까지 읽기</li>`:''}</ul><button class="primary" disabled>마을의 마지막 페이지 열기</button>`}</section>`;}
 function watchMatch(h){const el=$('.sect.match');if(!el||read25(h).match)return;const end=document.createElement('i');end.className='match-end';el.appendChild(end);
   let t=null;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){t=setTimeout(()=>{read25(h).match=1;save();io.disconnect();const c=$('.end-cta');if(c)c.outerHTML=endCta(h);if(endReady(h))toast('이제 마지막 페이지가 열렸어요');},1800);}else clearTimeout(t);});},{threshold:1});io.observe(end);}
@@ -3455,7 +3457,7 @@ function giftBox(){
 }
 function boxAfterHTML(){
   return `<p class="caps">Your Christmas, 2026</p><p class="box-msg">추억 상자를 닫았어요.<br>당신의 12월이 이 안에 고이 잠들었어요.</p>
-  <button class="primary" data-act="box-export">추억 내보내기</button><button class="link-btn box-reopen" data-act="box-reopen">상자 열고 마을로 돌아가기</button>
+  <button class="primary" data-act="box-export">우리의 사진첩 열기 · PDF 저장</button><button class="link-btn box-reopen" data-act="box-reopen">상자 열고 마을로 돌아가기</button>
 `;}
 function showClosedBox(){const st0=$('.boxstage');if(st0)st0.remove();const stage=document.createElement('div');stage.className='boxstage done';
   stage.innerHTML=`<div class="box-wrap closed">${giftBox()}</div><div class="box-after">${boxAfterHTML()}</div>`;document.body.appendChild(stage);}
@@ -3553,10 +3555,16 @@ function bkLetter(from,to,text){const m=document.createElement('div');m.classNam
   m.remove();return out;}
 /* always gather the latest from both people first, so two books made from one house match */
 let exporting=false;
-async function exportBook(){if(exporting)return;exporting=true;
+/* the book opens only under the night sky; the village and the houses say so plainly and lead there */
+function bookCard(where,h){if(S.day!==25||!S.houses.length)return '';const sky=where==='sky';
+  return `<button class="v-book" data-act="${sky?'book-now':h?'go-sky':'sky-pick'}"${sky?` data-v="${esc(h.id)}"`:''}><span class="caps">Keepsake Book</span><b>${sky?'우리의 12월 사진첩':'사진첩은 밤하늘에 있어요'}</b><small>${sky?`${wa(h.name)} 함께한 사진과 하늘, 편지를 한 권에 담았어요<br>무료로 PDF 저장도 할 수 있어요`:'우리의 12월을 담은 사진첩이에요<br>밤하늘로 가면 바로 아래에서 열 수 있어요'}</small><span class="go">${sky?'사진첩 열기':'밤하늘로 가기 →'}</span></button>`;}
+function skyOf(id){const h=S.houses.find(x=>x.id===id);if(!h)return;closeModal();S.houseId=h.id;S.screen='sky';S.seenSky=true;save();render();endToTop();}
+function skyPick(){if(S.houses.length===1){skyOf(S.houses[0].id);return;}
+  openModal(`${sheetHead('Night Sky','누구와의 밤하늘로 갈까요?')}<p class="hint-text" style="margin-top:-4px">그 사람과의 사진첩이 밤하늘에 있어요</p>${S.houses.map(h=>`<button class="ghost" data-act="sky-of" data-v="${esc(h.id)}" style="width:100%;margin-top:10px">${esc(h.name)}</button>`).join('')}`);}
+async function exportBook(id){if(exporting||$('.book'))return;exporting=true;
   try{if(CLOUD&&ME){toast('두 사람의 추억을 모으고 있어요');await Promise.race([cloudPull(),new Promise(r=>setTimeout(r,9000))]);}}catch(e){}finally{exporting=false;}
   const hs=S.houses;if(!hs.length){toast('추억을 불러오고 있어요. 잠시 후 다시 눌러 주세요');return;}
-  if(hs.length===1){openBook(hs[0]);return;}
+  const one=hs.length===1?hs[0]:hs.find(x=>x.id===id);if(one){openBook(one);return;}
   openModal(`${sheetHead('Keepsake Book','누구와의 12월을 꺼내 볼까요?')}${hs.map(h=>`<button class="ghost" data-act="book-of" data-v="${esc(h.id)}" style="width:100%;margin-top:10px">${esc(h.name)}</button>`).join('')}`);}
 /* one house, one book: it is always told from the side of the person who built the house, whoever opens it.
    Picks and answers go in only when both people made one, because the other phone may not be allowed to see a lone one. */
@@ -3570,7 +3578,7 @@ async function openBook(h){if(!h)return;
   const [A,B]=guest?[you,me]:[me,you];
   const view={...h,name:B.name,theirBirthday:B.b,star:B.s,letter:/편지는 (비어 있어요|25일에 열려요)\.$/.test(A.letter||'')?'':A.letter,theirLetter:B.letter,sent:A.out,recv:B.out};
   try{Object.assign(S,{myName:A.name,myBirthday:A.b,myStar:A.s,qa:{...S.qa,[id]:both(q.mine,q.theirs,v=>v!=null)},tele:{...S.tele,[id]:{...both(t.mine,t.theirs,v=>v!=null&&v>=0),seen:0}},cocoa:{...S.cocoa,[id]:guest?{mine:c.theirs,theirs:c.mine}:c}});
-    buildBook(view);}finally{Object.assign(S,keep);}}
+    if(!$('.book'))buildBook(view);}finally{Object.assign(S,keep);}}
 function buildBook(h){closeModal();
   const me=S.myName||'나',them=h.name,all=[...h.sent.map(m=>[m,me]),...h.recv.map(m=>[m,them])].sort((x,y)=>(x[0].day-y[0].day)||(Date.parse(x[0].at)||0)-(Date.parse(y[0].at)||0)||(String(x[0].id)<String(y[0].id)?-1:1));
   const opened=Array.from({length:24},(_,i)=>i+1).filter(d=>{const o=cocoaOpened(h,d);return o.me&&o.them;}).length,WD='일월화수목금토';
@@ -3675,7 +3683,7 @@ function renderEnding(){
      <div class="dev-scroll"><div class="roller r-top" aria-hidden="true"></div>${waxSeal()}<div class="letter-paper dev-letter">${esc(DEV_LETTER)}<p class="dev-sign">항상 이 세상 어딘가에서<br>당신을 응원하고 있을,<br>익명의 개발자가.</p><p class="dev-ps">P.S. 별과 마을은 당신의 크리스마스와 함께하게 되어서 정말 행복했습니다.<br>당신도 그랬길 염원합니다.<br>당신의 2026은 따뜻하고 반짝이는 한 해였길 바라며,<br>2027은 더욱 그러길 빌며,</p><div class="dev-close"><svg class="dc-orn" viewBox="0 0 220 20" aria-hidden="true"><path d="M8 10H92M128 10H212" stroke="#b08a45" stroke-width=".7" stroke-dasharray="1 3" stroke-linecap="round"/><path d="${star4(110,10,7)}" fill="#c9a45c"/><path d="${star4(96,10,2.6)}" fill="#c9a45c" opacity=".6"/><path d="${star4(124,10,2.6)}" fill="#c9a45c" opacity=".6"/></svg>
   <p class="dc-wish">Wish you a <em>Merry Christmas</em></p><p class="dc-amp">&amp;</p><p class="dc-see">see you next December</p>
   <p class="dc-ko">메리 크리스마스,<br>그리고 다음 12월에 또 만나요</p></div></div><div class="roller r-bot" aria-hidden="true"></div></div>
-     <div class="end-btns"><button class="primary" data-act="box-close">상자 닫기</button><p class="box-note">닫은 상자는 언제든 다시 열 수 있어요</p><button class="link-btn box-reopen" data-act="end-close">마을로 돌아가기</button></div></div>`;
+     <div class="end-btns"><button class="primary" data-act="box-export">우리의 사진첩 열기 · PDF 저장</button><button class="ghost" data-act="box-close" style="width:100%;margin-top:10px">상자 닫기</button><p class="box-note">닫은 상자는 언제든 다시 열 수 있어요</p><button class="link-btn box-reopen" data-act="end-close">마을로 돌아가기</button></div></div>`;
   else body=`<div class="end-text" data-act="end-next"><p class="end-t">${p.t}</p>${p.s?`<p class="end-s">${p.s}</p>`:''}<p class="end-tap">화면을 누르면 다음으로</p></div>`;
   $('#app').innerHTML=`<div class="ending ${p.last?'is-last':''}" data-en="${EN}" ${p.last?'':'data-act="end-next"'}>${p.last?'':`<button class="link-btn end-skip" data-act="end-skip">건너뛰기</button>`}${body}${endScene(p.last?0:lit)}</div>`;
   if(!same)endToTop(p.last);
@@ -4361,6 +4369,9 @@ function act(a,t,h,e){
     case 'box-close':closeBox();break;
     case 'box-reopen':{const st=$('.boxstage');if(st)st.remove();clearTimeout(enTimer);S.boxClosed=false;S.screen='village';save();render();endToTop();break;}
     case 'box-export':exportBook();break;
+    case 'book-now':exportBook(t.dataset.v);break;
+    case 'sky-pick':skyPick();break;
+    case 'sky-of':skyOf(t.dataset.v);break;
     case 'book-of':openBook(S.houses.find(x=>x.id===t.dataset.v));break;
     case 'exp':toast('프로토타입에서는 파일을 만들 수 없어요. 실제 서비스에서 열려요');break;
     case 'end-close':if(S.boxClosed){showClosedBox();break;}{const st=$('.boxstage');if(st)st.remove();}clearTimeout(enTimer);S.screen='village';save();render();endToTop();break;
