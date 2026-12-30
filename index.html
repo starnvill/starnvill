@@ -1145,6 +1145,7 @@ body.booking{overflow:hidden}
 .ig-pick span{position:absolute;left:0;right:0;bottom:0;padding:9px 4px 3px;font-size:9.5px;color:#fff;background:linear-gradient(transparent,rgba(8,12,30,.8));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ig-pick button.on::after{content:"✓";position:absolute;right:4px;top:4px;width:17px;height:17px;border-radius:50%;background:#d9bd7c;color:#2b2119;font-size:11px;line-height:17px}
 .ig-prev{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.ig-prev button{border:0;padding:0;background:none;color:#efe8da;font-size:12px}.ig-prev img,.ig-prev i{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;border-radius:6px;background:#1c2650;box-shadow:0 8px 20px rgba(0,0,0,.4);font-style:normal;color:#d9bd7c}.ig-prev span{display:block;margin-top:7px}.ig-prev .off img{opacity:.25}.ig-prev .off span{color:rgba(239,232,218,.55)}
 .igs .bk-bar .primary:disabled{opacity:.6}
+.ig-skies{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;-webkit-overflow-scrolling:touch}.ig-skies button{flex:none;width:76px;border:0;padding:6px 5px;background:none;color:#efe8da;font-size:11px;border-radius:10px;opacity:.72}.ig-skies svg.bk-arch{width:66px;height:auto;display:block}.ig-skies i{display:flex;align-items:center;justify-content:center;width:66px;height:92px;border-radius:33px 33px 3px 3px;background:linear-gradient(#0b1230,#1e2a5e);border:1.5px solid #c9a45c;color:#e7c987;font-style:normal}.ig-skies span{display:block;margin-top:6px}.ig-skies .on{opacity:1;background:rgba(217,189,124,.2);box-shadow:inset 0 0 0 1.5px #d9bd7c}
 @media print{@page{size:A5;margin:0}
   :root{color-scheme:light}
   html,body,body.booking{height:auto!important;min-height:0!important;overflow:visible!important;background:none}
@@ -3576,8 +3577,8 @@ function igShadow(c,b,y,a){c.shadowColor=`rgba(0,0,0,${a})`;c.shadowBlur=b;c.sha
 /* 1. memories: up to ten on a page, each signed by the star of whoever put it there */
 const IG_ROWS={1:[1],2:[1,1],3:[2,1],4:[2,2],5:[3,2],6:[3,3],7:[2,3,2],8:[3,2,3],9:[3,3,3],10:[3,4,3]};
 async function igMemories(c,items,page,pages){const D=IG;igNight(c,400+page);igGlow(c,540,150,420,.16);
-  igHead(c,'Our memories','우리의 추억들',{s:66});if(pages>1)igText(c,`${page} / ${pages}`,540,232,{f:igDisp,s:24,c:'#a9a291',sp:3});
-  igPut(c,D.meH,190,150,112,-.14);igPut(c,D.themH,890,150,112,.14);igSpark(c,276,98,13,.9);igSpark(c,802,100,11,.8);
+  c.save();c.shadowColor='rgba(255,215,122,.35)';c.shadowBlur=26;igText(c,'our december',540,178,{f:igDisp,st:'italic',w:500,s:104,c:igFoil(c,300,90,480,110)});c.restore();if(pages>1)igText(c,`${page} / ${pages}`,540,228,{f:igDisp,s:24,c:'#a9a291',sp:3});
+  igPut(c,D.meH,158,150,112,-.14);igPut(c,D.themH,922,150,112,.14);igSpark(c,238,92,13,.9);igSpark(c,840,94,11,.8);
   const rows=IG_ROWS[items.length],top=pages>1?256:236,H0=IGH-top-92,rh=H0/rows.length,mc=Math.max(...rows);let k=0;const R=rng(900+page);
   for(let ri=0;ri<rows.length;ri++){const n=rows[ri];for(let j=0;j<n;j++){const [m,isMe]=items[k];
     const cap=rows.length===3?104:mc===1&&rows.length===1?190:138,w=Math.min(1030/Math.max(mc,2)-14,(rh-cap-16)/.84,rows.length===1?800:470),pd=w*.055,ph=(w-pd*2)*.86,h=pd+ph+cap;
@@ -3592,14 +3593,31 @@ async function igMemories(c,items,page,pages){const D=IG;igNight(c,400+page);igG
     igText(c,isMe?D.meName:D.themName,pd+ss*.95,by,{s:big?24:sm?18:21,w:700,c:sub,a:'left'});igText(c,`Dec ${m.day}`,w-pd-2,by,{f:igDisp,st:'italic',w:500,s:big?30:sm?22:26,c:sub,a:'right'});
     c.restore();k++;}}
   igFoot(c);}
+/* the sky somebody picked, painted over the whole picture (hills:false leaves only the sky itself) */
+const igBg=()=>IG.bg==null?null:IG.skyAll[IG.bg]||null;
+async function igSkyArt(g,w,h,hills){let a=bkSkyArt(g[1],g[2],g[3],g[4]);const k=a.indexOf('<g transform="translate(0 -34)">');if(!hills&&k>0)a=a.slice(0,k)+'</svg>';
+  a=a.replace(/<svg viewBox="[^"]*" preserveAspectRatio="[^"]*"/,hills?'<svg viewBox="0 0 420 594" preserveAspectRatio="xMidYMax slice"':'<svg viewBox="0 0 420 503" preserveAspectRatio="none"');return igSvg(a,w,h);}
+async function igChosenSky(c,g){const im=await igSkyArt(g,IGW,IGH,false);if(!im)return false;c.drawImage(im,0,0,IGW,IGH);
+  const l=g[3]?0:Math.max(lumOf(g[1]),lumOf(g[2])*.8),a=Math.max(0,Math.min(.46,(l-.22)*.85)),o=c.createLinearGradient(0,0,0,1150);o.addColorStop(0,`rgba(12,18,52,${(a*.8).toFixed(2)})`);o.addColorStop(.6,`rgba(12,18,52,${a.toFixed(2)})`);o.addColorStop(1,`rgba(12,18,52,${(a*.55).toFixed(2)})`);c.fillStyle=o;c.fillRect(0,0,IGW,IGH);
+  if(g[4]==='snow'){const R=rng(31);for(let i=0;i<150;i++){const q=R();c.globalAlpha=.3+R()*.5;c.fillStyle='#fff';c.beginPath();c.arc(R()*IGW,R()*1160,1.6+q*q*6,0,7);c.fill();}c.globalAlpha=1;}return true;}
+/* 0. the cover: a gold window on red velvet, with the two stars at home inside */
+async function igCover(c){const D=IG,g=igBg()||[24,'#1b2a66','#5a6bb0',null,'meteor'];igVelvet(c);c.strokeStyle='rgba(222,193,128,.6)';c.lineWidth=2;c.strokeRect(36,36,IGW-72,IGH-72);c.strokeStyle='rgba(222,193,128,.28)';c.lineWidth=1.2;c.strokeRect(48,48,IGW-96,IGH-96);
+  c.save();c.shadowColor='rgba(255,205,130,.4)';c.shadowBlur=34;igText(c,'our december',540,216,{f:igDisp,st:'italic',w:500,s:150,c:igFoil(c,190,100,700,150)});c.restore();
+  const x=210,w=660,y=286,b=1110,r=w/2,arch=e=>{c.beginPath();c.moveTo(x-e,b+e);c.lineTo(x-e,y+r);c.arc(540,y+r,r+e,Math.PI,0);c.lineTo(x+w+e,b+e);c.closePath();};
+  igShadow(c,60,24,.5);arch(16);c.fillStyle=igFoil(c,x,y,w,b-y);c.fill();igNoShadow(c);arch(9);c.fillStyle='#3a1019';c.fill();
+  c.save();arch(0);c.clip();const im=await igSkyArt(g,w,b-y,true);if(im)c.drawImage(im,x,y,w,b-y);else{c.fillStyle='#16225a';c.fillRect(x,y,w,b-y);}
+  igGlow(c,540,y+165,170,.5);igSpark(c,540,y+165,46,1,true);igGlow(c,540,b-190,300,.34,'255,205,130');
+  const sn=c.createLinearGradient(0,b-130,0,b);sn.addColorStop(0,'#f2f4fb');sn.addColorStop(1,'#aab6d6');c.fillStyle=sn;c.beginPath();c.moveTo(x,b-84);c.quadraticCurveTo(540,b-150,x+w,b-80);c.lineTo(x+w,b);c.lineTo(x,b);c.fill();
+  igPut(c,D.house,540,b-232,340);igPut(c,D.meH,372,b-112,168,-.06);igPut(c,D.themH,708,b-112,168,.06);const R=rng(12);for(let i=0;i<70;i++){const q=R();c.globalAlpha=.35+R()*.5;c.fillStyle='#fff';c.beginPath();c.arc(x+R()*w,y+R()*(b-y),1.2+q*q*4,0,7);c.fill();}c.globalAlpha=1;c.restore();
+  let fs=50;const nm=`${D.meName}  &  ${D.themName}`;c.font=`700 ${fs}px ${igSerif}`;while(c.measureText(nm).width>860&&fs>28){fs-=2;c.font=`700 ${fs}px ${igSerif}`;}igText(c,nm,540,1206,{s:fs,w:700,c:'#f9e6b4'});igText(c,'1 — 25 DECEMBER 2026',540,1250,{f:igDisp,w:500,s:23,sp:6,c:'#e0c48c'});igFoot(c,'#d9b97c');}
 /* 2. the night sky of the 25th */
-async function igSky(c){const D=IG,h=D.h,L=skyLayout(h),lit=k=>L.rank[k]<L.n,K=2.62;igNight(c,500);igHead(c,'The night sky',`${D.themName}${batchim(D.themName)?'과':'와'}의 밤하늘`);igText(c,'12월 25일 · 크리스마스',540,238,{s:28,c:'#e7c987'});
+async function igSky(c){const D=IG,h=D.h,L=skyLayout(h),lit=k=>L.rank[k]<L.n,K=2.62,bg=igBg(),day=!!bg&&await igChosenSky(c,bg);if(!day)igNight(c,500);if(day){c.shadowColor='rgba(8,12,40,.55)';c.shadowBlur=14;}igHead(c,'The night sky',`${D.themName}${batchim(D.themName)?'과':'와'}의 밤하늘`);igText(c,'12월 25일 · 크리스마스',540,238,{s:28,c:day?'#ffe9b8':'#e7c987'});
   /* the two constellations are drawn a little larger than on the phone, each around its own middle */
   const pos=p=>{if(p.g==='a'||p.g==='b'){const two=L.A&&L.B,mx=two?(p.g==='a'?86:274):180,z=two?1.32:1.3;return [540+(mx-180)*K+(p.x-mx)*K*z,770+(p.y-235)*K*z];}return [540+(p.x-180)*K,p.g==='bridge'?770+(p.y-235)*K*1.32:262+(p.y-20)*K];};
   igGlow(c,540,360,180,.55);igSpark(c,540,360,66,1,true);
   L.lines.forEach(([i,j])=>{const a=L.stars[i],b=L.stars[j];if(!(lit(i)&&lit(j))){c.beginPath();c.moveTo(...pos(a));c.lineTo(...pos(b));c.strokeStyle='rgba(216,192,138,.32)';c.lineWidth=1.8;c.setLineDash([3,9]);c.stroke();c.setLineDash([]);return;}const x=/bridge|crown/.test(a.g+b.g);c.beginPath();c.moveTo(...pos(a));c.lineTo(...pos(b));if(x){c.setLineDash([5,8]);c.strokeStyle='rgba(216,192,138,.45)';c.lineWidth=2;}else{c.strokeStyle='rgba(255,217,138,.16)';c.lineWidth=10;c.stroke();c.strokeStyle='#dcb96e';c.lineWidth=3.4;}c.stroke();c.setLineDash([]);});
   L.stars.forEach((p,k)=>{const [x,y]=pos(p);if(!lit(k)){igSpark(c,x,y,11,.45);return;}if(p.g==='free'){if(y>1080)return;igGlow(c,x,y,14,.4);c.fillStyle='rgba(255,246,224,.7)';c.beginPath();c.arc(x,y,3,0,7);c.fill();return;}if(p.g==='bridge'||p.g==='crown'){igGlow(c,x,y,20,.5);c.fillStyle='#fbf0d6';c.beginPath();c.arc(x,y,4.4,0,7);c.fill();return;}igGlow(c,x,y,40,.75);igSpark(c,x,y,k%3?18:25);});
-  L.labels.filter(l=>!l.small).forEach(l=>igText(c,l.t.replace(/^나의 /,`${D.meName}의 `),540+(l.x-180)*K,1052,{s:34,c:'#f3ead6'}));
+  L.labels.filter(l=>!l.small).forEach(l=>igText(c,l.t.replace(/^나의 /,`${D.meName}의 `),540+(l.x-180)*K,1052,{s:34,w:day?700:400,c:day?'#fffaf0':'#f3ead6'}));igNoShadow(c);
   const hill=y=>{c.beginPath();c.moveTo(0,y+34);c.quadraticCurveTo(540,y-34,1080,y+26);};const g=c.createLinearGradient(0,1150,0,IGH);g.addColorStop(0,'#0c1230');g.addColorStop(1,'#070b1e');hill(1176);c.lineTo(1080,IGH);c.lineTo(0,IGH);c.fillStyle=g;c.fill();hill(1176);c.strokeStyle='rgba(214,186,122,.55)';c.lineWidth=2;c.stroke();
   igGlow(c,905,1130,150,.3);igPut(c,D.house,905,1122,170);igPut(c,D.meH,455,1120,122,-.05);igPut(c,D.themH,588,1120,122,.05);
   igText(c,L.n?`주고받은 추억 ${L.n}개가 ${L.n>=L.need?'별자리로 이어졌어요':'별이 되어 떠올랐어요'}`:'두 사람의 별자리가 이어졌어요',540,1244,{s:30,c:'#efe8da'});igFoot(c);}
@@ -3641,24 +3659,25 @@ async function igLetter(c){const D=IG;igNight(c,800);igGlow(c,540,170,220,.5);ig
 async function openIg(h){if(!h||IG)return;closeModal();toast('사진첩에서 예쁜 것들을 꺼내고 있어요');
   if(!document.getElementById('bk-font')){const l=document.createElement('link');l.id='bk-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap';document.head.appendChild(l);await new Promise(r=>{l.onload=l.onerror=r;setTimeout(r,3000);});}
   const all=[...h.sent.map(m=>[m,true]),...h.recv.map(m=>[m,false])].sort((x,y)=>(x[0].day-y[0].day)||(Date.parse(x[0].at)||0)-(Date.parse(y[0].at)||0));
-  IG={h,all,pick:new Set(all.map(([m])=>m.id)),off:new Set(),photo:{},urls:[],shots:{},ver:0,meName:S.myName||'나',themName:h.name,letter:/편지는 (비어 있어요|25일에 열려요)\.$/.test(h.theirLetter||'')?'':(h.theirLetter||'').trim(),games:[],stats:[],sky:[]};const D=IG;
+  IG={h,all,pick:new Set(all.map(([m])=>m.id)),off:new Set(),photo:{},urls:[],shots:{},ver:0,meName:S.myName||'나',themName:h.name,letter:/편지는 (비어 있어요|25일에 열려요)\.$/.test(h.theirLetter||'')?'':(h.theirLetter||'').trim(),games:[],stats:[],sky:[],skyAll:[],bg:null};const D=IG;
   const el=document.createElement('div');el.className='book igs';el.innerHTML=`<div class="bk-bar"><button class="link-btn" data-ig="close">← 닫기</button><span class="caps">For Instagram</span><button class="primary" data-ig="save" disabled>준비 중</button></div>
     <div class="ig-body"><h2 class="ig-h">인스타에 올릴 우리의 12월</h2><p class="ig-p">넣고 싶은 추억을 골라 주세요.<br>한 장에 10개까지 들어가고, 넘으면 다음 장으로 이어져요.</p>
-    <div class="ig-tools"><span id="igCnt"></span><button class="link-btn" data-ig="all">모두 선택</button><button class="link-btn" data-ig="none">모두 해제</button></div><div class="ig-pick"></div>
+    <div class="ig-tools"><span id="igCnt"></span><button class="link-btn" data-ig="all">모두 선택</button><button class="link-btn" data-ig="none">모두 해제</button></div><div class="ig-pick"></div><div class="ig-bg"></div>
     <p class="ig-p" style="margin-top:26px">미리보기 · 빼고 싶은 장은 눌러서 뺄 수 있어요</p><div class="ig-prev"></div></div>`;
   document.body.appendChild(el);document.body.classList.add('booking');D.el=el;
   el.querySelector('.ig-pick').innerHTML=all.map(([m,me])=>`<button data-m="${esc(m.id)}" class="on" aria-label="12월 ${m.day}일, ${esc(me?D.meName:D.themName)}의 추억">${m.img?`<img src="${m.img}" alt="" loading="lazy">`:'<i>✦</i>'}<span>${esc(me?D.meName:D.themName)}</span></button>`).join('')||'<p class="ig-p">아직 주고받은 추억이 없어요</p>';
   el.addEventListener('click',igClick);
   try{const tx=[D.meName,D.themName,D.letter,...all.map(([m])=>m.msg),'우리의추억들'].join('');await Promise.race([Promise.all(['40px "Nanum Pen Script"','400 30px "Nanum Myeongjo"','700 30px "Nanum Myeongjo"','500 30px "Cormorant Garamond"','600 30px "Cormorant Garamond"','italic 500 30px "Cormorant Garamond"','italic 400 30px "Cormorant Garamond"'].map(f=>document.fonts.load(f,tx+$('.ig-body').textContent+'밤하늘고른하늘들두사람크리스마스궁합작은기록별과마을0123456789%'))),new Promise(r=>setTimeout(r,6000))]);}catch(e){}
   const a=myStar(),b=theirStar(h),aa=accOf(true,h),ba=accOf(false,h);[D.me,D.them,D.meH,D.themH,D.meB,D.themB,D.house]=await Promise.all([igStar(a,aa,120),igStar(b,ba,120),igStar(a,aa,170,1),igStar(b,ba,170,1),igStar(a,aa,230,1),igStar(b,ba,230,1),igSvg(`<svg viewBox="0 0 140 120">${houseParts(h,true,'ighouse',false).replace(/<g class="smoke">[\s\S]*?<\/g>/,'')}</svg>`,420,360)]);
-  try{const G=bookSkyPages(h,D.meName).G||[];let g=G;if(g.length>9){const c0=g.filter(x=>!x[4]||x[0]===24),r=g.filter(x=>x[4]&&x[0]!==24);g=[...c0.slice(-9),...r].slice(0,9).sort((x,y)=>x[0]-y[0]);}D.sky=g;}catch(e){}
+  try{const G=bookSkyPages(h,D.meName).G||[];D.skyAll=G;let g=G;if(g.length>9){const c0=g.filter(x=>!x[4]||x[0]===24),r=g.filter(x=>x[4]&&x[0]!==24);g=[...c0.slice(-9),...r].slice(0,9).sort((x,y)=>x[0]-y[0]);}D.sky=g;
+    if(G.length&&IG===D)D.el.querySelector('.ig-bg').innerHTML=`<p class="ig-p" style="margin-top:26px">가장 예뻤던 하늘을 골라 보세요.<br>표지와 밤하늘의 배경이 돼요.</p><div class="ig-skies"><button data-b="" class="on"><i>✦</i><span>기본 밤하늘</span></button>${G.map(([d,a,b,au,k],i)=>`<button data-b="${i}" aria-label="${dayLabel(d+1)}의 하늘">${bkWindow(a,b,au,k)}<span>${dayLabel(d+1)}</span></button>`).join('')}</div>`;}catch(e){}
   try{let rows=null;if(CLOUD&&sb){const r=await sb.rpc('house_bests',{hid:h.id});if(!r.error)rows=r.data;}
     const by={};(rows||[]).forEach(r=>{const o=by[r.game]=by[r.game]||{};o[r.me?'me':'them']=r.best;});D.games=GAMES.filter(g=>by[g.id]&&((by[g.id].me||0)+(by[g.id].them||0)>0)).map(g=>({g,me:by[g.id].me??null,them:by[g.id].them??null})).sort((x,y)=>((y.me!=null)+(y.them!=null))-((x.me!=null)+(x.them!=null)));}catch(e){}
   {let co=0,lu=0,au=0,hit=0;const t=teleOf(h),q=qaOf(h);for(let d=1;d<=24;d++){const o=cocoaOpened(h,d),n=cocoaNote(h,d);if(!(o.me||o.them)||!n)continue;co++;if(n.kind==='l')lu++;if(n.extra==='aurora')au++;if(n.extra==='colorsky'&&q.mine[d]!=null&&skyName(q.mine[d])===skyName(q.theirs[d]))au++;if(n.kind==='t'&&t.mine[d]!=null&&t.mine[d]>=0&&t.mine[d]===t.theirs[d])hit++;}
     D.stats=[[co,'함께한 코코아볼'],[hit,'통한 텔레파시'],[lu,'행운 쪽지'],[au,'오로라 뜬 밤']].filter(x=>x[0]>0);}
   if(IG===D)igRender();}
-function igPlan(){const D=IG,P=D.all.filter(([m])=>D.pick.has(m.id)),n=Math.ceil(P.length/10),out=[];for(let i=0;i<n;i++){const it=P.slice(i*10,i*10+10);out.push({k:'m'+i,sig:it.map(([m])=>m.id).join()+'/'+n,name:`우리의 추억들${n>1?' '+(i+1):''}`,mem:1,draw:c=>igMemories(c,it,i+1,n)});}
-  out.push({k:'sky',sig:'',name:'밤하늘',draw:igSky});if(D.sky.length)out.push({k:'skies',sig:'',name:'우리가 고른 하늘들',draw:igSkies});if(signOf(S.myBirthday)&&signOf(D.h.theirBirthday))out.push({k:'match',sig:'',name:'크리스마스 궁합',draw:igMatch});
+function igPlan(){const D=IG,P=D.all.filter(([m])=>D.pick.has(m.id)),n=Math.ceil(P.length/10),out=[{k:'cover',sig:'b'+D.bg,name:'표지',draw:igCover}];for(let i=0;i<n;i++){const it=P.slice(i*10,i*10+10);out.push({k:'m'+i,sig:it.map(([m])=>m.id).join()+'/'+n,name:`our december${n>1?' '+(i+1):''}`,mem:1,draw:c=>igMemories(c,it,i+1,n)});}
+  out.push({k:'sky',sig:'b'+D.bg,name:'밤하늘',draw:igSky});if(D.sky.length)out.push({k:'skies',sig:'',name:'우리가 고른 하늘들',draw:igSkies});if(signOf(S.myBirthday)&&signOf(D.h.theirBirthday))out.push({k:'match',sig:'',name:'크리스마스 궁합',draw:igMatch});
   if(D.games.length||D.stats.length)out.push({k:'games',sig:'',name:'작은 기록들',draw:igGames});if(D.letter)out.push({k:'letter',sig:'',name:'편지',draw:igLetter});return out;}
 const igChosen=()=>igPlan().filter(p=>p.mem||!IG.off.has(p.k));
 /* the pictures are made ahead of time: a phone only opens its save sheet straight from a tap */
@@ -3677,6 +3696,7 @@ function igClick(e){e.stopPropagation();const D=IG;if(!D)return;const a=e.target
   const later=()=>{D.ver++;const bt=D.el.querySelector('[data-ig="save"]');bt.disabled=true;bt.textContent='만드는 중';D.el.querySelector('#igCnt').textContent=`추억 ${D.pick.size}개`;clearTimeout(igT);igT=setTimeout(()=>{if(IG===D&&D.me!==undefined)igRender();},650);};
   if(a){const k=a.dataset.ig;if(k==='close')igClose();else if(k==='save')igSave();else{D.pick=new Set(k==='all'?D.all.map(([x])=>x.id):[]);D.el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',k==='all'));later();}return;}
   if(m){const id=m.dataset.m,on=!D.pick.has(id);on?D.pick.add(id):D.pick.delete(id);m.classList.toggle('on',on);later();return;}
+  const b=e.target.closest('[data-b]');if(b){const v=b.dataset.b===''?null:+b.dataset.b;if(v===D.bg)return;D.bg=v;D.el.querySelectorAll('[data-b]').forEach(q=>q.classList.toggle('on',q===b));later();return;}
   if(s&&s.dataset.s){const k=s.dataset.s,off=!D.off.has(k);off?D.off.add(k):D.off.delete(k);s.classList.toggle('off',off);const t=s.querySelector('span');t.textContent=t.textContent.replace(/( ✓| · 뺐어요)$/,'')+(off?' · 뺐어요':' ✓');if(!D.el.querySelector('[data-ig="save"]').textContent.includes('중'))igBtn();}}
 async function exportIg(id){if(exporting||IG||$('.book'))return;exporting=true;try{if(CLOUD&&ME){toast('두 사람의 추억을 모으고 있어요');await Promise.race([cloudPull(),new Promise(r=>setTimeout(r,9000))]);}}catch(e){}finally{exporting=false;}
   const hs=S.houses;if(!hs.length){toast('추억을 불러오고 있어요. 잠시 후 다시 눌러 주세요');return;}const one=hs.length===1?hs[0]:hs.find(x=>x.id===id);if(one){openIg(one);return;}
