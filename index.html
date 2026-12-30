@@ -3662,12 +3662,20 @@ async function igSky(c,part){const D=IG,h=D.h,L=skyLayout(h),lit=k=>L.rank[k]<L.
   igGlow(c,905,1130,150,.3);igPut(c,D.house,905,1122,170);igPut(c,D.meH,455,1120,122,-.05);igPut(c,D.themH,588,1120,122,.05);
   igText(c,L.n?`주고받은 추억 ${L.n}개가 ${L.n>=L.need?'별자리로 이어졌어요':'별이 되어 떠올랐어요'}`:'두 사람의 별자리가 이어졌어요',540,1244,{s:30,c:'#efe8da'});igFoot(c);if(!part)igWeather(c,0,-1,1);}
 /* 3. the skies the house woke up under */
-async function igSkies(c){const D=IG,G=D.sky;igCream(c);igHead(c,'The colours we chose','우리가 고른 하늘들',{cc:'#b08a4a',c:'#3a2f24'});
-  const n=G.length,cols=n<=1?1:n===2||n===4?2:3,rows=Math.ceil(n/cols),top=232,H0=IGH-top-(rows>2?196:214),rh=H0/rows,tx=rows>2?88:112,wh=Math.min(rh-tx-18,cols===1?760:cols===2?(rows===1?640:420):460),ww=wh*100/140;
-  for(let i=0;i<n;i++){const [d,a,b,au,k,t]=G[i],r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),x=540+((i%cols)-(inRow-1)/2)*(cols===3?318:430),y=top+rh*r;
-    const im=await igSvg(igDim(bkWindow(a,b,au,k)),Math.round(ww*1.3),Math.round(wh*1.3));if(im){c.save();igShadow(c,22,10,.25);c.drawImage(im,x-ww/2,y,ww,wh);c.restore();}
-    const s=rows>2?24:29;igText(c,dayLabel(d+1),x,y+wh+s*1.45,{s:s+1,w:700,c:'#3a2f24'});t.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').split('<br>').slice(0,2).forEach((l,q)=>igText(c,l,x,y+wh+s*2.6+q*s*1.12,{s:s-4,c:'#6b5d4d'}));}
-  igPut(c,D.meH,470,IGH-138,104,-.08);igPut(c,D.themH,610,IGH-138,104,.08);igSpark(c,540,IGH-176,12,.9);igFoot(c,'#a8844a');}
+const IG_WROWS={1:[1],2:[2],3:[1,2],4:[2,2],5:[2,3],6:[3,3],7:[2,3,2],8:[3,2,3],9:[3,3,3]};
+/* a big arched window with that night outside, and a little snow on its sill */
+async function igWindow(c,x,y,w,h,g,seed){const r=Math.min(w/2,h*.56),arch=e=>{c.beginPath();c.moveTo(x-e,y+h);c.lineTo(x-e,y+r);c.ellipse(x+w/2,y+r,w/2+e,r+e,0,Math.PI,0);c.lineTo(x+w+e,y+h);c.closePath();},f=Math.min(12,Math.max(6,w*.024));
+  igShadow(c,30,14,.28);arch(f);c.fillStyle=igFoil(c,x,y,w,h);c.fill();igNoShadow(c);const VH=Math.min(594,420*h/w),im=await igSvg(igDim(bkSkyArt(g[1],g[2],g[3],g[4])).replace(/<svg viewBox="[^"]*" preserveAspectRatio="[^"]*"/,`<svg viewBox="0 ${Math.max(0,Math.min(594-VH,506-VH)).toFixed(1)} 420 ${VH.toFixed(1)}" preserveAspectRatio="xMidYMax slice"`),Math.round(w*1.2),Math.round(h*1.2));
+  c.save();arch(0);c.clip();c.fillStyle=g[1];c.fillRect(x,y,w,h);if(im)c.drawImage(im,x,y,w,h);c.strokeStyle=igFoil(c,x,y,w,h);c.lineWidth=f*.42;c.beginPath();c.moveTo(x+w/2,y);c.lineTo(x+w/2,y+h);c.moveTo(x,y+h*.6);c.lineTo(x+w,y+h*.6);c.stroke();c.restore();
+  const s=f*1.7;igShadow(c,12,6,.2);c.fillStyle=igFoil(c,x-s,y+h,w+s*2,f*2);igRR(c,x-s*1.3,y+h-f*.2,w+s*2.6,f*1.5,f*.5);c.fill();igNoShadow(c);
+  const R=rng(seed),n=7;c.beginPath();c.moveTo(x-s*.9,y+h);for(let i=0;i<n;i++){const x0=x-s*.9+(w+s*1.8)*i/n,x1=x-s*.9+(w+s*1.8)*(i+1)/n,u=f*(.9+R()*1.3)*(1-.35*Math.sin(Math.PI*(i+.5)/n));c.quadraticCurveTo((x0+x1)/2,y+h-u*1.5,x1,y+h-(i===n-1?0:f*.5));}c.closePath();const q=c.createLinearGradient(0,y+h-f*2.4,0,y+h);q.addColorStop(0,'#fff');q.addColorStop(1,'#dbe3f4');c.fillStyle=q;c.fill();}
+async function igSkies(c){const D=IG,G=D.sky,n=G.length,L=IG_WROWS[n]||[3,3,3];igCream(c);igText(c,'THE COLOURS WE CHOSE',540,92,{f:igDisp,w:500,s:24,sp:7,c:'#b08a4a'});igText(c,'우리가 고른 하늘들',540,160,{s:54,c:'#3a2f24'});igPut(c,D.meH,214,132,100,-.12);igPut(c,D.themH,866,132,100,.12);
+  const top=218,rh=(IGH-top-84)/L.length,s=L.length>2?23:28,cap=s*3.9;let k=0;
+  for(let r=0;r<L.length;r++){const m=L[r],gap=m===3?44:60,wh=rh-cap-20,ww=Math.min((916-gap*(m-1))/m,wh*1.36,760);
+    for(let i=0;i<m&&k<n;i++,k++){const g=G[k],x=540+(i-(m-1)/2)*(ww+gap),y=top+rh*r;await igWindow(c,x-ww/2,y,ww,wh,g,k+5);
+      const cy=y+wh+s*1.75;igText(c,dayLabel(g[0]+1),x,cy,{s:s+1,w:700,c:'#3a2f24'});let T=g[5].replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').split('<br>');c.font=`400 ${s-3}px ${igSerif}`;if(T.length>1&&c.measureText(T.join(' · ')).width<ww+gap*.6)T=[T.join(g[4]?' ':' · ')];
+      T.slice(0,2).forEach((l,q)=>igText(c,l,x,cy+s*1.25+q*s*1.1,{s:s-3,c:'#6b5d4d'}));}}
+  igFoot(c,'#a8844a');}
 /* 4. christmas match */
 async function igMatch(c){const D=IG,h=D.h,A=signOf(S.myBirthday),B=signOf(h.theirBirthday),ea=ELEM[A.ko],eb=ELEM[B.ko],key=[ea,eb].sort((x,y)=>x<y?-1:1).join(''),M=MATCH[key]||MATCH[[eb,ea].join('')],pct=90+hash(A.ko+B.ko+h.rel)%11;igNight(c,700);igStill(c,71,16);igGlow(c,540,560,560,.14);
   igHead(c,'Christmas match','두 사람의 크리스마스 궁합',{s:56});
