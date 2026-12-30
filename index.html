@@ -1155,6 +1155,8 @@ body.ig-on #app,body.ig-on>canvas{visibility:hidden}
 .ig-done h3{margin:16px 0 4px;font-family:var(--font-serif-ko);font-weight:500;font-size:22px;color:#f3e6c8}.ig-done p{margin:0 0 18px;font-size:13.5px;line-height:1.7;color:rgba(239,232,218,.88)}.ig-done .ig-go{display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none}.ig-done .link-btn{margin-top:10px}
 .ig-fan{position:relative;height:150px}.ig-fan img{position:absolute;left:50%;top:6px;width:108px;margin-left:-54px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.45)}.ig-fan img:not(:last-child){top:12px}.ig-fan img:nth-last-child(2){transform:translateX(62px) rotate(9deg)}.ig-fan img:nth-last-child(3){transform:translateX(-62px) rotate(-9deg)}
 @keyframes igIn{from{opacity:0}}@keyframes igUp{from{opacity:0;transform:translateY(22px) scale(.96)}}@media (prefers-reduced-motion:reduce){.ig-done,.ig-done-c{animation:none}}
+.v-book.v-igh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;column-gap:10px;max-width:360px;margin-top:12px;padding:12px 14px 14px;animation:igPulse 3.4s ease-in-out infinite}.v-igh svg{margin:0;max-width:none}.v-igh .tx{text-align:left}.v-igh .tx .caps{font-size:9.5px;margin:0 0 3px}.v-book.v-igh b{font-size:18px;line-height:1.4}.v-book.v-igh small{margin:4px 0 0;font-size:11.5px;line-height:1.55}.v-book.v-igh span.go{grid-column:1/-1;margin-top:11px;padding:13px 10px;font-size:15px}
+.v-bl{text-align:center;margin:8px 0 12px}.v-bl .link-btn{font-size:12px}@keyframes igPulse{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 22px rgba(240,216,150,.24)}50%{box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 46px rgba(240,216,150,.5)}}@media (prefers-reduced-motion:reduce){.v-book.v-igh{animation:none}}
 @media print{@page{size:A5;margin:0}
   :root{color-scheme:light}
   html,body,body.booking{height:auto!important;min-height:0!important;overflow:visible!important;background:none}
@@ -3061,7 +3063,8 @@ function renderHouse(){
   const nToday=sentToday(h);
   let btn;
   const skyBtn=S.seenSky?'':`<button class="act-sky" data-act="go-sky">밤하늘 보러 가기</button>`;
-  if(MEM_LOCKED) btn=`<button class="primary locked" disabled aria-label="오늘의 추억 넣기, 잠김">오늘의 추억 넣기 <span style="opacity:.7;font-weight:400">· 잠김</span></button>${skyBtn}`;
+  if(d===25&&(read25(h).letter||!(h.theirLetter||'').trim())) btn=`<button class="primary ig-first" data-act="ig-now" data-v="${esc(h.id)}">인스타에 올리기 ✦</button><button class="act-sky" data-act="go-sky">밤하늘 보러 가기</button>`;
+  else if(MEM_LOCKED) btn=`<button class="primary locked" disabled aria-label="오늘의 추억 넣기, 잠김">오늘의 추억 넣기 <span style="opacity:.7;font-weight:400">· 잠김</span></button>${skyBtn}`;
   else if(d===0) btn=`<button class="primary" disabled>12월 1일부터 넣을 수 있어요</button>${skyBtn}`;
   else if(d===25) btn=`<button class="primary" data-act="go-sky">밖으로 나가 밤하늘 보기</button>`;
   else if(nToday>=PER_DAY) btn=`<button class="primary" disabled>오늘은 두 개 모두 보냈어요</button>${skyBtn}`;
@@ -3833,6 +3836,7 @@ function bkLetter(from,to,text){const m=document.createElement('div');m.classNam
 let exporting=false;
 /* the book opens only under the night sky; the village and the houses say so plainly and lead there */
 function bookCard(where,h){if(S.day!==25||!S.houses.length)return '';const sky=where==='sky';
+  if(where==='house'&&h){const first=(h.theirLetter||'').trim()&&!read25(h).letter;return `<button class="v-book v-igc v-igh" data-act="${first?'go-sky':'ig-now'}" data-v="${esc(h.id)}">${igTeaser()}<span class="tx"><span class="caps">For Instagram</span><b>인스타에 올릴<br>우리의 12월</b><small>${first?'밤하늘의 편지를 먼저 열어 봐요':'음악 있는 영상까지<br>한 번에 저장해요'}</small></span><span class="go">${first?'밤하늘로 가기 →':'지금 만들기 ✦'}</span></button><p class="v-bl"><button class="link-btn" data-act="go-sky">12월 사진첩은 밤하늘에 있어요 →</button></p>`;}
   if(sky)return `<button class="v-book v-igc" data-act="ig-now" data-v="${esc(h.id)}">${igTeaser()}<span class="caps">For Instagram</span><b>인스타에 올릴 우리의 12월</b><small>눈 내리는 밤하늘부터 추억, 별자리, 게임 기록까지<br>음악이 흐르는 영상과 사진으로 한 번에 저장해요</small><span class="go">지금 만들기 ✦</span></button><button class="v-ig" data-act="book-now" data-v="${esc(h.id)}">우리의 12월 사진첩 열기<small>사진과 하늘, 편지를 한 권에 담았어요 · 무료 PDF 저장</small></button>`;
   return `<button class="v-book" data-act="${sky?'book-now':h?'go-sky':'sky-pick'}"${sky?` data-v="${esc(h.id)}"`:''}><span class="caps">Keepsake Book</span><b>${sky?'우리의 12월 사진첩':'사진첩은 밤하늘에 있어요'}</b><small>${sky?`${wa(h.name)} 함께한 사진과 하늘, 편지를 한 권에 담았어요<br>무료로 PDF 저장도 할 수 있어요`:'우리의 12월을 담은 사진첩이에요<br>밤하늘로 가면 바로 아래에서 열 수 있어요'}</small><span class="go">${sky?'사진첩 열기':'밤하늘로 가기 →'}</span></button>`;}
 function skyOf(id){const h=S.houses.find(x=>x.id===id);if(!h)return;closeModal();S.houseId=h.id;S.screen='sky';S.seenSky=true;save();render();endToTop();}
