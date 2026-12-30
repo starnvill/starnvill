@@ -3670,10 +3670,10 @@ async function igWindow(c,x,y,w,h,g,seed){const r=Math.min(w/2,h*.56),arch=e=>{c
   const s=f*1.7;igShadow(c,12,6,.2);c.fillStyle=igFoil(c,x-s,y+h,w+s*2,f*2);igRR(c,x-s*1.3,y+h-f*.2,w+s*2.6,f*1.5,f*.5);c.fill();igNoShadow(c);
   const R=rng(seed),n=7;c.beginPath();c.moveTo(x-s*.9,y+h);for(let i=0;i<n;i++){const x0=x-s*.9+(w+s*1.8)*i/n,x1=x-s*.9+(w+s*1.8)*(i+1)/n,u=f*(.9+R()*1.3)*(1-.35*Math.sin(Math.PI*(i+.5)/n));c.quadraticCurveTo((x0+x1)/2,y+h-u*1.5,x1,y+h-(i===n-1?0:f*.5));}c.closePath();const q=c.createLinearGradient(0,y+h-f*2.4,0,y+h);q.addColorStop(0,'#fff');q.addColorStop(1,'#dbe3f4');c.fillStyle=q;c.fill();}
 async function igSkies(c){const D=IG,G=D.sky,n=G.length,L=IG_WROWS[n]||[3,3,3];igCream(c);igText(c,'THE COLOURS WE CHOSE',540,92,{f:igDisp,w:500,s:24,sp:7,c:'#b08a4a'});igText(c,'우리가 고른 하늘들',540,160,{s:54,c:'#3a2f24'});igPut(c,D.meH,214,132,100,-.12);igPut(c,D.themH,866,132,100,.12);
-  const top=218,rh=(IGH-top-84)/L.length,s=L.length>2?23:28,cap=s*3.9;let k=0;
-  for(let r=0;r<L.length;r++){const m=L[r],gap=m===3?44:60,wh=rh-cap-20,ww=Math.min((916-gap*(m-1))/m,wh*1.36,760);
-    for(let i=0;i<m&&k<n;i++,k++){const g=G[k],x=540+(i-(m-1)/2)*(ww+gap),y=top+rh*r;await igWindow(c,x-ww/2,y,ww,wh,g,k+5);
-      const cy=y+wh+s*1.75;igText(c,dayLabel(g[0]+1),x,cy,{s:s+1,w:700,c:'#3a2f24'});let T=g[5].replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').split('<br>');c.font=`400 ${s-3}px ${igSerif}`;if(T.length>1&&c.measureText(T.join(' · ')).width<ww+gap*.6)T=[T.join(g[4]?' ':' · ')];
+  const R3=L.length>2,top=R3?208:216,rh=(IGH-top-82)/L.length,s=R3?22:28,cap=s*(R3?3.05:3.9);let k=0;
+  for(let r=0;r<L.length;r++){const m=L[r],full=rh-cap-(R3?40:26),ww=Math.min((916-(m===2?76:44)*(m-1))/m,full/(R3?1.12:1.24)),wh=Math.min(full,ww*1.62),gap=Math.min(R3?78:84,(916-ww*m)/Math.max(1,m-1)),dy=(full-wh)/2;
+    for(let i=0;i<m&&k<n;i++,k++){const g=G[k],x=540+(i-(m-1)/2)*(ww+gap),y=top+rh*r+dy;await igWindow(c,x-ww/2,y,ww,wh,g,k+5);
+      const cy=y+wh+s*1.75;igText(c,dayLabel(g[0]+1),x,cy,{s:s+1,w:700,c:'#3a2f24'});let T=g[5].replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').split('<br>');c.font=`400 ${s-3}px ${igSerif}`;if(T.length>1&&(R3||c.measureText(T.join(' · ')).width<ww+gap*.6))T=[T.join(g[4]?' ':' · ')];
       T.slice(0,2).forEach((l,q)=>igText(c,l,x,cy+s*1.25+q*s*1.1,{s:s-3,c:'#6b5d4d'}));}}
   igFoot(c,'#a8844a');}
 /* 4. christmas match */
